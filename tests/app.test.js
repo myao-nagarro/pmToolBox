@@ -254,12 +254,14 @@ test("Chinese: mind map keeps cross-references; glossary filter and pinyin order
   assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, "zh-Hans-CN")));
 });
 
-test("fonts: Source Sans for English, Source Han Serif for Chinese", () => {
+test("fonts: Source Sans for English, Source Han Sans for Chinese", () => {
   const css = fs.readFileSync(path.join(__dirname, "..", "css", "styles.css"), "utf8");
   const stack = css.match(/--sans:([^;]+);/)[1];
-  assert.ok(stack.indexOf("Source Sans") < stack.indexOf("Source Han Serif"), "Latin font listed before the Chinese serif");
-  assert.match(stack, /Source Han Serif SC/);
-  assert.match(stack, /Noto Serif SC/);
+  assert.ok(stack.indexOf("Source Sans") < stack.indexOf("Source Han Sans"), "Latin font listed before the Chinese sans");
+  assert.match(stack, /Source Han Sans SC/);
+  assert.match(stack, /Noto Sans SC/);
+  assert.ok(!/Serif/.test(stack), "no serif font left in the stack");
+  assert.match(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"), /Noto\+Sans\+SC/);
 });
 
 test("best practices: every organization lists scholarly references (or says none were found) and a dos/don'ts block", async () => {

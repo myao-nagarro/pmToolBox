@@ -4,7 +4,7 @@
   --primary:#3B5BDB; --on-primary:#FFFFFF; --primary-container:#DDE3FF; --on-primary-container:#0A1B6B;
   --c-frameworks:#3B5BDB; --c-people:#007A6C; --c-raid:#A15C00; --c-concepts:#7A3FC0; --c-bestpractices:#C2306B;
   --on-accent:#FFFFFF; --danger:#B3261E; --ok:#1E7A3C; --focus:#3B5BDB;
-  --sans:"Source Sans Pro","Source Sans 3","Source Han Serif SC","Source Han Serif CN","Noto Serif SC","Songti SC",SimSun,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --sans:"Source Sans Pro","Source Sans 3","Source Han Sans SC","Source Han Sans CN","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --serif:var(--sans);
   --e1:0 1px 2px rgba(20,24,50,.12),0 1px 3px 1px rgba(20,24,50,.08);
   --e2:0 1px 2px rgba(20,24,50,.14),0 2px 6px 2px rgba(20,24,50,.1);
