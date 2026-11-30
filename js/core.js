@@ -21,7 +21,7 @@ const icon=(g,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="
 function buildSide(){
   side.innerHTML = GROUPS.map(g=>`<section class="grp" style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${
     Object.entries(TOPICS).filter(([,t])=>t.group===g.id).map(([id,t])=>`<li><a href="#${id}" data-nav="${id}">${esc(t.title)}</a></li>`).join("")
-  }</ul></section>`).join("") + `<a class="side-link" href="#compare" data-nav="compare">Compare frameworks<small>Side by side</small></a><a class="side-link" href="#practices" data-nav="practices">Best practices overview<small>How leading organizations run projects</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">Mind map<small>Navigate every concept and its links</small></a><a class="side-link" href="#glossary" data-nav="glossary">Glossary<small>Key terms per framework, with sources</small></a>`;
+  }</ul></section>`).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mind map")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a>`;
 }
 buildSide();
 /** Accordion: only one category is open at a time. */
@@ -45,25 +45,26 @@ side.addEventListener("click",e=>{if(e.target.closest("a"))closeNav();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});
 
 /* ---------- Section renderer ---------- */
-const QUADS = [
+const QUADS_EN = [
 {k:"HL",name:"Keep satisfied",desc:"High power, low interest. Consult on key decisions; don’t overload with detail."},
 {k:"HH",name:"Manage closely",desc:"High power, high interest. Engage fully and often; involve in decisions."},
 {k:"LL",name:"Monitor",desc:"Low power, low interest. Minimal effort; watch for changes."},
 {k:"LH",name:"Keep informed",desc:"Low power, high interest. Regular updates; useful allies and early warnings."}
 ];
+const QUADS = QUADS_EN.map(q=>({k:q.k,name:tr(q.name),desc:tr(q.desc)}));
 function piGrid(list){
-  return `<div class="pi" role="group" aria-label="Power–interest grid"><div class="ylab">Power: low to high</div>${
+  return `<div class="pi" role="group" aria-label="${tr("Power–interest grid")}"><div class="ylab">${tr("Power: low to high")}</div>${
     QUADS.map(q=>{
       const people = list ? list.filter(s=>s.power+s.interest===q.k) : null;
-      return `<div class="q${q.k==="HH"?" hot":""}"><h3>${q.name}</h3><p>${q.desc}</p>${people?`<div class="chips">${people.map(s=>`<span class="chip ${s.attitude==="Supporter"?"sup":s.attitude==="Resistor"?"res":""}">${esc(s.name)}</span>`).join("")||`<span class="chip" style="opacity:.6">None yet</span>`}</div>`:""}</div>`;
+      return `<div class="q${q.k==="HH"?" hot":""}"><h3>${q.name}</h3><p>${q.desc}</p>${people?`<div class="chips">${people.map(s=>`<span class="chip ${s.attitude==="Supporter"?"sup":s.attitude==="Resistor"?"res":""}">${esc(s.name)}</span>`).join("")||`<span class="chip" style="opacity:.6">${tr("None yet")}</span>`}</div>`:""}</div>`;
     }).join("")
-  }<div class="xlab">Interest: low to high</div></div>`;
+  }<div class="xlab">${tr("Interest: low to high")}</div></div>`;
 }
 /** Cells carry their column name so tables can turn into stacked cards on narrow containers. */
 const lab=h=>` data-label="${esc(h)}"`;
 function rmCell(c){
   if(c.startsWith("–"))return `<span class="rm-none">${esc(c)}</span>`;
-  if(c.startsWith("≈ "))return `<span class="rm-part"><b title="Partial match">≈</b>${esc(c.slice(2))}</span>`;
+  if(c.startsWith("≈ "))return `<span class="rm-part"><b title="${tr("Partial match")}">≈</b>${esc(c.slice(2))}</span>`;
   return esc(c);
 }
 function sec(s){
@@ -72,12 +73,12 @@ function sec(s){
     case "list": return `<section class="block"><h2>${esc(s.h)}</h2><dl class="terms">${s.i.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>`;
     case "steps": return `<section class="block"><h2>${esc(s.h)}</h2><ol class="steps">${s.i.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></section>`;
     case "table": return `<section class="block"><h2>${esc(s.h)}</h2><div class="tbl-wrap"><table><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td${lab(s.head[i])}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
-    case "dd": return `<section class="block"><h2>${esc(s.h)}</h2><div class="dd"><div class="dd-col do"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Do</h3><ul>${s.dos.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div><div class="dd-col dont"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>Don’t</h3><ul>${s.donts.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div></div><p class="dd-note">Lessons drawn from the practices above; they are our reading of public material, not official guidance.</p></section>`;
+    case "dd": return `<section class="block"><h2>${esc(s.h)}</h2><div class="dd"><div class="dd-col do"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>${tr("Do")}</h3><ul>${s.dos.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div><div class="dd-col dont"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>${tr("Don’t")}</h3><ul>${s.donts.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div></div><p class="dd-note">${tr("Lessons drawn from the practices above; they are our reading of public material, not official guidance.")}</p></section>`;
     case "links": return `<section class="block"><h2>${esc(s.h)}</h2><ul class="src-list">${s.i.map(([a,b,u])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a>`:esc(a)}<span>${esc(b)}</span></li>`).join("")}</ul></section>`;
     case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
-    case "pi": return `<section class="block"><h2>The grid</h2>${piGrid(null)}</section>`;
-    case "gloss": return `<section class="block"><h2>${esc(s.h)}</h2><p class="sec-sub">Key terms with their source. Definitions are paraphrased; follow the source for the official wording.</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">Sources</p>${glSources(s.fw)}</section>`;
-    case "rolemap": return `<section class="block"><h2>${esc(s.h)}</h2><div class="seg" role="group" aria-label="Frameworks to show">${s.cols.map((c,i)=>`<button aria-pressed="true" data-act="rm-col" data-col="${i}">${esc(c)}</button>`).join("")}</div><p class="legend"><span>Select frameworks to show or hide them.</span><span><b>≈</b> partial match</span><span><b>–</b> no direct equivalent</span></p><div class="tbl-wrap"><table class="rolemap"><thead><tr><th scope="col">${esc(s.corner||"Role archetype")}</th>${s.cols.map((c,i)=>`<th scope="col" data-col="${i}"><a href="#${s.links[i]}">${esc(c)}</a></th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr><th scope="row">${esc(r[0])}<small>${esc(r[1])}</small></th>${r.slice(2).map((c,i)=>`<td data-col="${i}"${lab(s.cols[i])}>${rmCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;
+    case "gloss": return `<section class="block"><h2>${esc(tr(s.h))}</h2><p class="sec-sub">${tr("Key terms with their source. Definitions are paraphrased; follow the source for the official wording.")}</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">${tr("Sources")}</p>${glSources(s.fw)}</section>`;
+    case "rolemap": return `<section class="block"><h2>${esc(s.h)}</h2><div class="seg" role="group" aria-label="${tr("Frameworks to show")}">${s.cols.map((c,i)=>`<button aria-pressed="true" data-act="rm-col" data-col="${i}">${esc(c)}</button>`).join("")}</div><p class="legend"><span>${tr("Select frameworks to show or hide them.")}</span><span><b>≈</b> ${tr("partial match")}</span><span><b>–</b> ${tr("no direct equivalent")}</span></p><div class="tbl-wrap"><table class="rolemap"><thead><tr><th scope="col">${esc(tr(s.corner||"Role archetype"))}</th>${s.cols.map((c,i)=>`<th scope="col" data-col="${i}"><a href="#${s.links[i]}">${esc(c)}</a></th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr><th scope="row">${esc(r[0])}<small>${esc(r[1])}</small></th>${r.slice(2).map((c,i)=>`<td data-col="${i}"${lab(s.cols[i])}>${rmCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
   }
   return "";
 }

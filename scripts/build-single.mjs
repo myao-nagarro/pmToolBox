@@ -7,6 +7,11 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g,
   (_, href) => `<style>\n${readFileSync(href, "utf8")}</style>`);
 html = html.replace(/<script src="([^"]+)"><\/script>/g,
   (_, src) => `<script>\n${readFileSync(src, "utf8").replace(/<\/script/gi, "<\\/script")}</script>`);
+// index.html loads the Chinese data and the app through a small loader script; inline those files in order instead.
+html = html.replace(/<script>\s*\(function\(\)\{\s*var list=\[\];[\s\S]*?<\/script>/, block => {
+  const files = [...block.matchAll(/"(js\/[^"]+\.js)"/g)].map(m => m[1]);
+  return files.map(f => "<script>\n" + readFileSync(f, "utf8").replace(/<\/script/gi, "<\/script") + "</script>").join("\n");
+});
 // The service worker and manifest only make sense when hosted.
 html = html.replace(/<link rel="manifest"[^>]*>\n?/, "").replace(/<link rel="icon"[^>]*>\n?/, "");
 mkdirSync("dist", { recursive: true });

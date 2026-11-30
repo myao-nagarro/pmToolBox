@@ -13,13 +13,13 @@ class LocalOnly extends ResourceLoader {
   }
 }
 
-async function loadApp(hash = "") {
+async function loadApp(hash = "", lang = "") {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on("jsdomError", e => { if (!/Not implemented/.test(e.message)) errors.push(e); });
   const dom = await JSDOM.fromFile(INDEX, {
     runScripts: "dangerously", resources: new LocalOnly(), pretendToBeVisual: true, virtualConsole: vc,
-    beforeParse(w) { w.scrollTo = () => {}; if (hash) w.location.hash = hash; }
+    beforeParse(w) { w.scrollTo = () => {}; if (lang) Object.defineProperty(w.navigator, "language", { value: lang }); if (hash) w.location.hash = hash; }
   });
   await new Promise(r => dom.window.addEventListener("load", r));
   return { w: dom.window, d: dom.window.document, errors, data: name => dom.window.eval(name) };
@@ -164,4 +164,99 @@ test("best practices organizations are listed alphabetically", async () => {
   assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })));
   const shown = [...d.querySelectorAll(".bp-card h2")].map(h => h.textContent);
   assert.deepEqual(shown, titles);
+});
+
+/* ---------- Chinese ---------- */
+const fs = require("node:fs");
+const CJK = /[㐀-鿿]/;
+const jsonOf = (data, name) => JSON.parse(data("JSON.stringify(" + name + ")"));
+
+test("Chinese: every interface string used with tr() has a translation", async () => {
+  const { data } = await loadApp("", "zh-CN");
+  const ui = data("ZH_UI");
+  const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+  const js = ["core", "views", "glossary", "mindmap", "router", "glossary-init"].map(f => read("js/" + f + ".js")).join("\n");
+  const keys = new Set();
+  const lit = /\btr\(\s*(?:"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`)/g;
+  for (const m of js.matchAll(lit)) keys.add(m[1] ?? m[2]);
+  const cond = /\btr\([^"`()]*\?\s*"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"/g;
+  for (const m of js.matchAll(cond)) { keys.add(m[1]); keys.add(m[2]); }
+  const html = read("index.html");
+  for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) keys.add(m[1]);
+  for (const m of html.matchAll(/data-i18n-attrs="([^"]+)"/g)) m[1].split(";").forEach(p => keys.add(p.split("|")[1]));
+  ["Scrum / Agile", "SAFe / scaling", "Kanban / flow", "Stage-gate / predictive", "Hybrid", "OKRs", "DevOps / SRE",
+    "Overview", "Group", "Topic", "Section", "Glossary term", "Concept", "Example"].forEach(k => keys.add(k));
+  const missing = [...keys].filter(k => k && !(k in ui));
+  assert.deepEqual(missing, []);
+});
+
+test("Chinese: site loads in Chinese and every page renders", async () => {
+  const { w, d, data, errors } = await loadApp("", "zh-CN");
+  assert.equal(d.documentElement.lang, "zh-CN");
+  assert.equal(data("LANG"), "zh");
+  assert.match(d.querySelector(".top-nav").textContent, /资料库/);
+  assert.equal(d.querySelector("#langBtn").textContent, "EN");
+  assert.ok(CJK.test(d.querySelector(".index").textContent), "home cards in Chinese");
+  for (const id of Object.keys(data("TOPICS"))) {
+    await go(w, id);
+    assert.ok(CJK.test(d.querySelector("main").textContent), `#${id} page not in Chinese`);
+  }
+  for (const v of ["map", "glossary", "practices", "compare"]) {
+    await go(w, v);
+    assert.ok(CJK.test(d.querySelector("main").textContent), `${v} not in Chinese`);
+  }
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: content is translated and keeps the English structure", async () => {
+  const { data } = await loadApp("", "zh-CN");
+  const zh = jsonOf(data, "TOPICS"), en = jsonOf(data, "TOPICS_EN");
+  const shape = (a, b, p) => {
+    assert.equal(typeof a, typeof b, p);
+    if (Array.isArray(a)) { assert.equal(a.length, b.length, p); a.forEach((x, i) => shape(x, b[i], p + "[" + i + "]")); }
+    else if (a && typeof a === "object") { assert.deepEqual(Object.keys(a).sort(), Object.keys(b).sort(), p); Object.keys(a).forEach(k => shape(a[k], b[k], p + "." + k)); }
+  };
+  assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort());
+  Object.keys(en).forEach(id => shape(en[id], zh[id], id));
+  const leaks = [];
+  const walk = (v, p) => {
+    if (typeof v === "string") { if (v.length > 24 && / /.test(v) && !CJK.test(v) && !/^https?:/.test(v)) leaks.push(p + ": " + v.slice(0, 40)); }
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, p + "[" + i + "]"));
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => { if (k !== "fw") walk(x, p + "." + k); });
+  };
+  Object.entries(zh).forEach(([id, t]) => walk(t, id));
+  assert.ok(leaks.length <= 12, "untranslated text: " + leaks.slice(0, 15).join(" | "));
+  const gz = jsonOf(data, "GLOSSARY"), ge = jsonOf(data, "GLOSSARY_EN");
+  for (const fw of Object.keys(ge)) {
+    assert.equal(gz[fw].terms.length, ge[fw].terms.length);
+    gz[fw].terms.forEach((t, i) => {
+      assert.ok(CJK.test(t[0] + t[1]), fw + " term " + i);
+      assert.equal(t[2], ge[fw].terms[i][2], "source reference kept");
+    });
+  }
+});
+
+test("Chinese: mind map keeps cross-references; glossary filter and pinyin order work", async () => {
+  const { w, d, data } = await loadApp("map", "zh-CN");
+  const nodes = data("NODES");
+  const term = [...nodes.values()].find(n => n.gloss && n.fw === "prince2" && /容差/.test(n.label));
+  assert.ok(term, "Chinese tolerance term found");
+  data("setFocus")(term.id);
+  assert.ok(CJK.test(d.querySelector("#mmPanel").textContent));
+  assert.ok(d.querySelectorAll(".mm-node.r-also").length > 0, "cross-reference nodes shown");
+  await go(w, "glossary");
+  const q = d.querySelector("#glq");
+  q.value = "冲刺"; q.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.ok(d.querySelectorAll(".gl tbody tr").length > 0, "Chinese term filter");
+  await go(w, "practices");
+  const titles = [...d.querySelectorAll(".bp-card h2")].map(h => h.textContent);
+  assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, "zh-Hans-CN")));
+});
+
+test("fonts: Source Sans for English, Source Han Serif for Chinese", () => {
+  const css = fs.readFileSync(path.join(__dirname, "..", "css", "styles.css"), "utf8");
+  const stack = css.match(/--sans:([^;]+);/)[1];
+  assert.ok(stack.indexOf("Source Sans") < stack.indexOf("Source Han Serif"), "Latin font listed before the Chinese serif");
+  assert.match(stack, /Source Han Serif SC/);
+  assert.match(stack, /Noto Serif SC/);
 });

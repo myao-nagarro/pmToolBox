@@ -23,37 +23,45 @@ const KW={
   "pmo-governance":["governance","stage gate","tolerance","pmo","escalat"],
   "strategic-cascade":["strateg","portfolio","alignment"]
 };
-const NODES=new Map();
-function addNode(n){n.children=[];NODES.set(n.id,n);if(n.parent)NODES.get(n.parent).children.push(n.id);return n;}
-addNode({id:"root",label:"Project management toolbox",kind:"root",group:null,desc:"Every framework and concept in this toolbox. Select a branch to open it; the dashed nodes lead to related ideas in other frameworks."});
-GROUPS.forEach(g=>addNode({id:"g:"+g.id,label:g.name,kind:"group",group:g.id,parent:"root",desc:GDESC[g.id]||""}));
-Object.entries(TOPICS).forEach(([tid,t])=>{
-  const tn=addNode({id:"t:"+tid,label:t.title,kind:"topic",group:t.group,topic:tid,parent:"g:"+t.group,desc:t.tagline});
-  t.sections.forEach((s,si)=>{
-    const base={group:t.group,topic:tid};
-    if(s.t==="p")return;
-    if(s.t==="note"){addNode({...base,id:`n:${tid}:${si}`,label:s.h,kind:"item",desc:s.x,parent:tn.id});return;}
-    const sid=`s:${tid}:${si}`;
-    addNode({...base,id:sid,label:s.t==="pi"?"The grid":s.h,kind:"section",desc:"",parent:tn.id});
-    if(s.t==="gloss"){GLOSSARY[s.fw].terms.forEach((g,k)=>{const id=`i:${tid}:${si}:${k}`;addNode({...base,id,label:g[0],kind:"item",desc:g[1],parent:sid,fw:s.fw,ref:g[2],ex:g[3],gloss:true});if(g[3])addNode({...base,id:id+":ex",label:"Example",kind:"example",desc:g[3],parent:id});});return;}
-    let items=[];
-    if(s.i)items=s.i;
-    else if(s.t==="table")items=s.rows.map(r=>[r[0],s.head.slice(1).map((h,k)=>r[k+1]?h+": "+r[k+1]:"").filter(Boolean).join(". ")]);
-    else if(s.t==="dd")items=s.dos.map(([a,b])=>["Do: "+a,b]).concat(s.donts.map(([a,b])=>["Don’t: "+a,b]));
-    else if(s.t==="pi")items=QUADS.map(q=>[q.name,q.desc]);
-    else if(s.t==="gloss")items=GLOSSARY[s.fw].terms.map(g=>[g[0],g[1]]);
-    else if(s.t==="rolemap")items=s.rows.map(r=>[r[0],r[1]+" "+s.cols.map((c,k)=>c+": "+r[k+2].replace(/^≈ /,"≈")).join(". ")+"."]);
-    items.forEach(([a,b],k)=>addNode({...base,id:`i:${tid}:${si}:${k}`,label:a,kind:"item",desc:b,parent:sid}));
+/** Build the node tree from topic data. `o` says how to word labels: T translates fixed words, colon/stop/sep set punctuation. */
+function buildNodes(TP,GL,GR,QD,o){
+  const M=new Map();
+  const add=n=>{n.children=[];M.set(n.id,n);if(n.parent)M.get(n.parent).children.push(n.id);return n;};
+  add({id:"root",label:o.T("Project management toolbox"),kind:"root",group:null,desc:o.T("Every framework and concept in this toolbox. Select a branch to open it; the dashed nodes lead to related ideas in other frameworks.")});
+  GR.forEach(g=>add({id:"g:"+g.id,label:g.name,kind:"group",group:g.id,parent:"root",desc:o.T(GDESC[g.id]||"")}));
+  Object.entries(TP).forEach(([tid,t])=>{
+    const tn=add({id:"t:"+tid,label:t.title,kind:"topic",group:t.group,topic:tid,parent:"g:"+t.group,desc:t.tagline});
+    t.sections.forEach((s,si)=>{
+      const base={group:t.group,topic:tid};
+      if(s.t==="p")return;
+      if(s.t==="note"){add({...base,id:`n:${tid}:${si}`,label:s.h,kind:"item",desc:s.x,parent:tn.id});return;}
+      const sid=`s:${tid}:${si}`;
+      add({...base,id:sid,label:s.t==="pi"?o.T("The grid"):o.T(s.h),kind:"section",desc:"",parent:tn.id});
+      if(s.t==="gloss"){GL[s.fw].terms.forEach((g,k)=>{const id=`i:${tid}:${si}:${k}`;add({...base,id,label:g[0],kind:"item",desc:g[1],parent:sid,fw:s.fw,ref:g[2],ex:g[3],gloss:true});if(g[3])add({...base,id:id+":ex",label:o.T("Example"),kind:"example",desc:g[3],parent:id});});return;}
+      let items=[];
+      if(s.i)items=s.i;
+      else if(s.t==="table")items=s.rows.map(r=>[r[0],s.head.slice(1).map((h,k)=>r[k+1]?h+o.colon+r[k+1]:"").filter(Boolean).join(o.stop)]);
+      else if(s.t==="dd")items=s.dos.map(([a,b])=>[o.T("Do: ")+a,b]).concat(s.donts.map(([a,b])=>[o.T("Don’t: ")+a,b]));
+      else if(s.t==="pi")items=QD.map(q=>[q.name,q.desc]);
+      else if(s.t==="rolemap")items=s.rows.map(r=>[r[0],r[1]+" "+s.cols.map((c,k)=>c+o.colon+r[k+2].replace(/^≈ /,"≈")).join(o.stop)+o.end]);
+      items.forEach(([a,b],k)=>add({...base,id:`i:${tid}:${si}:${k}`,label:a,kind:"item",desc:b,parent:sid}));
+    });
   });
-});
-NODES.forEach(n=>{if(n.kind==="section")n.desc=n.children.map(c=>NODES.get(c).label).join(", ")+".";});
+  M.forEach(n=>{if(n.kind==="section")n.desc=n.children.map(c=>M.get(c).label).join(o.sep)+o.end;});
+  return M;
+}
+const ID=x=>x;
+/* Displayed nodes use the current language. Matching (same-name terms, cross-references, keywords) is done on the English tree so it works the same in Chinese. */
+const NODES_EN = LANG==="zh" ? buildNodes(TOPICS_EN,GLOSSARY_EN,GROUPS_EN,QUADS_EN,{T:ID,colon: ": ",stop:". ",sep:", ",end:"."}) : null;
+const NODES = buildNodes(TOPICS,GLOSSARY,GROUPS,QUADS,LANG==="zh"?{T:tr,colon:"：",stop:"；",sep:"、",end:"。"}:{T:ID,colon: ": ",stop:". ",sep:", ",end:"."});
+const NX = NODES_EN||NODES;
 const LABELS=new Map();
-NODES.forEach(n=>{if(n.kind==="item"||n.kind==="section"){const k=n.label.toLowerCase();if(!LABELS.has(k))LABELS.set(k,[]);LABELS.get(k).push(n.id);}});
+NX.forEach(n=>{if(n.kind==="item"||n.kind==="section"){const k=n.label.toLowerCase();if(!LABELS.has(k))LABELS.set(k,[]);LABELS.get(k).push(n.id);}});
 /* Cross-references between glossary terms */
 const GSTOP=new Set(["value","project","product","service","output","outcome","user","customer","event","practice","enterprise","flow","change","metric","target","baseline","capability","governance","issue","story","feature","iteration","sponsor","principle","view"]);
 const XREF=new Map();
 (function(){
-  const G=[...NODES.values()].filter(n=>n.gloss);
+  const G=[...NX.values()].filter(n=>n.gloss);
   const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   G.forEach(n=>{const pats=[];const base=n.label.replace(/\s*\([^)]*\)\s*/g," ").trim();const acr=(n.label.match(/\(([^)]+)\)/)||[])[1];
     if(base.length>=3&&!GSTOP.has(base.toLowerCase()))pats.push(new RegExp("\\b"+rx(base)+"s?\\b","i"));
@@ -70,13 +78,13 @@ const XREF=new Map();
   XREF.forEach((x,id)=>x.out.forEach(o=>XREF.get(o).in.push(id)));
 })();
 function seeAlso(id){
-  const n=NODES.get(id);const out=[];
+  const n=NX.get(id);const out=[];
   if(n.gloss){const x=XREF.get(id);const text=(n.label+" "+n.desc).toLowerCase();
     const kw=Object.entries(KW).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,c])=>c>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([tid])=>"t:"+tid);
     return [...new Set([...x.same,...x.out,...x.in.slice(0,4),...kw])].slice(0,10);}
   if(n.kind==="topic"){const t=TOPICS[n.topic];(t.related||[]).concat(t.group==="frameworks"?["role-map","raid-map"]:[]).forEach(r=>{if(TOPICS[r])out.push("t:"+r);});}
   else if(n.kind==="section"||n.kind==="item"){
-    (LABELS.get(n.label.toLowerCase())||[]).forEach(o=>{const t=NODES.get(o).topic;if(o!==id&&t!==n.topic&&!out.some(x=>NODES.get(x).topic===t))out.push(o);});
+    (LABELS.get(n.label.toLowerCase())||[]).forEach(o=>{const t=NX.get(o).topic;if(o!==id&&t!==n.topic&&!out.some(x=>NX.get(x).topic===t))out.push(o);});
     const text=(n.label+" "+n.desc).toLowerCase();
     Object.entries(KW).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,s])=>s>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).forEach(([tid])=>out.push("t:"+tid));
   }
@@ -119,12 +127,12 @@ function mmLayout(){
 function renderMap(){
   main.innerHTML=`<div class="mm-wrap">
     <div class="mm-main">
-      <nav class="mm-crumbs" aria-label="Mind map path" id="mmCrumbs"></nav>
-      <div class="mm-stage" id="mmStage" aria-label="Mind map. Select a node to open it.">
+      <nav class="mm-crumbs" aria-label="${tr("Mind map path")}" id="mmCrumbs"></nav>
+      <div class="mm-stage" id="mmStage" aria-label="${tr("Mind map. Select a node to open it.")}">
         <div class="mm-world" id="mmWorld"><svg class="mm-svg" id="mmSvg" width="1" height="1" aria-hidden="true"></svg></div>
-        <div class="mm-tools"><button class="btn small" data-mmz="in" aria-label="Zoom in">+</button><button class="btn small" data-mmz="out" aria-label="Zoom out">−</button><button class="btn small" data-mmz="fit">Fit</button></div>
+        <div class="mm-tools"><button class="btn small" data-mmz="in" aria-label="${tr("Zoom in")}">+</button><button class="btn small" data-mmz="out" aria-label="${tr("Zoom out")}">−</button><button class="btn small" data-mmz="fit">${tr("Fit")}</button></div>
       </div>
-      <p class="legend mm-legend"><span>Solid lines lead deeper into a topic.</span><span>Dashed nodes link to terms that share a name, refer to each other, or relate to other topics.</span><span>Drag to pan, scroll or use the buttons to zoom. Keys: Esc goes up a level, Home returns to the overview, + and − zoom, 0 fits.</span></p>
+      <p class="legend mm-legend"><span>${tr("Solid lines lead deeper into a topic.")}</span><span>${tr("Dashed nodes link to terms that share a name, refer to each other, or relate to other topics.")}</span><span>${tr("Drag to pan, scroll or use the buttons to zoom. Keys: Esc goes up a level, Home returns to the overview, + and − zoom, 0 fits.")}</span></p>
     </div>
     <aside class="mm-panel" id="mmPanel" aria-live="polite"></aside>
   </div>`;
@@ -143,10 +151,10 @@ function drawMap(animate){
       if(animate){const pr=pos.get(mmFocus);el.style.transform=`translate(-50%,-50%) translate(${pr.x}px,${pr.y}px)`;el.getBoundingClientRect();}}
     el.className=`mm-node k-${n.kind} r-${o.role}`;
     el.style.setProperty("--gc",nodeColor(n));
-    const pre=o.role==="also"&&n.topic&&n.kind!=="topic"?`<small>${esc(TOPICS[n.topic].title)}</small>`:o.role==="up"?`<small>Back to</small>`:"";
+    const pre=o.role==="also"&&n.topic&&n.kind!=="topic"?`<small>${esc(TOPICS[n.topic].title)}</small>`:o.role==="up"?`<small>${tr("Back to")}</small>`:"";
     const cnt=n.children.length&&o.role!=="focus"&&!n.gloss?`<i>${n.children.length}</i>`:"";
-    el.innerHTML=n.kind==="example"?`<small>Example</small><span>${esc(n.desc)}</span>`:`${pre}<span>${esc(n.label)}</span>${cnt}`;
-    el.setAttribute("aria-label",(o.role==="focus"?"Current: ":o.role==="also"?"Related: ":o.role==="up"?"Back to: ":"")+n.label+(n.children.length?`, ${n.children.length} branches`:""));
+    el.innerHTML=n.kind==="example"?`<small>${tr("Example")}</small><span>${esc(n.desc)}</span>`:`${pre}<span>${esc(n.label)}</span>${cnt}`;
+    el.setAttribute("aria-label",(o.role==="focus"?tr("Current: "):o.role==="also"?tr("Related: "):o.role==="up"?tr("Back to: "):"")+n.label+(n.children.length?tr(", {n} branches",{n:n.children.length}):""));
     el.style.transform=`translate(-50%,-50%) translate(${o.x}px,${o.y}px)`;
   });
   mmSvg.innerHTML=edges.map(([a,b,d])=>{const p=pos.get(a),q=pos.get(b);const mx=(p.x+q.x)/2,my=(p.y+q.y)/2;const dx=q.x-p.x,dy=q.y-p.y;const cx=mx-dy*0.12,cy=my+dx*0.12;const n=NODES.get(b);
@@ -157,17 +165,17 @@ function renderPanel(){
   const n=NODES.get(mmFocus);const path=pathTo(mmFocus);
   $("#mmCrumbs").innerHTML=path.map((id,i)=>i===path.length-1?`<span aria-current="location">${esc(NODES.get(id).label)}</span>`:`<button class="crumb" data-focus="${id}">${esc(NODES.get(id).label)}</button><span aria-hidden="true">/</span>`).join("");
   const sa=seeAlso(mmFocus);
-  const kindName={root:"Overview",group:"Group",topic:"Topic",section:"Section",item:n.gloss?"Glossary term":"Concept",example:"Example"}[n.kind];
+  const kindName=tr({root:"Overview",group:"Group",topic:"Topic",section:"Section",item:n.gloss?"Glossary term":"Concept",example:"Example"}[n.kind]);
   $("#mmPanel").innerHTML=`<div style="--gc:${nodeColor(n)}" class="mm-card">
-    <p class="mm-kind">${kindName}${n.group?` in ${esc(GN[n.group])}`:""}${n.topic&&n.kind!=="topic"?`, ${esc(TOPICS[n.topic].title)}`:""}</p>
+    <p class="mm-kind">${kindName}${n.group?tr(" in {g}",{g:esc(GN[n.group])}):""}${n.topic&&n.kind!=="topic"?`, ${esc(TOPICS[n.topic].title)}`:""}</p>
     <h2>${esc(n.label)}</h2>
     ${n.desc?`<p class="mm-desc">${esc(n.desc)}</p>`:""}
-    <div class="btns">${n.topic?`<a class="btn small" href="#${n.topic}">Open ${esc(TOPICS[n.topic].title)} page</a>`:""}${n.parent?`<button class="btn small" data-focus="${n.parent}">Up one level</button>`:""}</div>
-    ${n.children.filter(c=>NODES.get(c).kind!=="example").length?`<h3>Branches</h3><ul class="mm-list">${n.children.filter(c=>NODES.get(c).kind!=="example").map(c=>`<li><button data-focus="${c}">${esc(NODES.get(c).label)}</button></li>`).join("")}</ul>`:""}
-    ${n.ref?`<p class="mm-src">Source: ${glRef(n.fw,n.ref)}</p>`:""}
-    ${n.ex?`<div class="mm-ex"><b>Example</b><p>${esc(n.ex)}</p></div>`:""}
-    ${XREF.has(mmFocus)?(()=>{const x=XREF.get(mmFocus);const blk=(h,ids)=>ids.length?`<h3>${h}</h3><ul class="mm-list">${ids.map(c=>{const m=NODES.get(c);return `<li><button data-focus="${c}">${esc(m.label)} <small>in ${esc(TOPICS[m.topic].title)}</small></button></li>`;}).join("")}</ul>`:"";return blk("Same term in other glossaries",x.same)+blk("Refers to",x.out)+blk("Referred to by",x.in);})():""}
-    ${!XREF.has(mmFocus)&&sa.length?`<h3>Related elsewhere</h3><ul class="mm-list">${sa.map(c=>{const m=NODES.get(c);return `<li><button data-focus="${c}">${esc(m.label)}${m.kind!=="topic"?` <small>in ${esc(TOPICS[m.topic].title)}</small>`:""}</button></li>`;}).join("")}</ul>`:""}
+    <div class="btns">${n.topic?`<a class="btn small" href="#${n.topic}">${tr("Open {t} page",{t:esc(TOPICS[n.topic].title)})}</a>`:""}${n.parent?`<button class="btn small" data-focus="${n.parent}">${tr("Up one level")}</button>`:""}</div>
+    ${n.children.filter(c=>NODES.get(c).kind!=="example").length?`<h3>${tr("Branches")}</h3><ul class="mm-list">${n.children.filter(c=>NODES.get(c).kind!=="example").map(c=>`<li><button data-focus="${c}">${esc(NODES.get(c).label)}</button></li>`).join("")}</ul>`:""}
+    ${n.ref?`<p class="mm-src">${tr("Source:")} ${glRef(n.fw,n.ref)}</p>`:""}
+    ${n.ex?`<div class="mm-ex"><b>${tr("Example")}</b><p>${esc(n.ex)}</p></div>`:""}
+    ${XREF.has(mmFocus)?(()=>{const x=XREF.get(mmFocus);const blk=(h,ids)=>ids.length?`<h3>${h}</h3><ul class="mm-list">${ids.map(c=>{const m=NODES.get(c);return `<li><button data-focus="${c}">${esc(m.label)} <small>${tr("in {t}",{t:esc(TOPICS[m.topic].title)})}</small></button></li>`;}).join("")}</ul>`:"";return blk(tr("Same term in other glossaries"),x.same)+blk(tr("Refers to"),x.out)+blk(tr("Referred to by"),x.in);})():""}
+    ${!XREF.has(mmFocus)&&sa.length?`<h3>${tr("Related elsewhere")}</h3><ul class="mm-list">${sa.map(c=>{const m=NODES.get(c);return `<li><button data-focus="${c}">${esc(m.label)}${m.kind!=="topic"?` <small>${tr("in {t}",{t:esc(TOPICS[m.topic].title)})}</small>`:""}</button></li>`;}).join("")}</ul>`:""}
   </div>`;
 }
 function setFocus(id,fromNode){

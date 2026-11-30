@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- Router ---------- */
-const VIEW_TITLES={home:"Library",map:"Mind map",glossary:"Glossary",practices:"Best practices",compare:"Compare frameworks"};
+const VIEW_TITLES={home:tr("Library"),map:tr("Mind map"),glossary:tr("Glossary"),practices:tr("Best practices"),compare:tr("Compare frameworks")};
 let firstRoute=true;
 function route(){
   const h=(location.hash||"").slice(1)||"home";
@@ -14,7 +14,7 @@ function route(){
   else renderHome();
   const key=TOPICS[h]||VIEW_TITLES[h]?h:"home";
   markActive(key);
-  document.title=(TOPICS[key]?TOPICS[key].title.replace(/®/g,""):VIEW_TITLES[key])+" – PM Toolbox";
+  document.title=(TOPICS[key]?TOPICS[key].title.replace(/®/g,""):VIEW_TITLES[key])+" – "+tr("PM Toolbox");
   window.scrollTo(0,0);
   if(!firstRoute)focusHeading();
   firstRoute=false;

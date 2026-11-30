@@ -4,7 +4,7 @@
   --primary:#3B5BDB; --on-primary:#FFFFFF; --primary-container:#DDE3FF; --on-primary-container:#0A1B6B;
   --c-frameworks:#3B5BDB; --c-people:#007A6C; --c-raid:#A15C00; --c-concepts:#7A3FC0; --c-bestpractices:#C2306B;
   --on-accent:#FFFFFF; --danger:#B3261E; --ok:#1E7A3C; --focus:#3B5BDB;
-  --sans:"Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --sans:"Source Sans Pro","Source Sans 3","Source Han Serif SC","Source Han Serif CN","Noto Serif SC","Songti SC",SimSun,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --serif:var(--sans);
   --e1:0 1px 2px rgba(20,24,50,.12),0 1px 3px 1px rgba(20,24,50,.08);
   --e2:0 1px 2px rgba(20,24,50,.14),0 2px 6px 2px rgba(20,24,50,.1);
@@ -362,3 +362,9 @@ details.fold>:last-child{margin-bottom:14px}
 details.fold .tbl-wrap{box-shadow:0 0 0 1px var(--line)}
 .toc-all{margin-left:auto;flex:none;white-space:nowrap;border:0;background:var(--primary-container);color:var(--on-primary-container);font-size:.84rem;font-weight:500;padding:6px 14px;border-radius:8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){details.fold>summary::after{transition:none}}
+
+/* Language switch */
+.lang-btn{flex:none;height:36px;min-width:52px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;font-weight:600;font-size:.88rem;cursor:pointer;transition:background .15s}
+.lang-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+:lang(zh) body{letter-spacing:.01em}
+:lang(zh) .brand,:lang(zh) h1,:lang(zh) h2{letter-spacing:0}

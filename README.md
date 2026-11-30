@@ -10,6 +10,8 @@ No backend, no build step, no tracking. Everything runs in the browser.
 - **Mind map**: radial, drill-down view of every topic, section and glossary term. Dashed links connect terms that share a name across frameworks, refer to each other in their definitions or examples, or relate to other topics. Each glossary term shows its source and a worked example.
 - **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** across all topics and glossary entries.
+- **Best practices**: how well-known organizations adopt PM frameworks, with strategies, dos and don'ts and sources.
+- **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Serif (loaded as Noto Serif SC from Google Fonts, same design).
 - **Offline**: installable as a PWA when served over HTTPS.
 
 ## Run locally
@@ -32,6 +34,9 @@ js/data/glossary.js        Framework glossaries: sources and [term, definition, 
 js/data/glossary-examples.js  Examples for framework glossary terms, keyed by term
 js/data/glossary-concepts.js  Glossaries for related concepts, with examples inline
 js/data/compare.js         "Frameworks side by side" table
+js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
+js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
+js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
 js/core.js                 Utilities, sidebar, section renderer
 js/glossary.js             Merges glossary data, glossary tables and the Glossary page
 js/views.js                Home, topic pages, search, role-map column toggles
@@ -43,6 +48,10 @@ scripts/build-single.mjs   Bundles everything into dist/pm-toolbox.html
 ```
 
 Scripts are plain (non-module) scripts loaded in order, so the app also runs from `file://`.
+
+## Translating
+
+Interface text is wrapped in `tr("English text")` and translated in `js/i18n/zh-ui.js`. Content is translated by copy: `js/i18n/zh-topics.js` and `zh-glossary.js` mirror the structure of the English data, and ids, URLs and `fw` keys must stay unchanged. The tests check the structure matches, every `tr()` key has a translation, and little English text is left.
 
 ## Editing content
 
