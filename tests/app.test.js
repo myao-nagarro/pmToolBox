@@ -76,13 +76,30 @@ test("glossary page filters by text and framework", async () => {
   assert.equal(rows(), 25);
 });
 
-test("search finds topics and highlights the match", async () => {
+test("search suggests topics and terms as you type; Enter searches all text and highlights the match", async () => {
   const { w, d } = await loadApp();
   const q = d.querySelector("#q");
   q.value = "tolerance"; q.dispatchEvent(new w.Event("input", { bubbles: true }));
-  await new Promise(r => setTimeout(r, 200));
+  const opts = [...d.querySelectorAll("#suggest [role=option]")];
+  assert.ok(opts.length >= 2, "suggestions shown");
+  assert.equal(q.getAttribute("aria-expanded"), "true");
+  assert.ok(opts.some(o => /Tolerance/.test(o.textContent)), "glossary term suggested");
+  q.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
   assert.ok(d.querySelectorAll(".results li").length >= 2);
   assert.ok(d.querySelector(".results mark"));
+  assert.equal(d.querySelector("#suggest").hidden, true);
+});
+
+test("search suggestions: arrow keys choose, Enter opens a topic", async () => {
+  const { w, d } = await loadApp();
+  const q = d.querySelector("#q");
+  q.value = "raci"; q.dispatchEvent(new w.Event("input", { bubbles: true }));
+  q.dispatchEvent(new w.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+  assert.equal(d.querySelector('#suggest [aria-selected="true"]').id, "sg-0");
+  assert.equal(q.getAttribute("aria-activedescendant"), "sg-0");
+  q.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r, 30));
+  assert.equal(w.location.hash, "#raci");
 });
 
 test("mind map: collapsed overview, hover expands one branch, examples and cross-references", async () => {
@@ -173,16 +190,6 @@ test("best practices: ten organizations, filterable overview, sourced pages, TOG
   assert.deepEqual(errors, []);
 });
 
-test("RAID across frameworks: one row per RAID element, one cell per framework", async () => {
-  const { d, data, errors } = await loadApp("raid-map");
-  const rows = [...d.querySelectorAll("table.rolemap tbody tr")];
-  assert.deepEqual(rows.map(r => r.querySelector("th").childNodes[0].textContent), ["Risks", "Assumptions", "Issues", "Dependencies"]);
-  rows.forEach(r => assert.equal(r.querySelectorAll("td").length, 7));
-  assert.match(d.querySelector("table.rolemap thead th").textContent, /RAID element/);
-  assert.equal(data("TOPICS")["raid-map"].group, "raid");
-  assert.deepEqual(errors, []);
-});
-
 test("landing page is a compact hub; topic sections are collapsible; compare has its own page", async () => {
   const { w, d, errors } = await loadApp();
   assert.ok(d.querySelectorAll(".index .card").length >= 5);
@@ -219,7 +226,7 @@ test("Chinese: every interface string used with tr() has a translation", async (
   const { data } = await loadApp("", "zh-CN");
   const ui = data("ZH_UI");
   const read = f => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
-  const js = ["core", "views", "glossary", "mindmap", "router", "glossary-init"].map(f => read("js/" + f + ".js")).join("\n");
+  const js = ["core", "views", "glossary", "mindmap", "router", "glossary-init", "ui-extras"].map(f => read("js/" + f + ".js")).join("\n");
   const keys = new Set();
   const lit = /\btr\(\s*(?:"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`)/g;
   for (const m of js.matchAll(lit)) keys.add(m[1] ?? m[2]);
@@ -229,7 +236,7 @@ test("Chinese: every interface string used with tr() has a translation", async (
   for (const m of html.matchAll(/data-i18n="([^"]+)"/g)) keys.add(m[1]);
   for (const m of html.matchAll(/data-i18n-attrs="([^"]+)"/g)) m[1].split(";").forEach(p => keys.add(p.split("|")[1]));
   ["Scrum / Agile", "SAFe / scaling", "Kanban / flow", "Stage-gate / predictive", "Hybrid", "OKRs", "DevOps / SRE",
-    "Overview", "Group", "Topic", "Section", "Glossary term", "Concept", "Example"].forEach(k => keys.add(k));
+    "Overview", "Group", "Topic", "Section", "Glossary term", "Concept", "Example", "Research", "Government", "Company source", "Standard or professional body", "Press, blog or wiki", "Web", "Page"].forEach(k => keys.add(k));
   const missing = [...keys].filter(k => k && !(k in ui));
   assert.deepEqual(missing, []);
 });
@@ -238,7 +245,6 @@ test("Chinese: site loads in Chinese and every page renders", async () => {
   const { w, d, data, errors } = await loadApp("", "zh-CN");
   assert.equal(d.documentElement.lang, "zh-CN");
   assert.equal(data("LANG"), "zh");
-  assert.equal(data("GN").raid, "RAID", "RAID keeps its English name");
   assert.match(d.querySelector(".top-nav").textContent, /资料库/);
   assert.equal(d.querySelector("#langBtn").textContent, "EN");
   assert.ok(CJK.test(d.querySelector(".index").textContent), "home cards in Chinese");
@@ -334,7 +340,7 @@ test("Waterfall model: page, glossary, comparison columns and every organization
   assert.ok(data("GLOSSARY").waterfall.terms.length >= 16);
   assert.ok(data("GL_ORDER").includes("waterfall"));
   assert.equal(data("COMPARE")[0][1], "waterfall");
-  for (const id of ["role-map", "raid-map"]) {
+  for (const id of ["role-map"]) {
     const rm = T[id].sections.find(s => s.t === "rolemap");
     assert.equal(rm.cols[0], "Waterfall");
     assert.equal(rm.cols.length, 7);
@@ -394,36 +400,36 @@ test("every organization shows its logo in its own colours on a white tile", asy
   assert.equal(new Set(idsInSvg).size, idsInSvg.length, "SVG ids are unique across logos");
 });
 
-test("PM Tools: RACI, RAPID and Power–interest matrices sit under PM Tools, with RAID nested inside", async () => {
+test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit directly under PM Tools; the RAID pages are gone", async () => {
   const { d, data } = await loadApp();
   const T = data("TOPICS");
   assert.equal(T.raci.title, "RACI matrix");
   assert.equal(T.rapid.title, "RAPID matrix");
   assert.equal(T["power-interest"].title, "Power–interest matrix");
-  for (const id of ["raci", "rapid", "power-interest"]) assert.equal(T[id].group, "tools", id);
-  const g = data("GROUPS");
-  assert.equal(g.filter(x => !x.parent).map(x => x.id).join(), "frameworks,people,tools,concepts,bestpractices");
-  assert.equal(g.find(x => x.id === "raid").parent, "tools");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest");
+  assert.equal(data("GROUPS").map(x => x.id).join(), "frameworks,people,tools,concepts,bestpractices");
   assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
+  for (const gone of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(!T[gone], gone + " removed");
+  /* no page links to a removed page */
+  Object.entries(T).forEach(([id, x]) => (x.related || []).forEach(r => assert.ok(T[r], `${id} links to missing ${r}`)));
   const tools = d.querySelector("#grp-tools");
-  assert.ok(tools.querySelector("li.sub #grp-raid"), "RAID nested in the sidebar");
-  assert.ok([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).includes("RACI matrix"));
+  assert.ok(!tools.querySelector("li.sub"), "no nested RAID group");
+  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "RAID log,RACI matrix,RAPID matrix,Power–interest matrix");
   const card = [...d.querySelectorAll(".index .card")].find(c => /PM Tools/.test(c.querySelector("h2").textContent));
-  assert.ok(card.querySelector(".subcard .tiles a"), "RAID tiles inside the PM Tools card");
+  assert.equal(card.querySelectorAll(".tiles a").length, 4);
+  assert.ok(!card.querySelector(".subcard"));
 });
-
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
   const { w, d, data, errors } = await loadApp("raid-log");
   const T = data("TOPICS");
-  const raid = Object.keys(T).filter(k => T[k].group === "raid");
-  assert.equal(raid[0], "raid-log");
+  assert.equal(T["raid-log"].group, "tools");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools")[0], "raid-log");
   assert.equal(T["raid-log"].title, "RAID log");
   const heads = T["raid-log"].sections.map(s => s.h).filter(Boolean);
   for (const h of ["Why keep a RAID log", "What goes in it", "How to create one", "Example entries", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
   const refs = T["raid-log"].sections.find(s => s.h === "Scholarly references").i;
   assert.ok(refs.length >= 8 && refs.every(r => r.length === 3 && (r[2] === "" || /^https?:/.test(r[2]))));
-  for (const id of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(T[id].related.includes("raid-log"), id);
-  assert.match(d.querySelector(".topic-head .tab").textContent, /PM Tools › RAID/);
+  assert.match(d.querySelector(".topic-head .tab").textContent, /^\s*PM Tools\s*$/);
   assert.deepEqual(errors, []);
 });
 
@@ -439,4 +445,72 @@ test("an updated date is shown next to the title, in both languages", async () =
 test("Chinese: Meta is listed as plain Meta", async () => {
   const { data } = await loadApp("", "zh-CN");
   assert.equal(data("TOPICS")["bp-meta"].title, "Meta");
+});
+
+test("orientation and trust: purpose line, role paths, About page, footer, skip link", async () => {
+  const { w, d, data, errors } = await loadApp();
+  assert.ok(d.querySelector(".intro .roles a"), "role entry points on the landing page");
+  assert.equal(d.querySelectorAll(".roles a").length, data("PATHS").length);
+  assert.ok(d.querySelector("#siteFoot a[href='#about']") && d.querySelector("#siteFoot a[href$='issues']"), "footer links");
+  assert.ok(d.querySelector("#siteFoot .foot-date"), "updated date in the footer");
+  assert.ok(d.querySelector("a.skip"), "skip link");
+  assert.ok(d.querySelector(".top-nav a[href='#paths']"), "Learn in the main navigation");
+  await go(w, "about");
+  assert.match(d.querySelector("main h1").textContent, /About PM Toolbox/);
+  assert.ok(d.querySelectorAll(".about .ev").length >= 6, "evidence legend");
+  await go(w, "paths:agile");
+  const paths = d.querySelectorAll(".path");
+  assert.equal(paths.length, 5);
+  assert.ok(d.querySelector("#path-agile.sel"), "selected path highlighted");
+  const T = data("TOPICS");
+  for (const p of data("PATHS")) for (const [id] of p.steps) assert.ok(T[id] || ["compare", "practices"].includes(id), `${p.id}: unknown step ${id}`);
+  assert.deepEqual(errors, []);
+});
+
+test("topic pages show reading time, last update, source count, key takeaways and cite actions", async () => {
+  const { w, d, data } = await loadApp("raid-log");
+  assert.match(d.querySelector(".topic-head .meta").textContent, /\d+ min read.*Updated .*\d+ sources \(\d+ scholarly\)/);
+  assert.equal(d.querySelectorAll(".takeaways li").length, 3);
+  assert.ok(d.querySelector('[data-act="cite"]') && d.querySelector('[data-act="copy-link"]'));
+  const T = data("TOPICS");
+  for (const id of Object.keys(data("TAKEAWAYS"))) { assert.ok(T[id], id); assert.equal(data("TAKEAWAYS")[id].length, 3); }
+  /* copy link uses the clipboard and shows a confirmation */
+  let copied = "";
+  Object.defineProperty(w.navigator, "clipboard", { value: { writeText: s => { copied = s; return Promise.resolve(); } }, configurable: true });
+  d.querySelector('[data-act="cite"]').click();
+  await new Promise(r => setTimeout(r, 20));
+  assert.match(copied, /^PM Toolbox\. \(\d{4}\)\. RAID log\. .*#raid-log \(last updated \d{4}-\d{2}-\d{2}\)\.$/);
+  assert.equal(d.querySelector("#toast").textContent, "Citation copied");
+});
+
+test("source links carry an evidence label and warn that they open a new tab", async () => {
+  const { w, d, data } = await loadApp("raid-log");
+  const ev = data("evidenceOf");
+  const e = (u, f) => data(`evidenceOf(${JSON.stringify(u)}, ${JSON.stringify(f || null)})`);
+  assert.equal(e("https://doi.org/10.1000/x"), "research");
+  assert.equal(e("https://www.gov.uk/government/publications/x"), "gov");
+  assert.equal(e("https://www.pmi.org/learning/x"), "standard");
+  assert.equal(e("https://aws.amazon.com/executive-insights/x"), "company");
+  assert.equal(e("https://en.wikipedia.org/wiki/Waterfall"), "press");
+  assert.equal(e("https://example.org/x"), "web");
+  assert.equal(e("https://example.org/x", "research"), "research");
+  const items = [...d.querySelectorAll(".src-list li")].filter(li => li.querySelector("a"));
+  assert.ok(items.length >= 15 && items.every(li => li.querySelector(".ev")), "every linked source has a label");
+  assert.ok(items.every(li => /opens in a new tab/.test(li.querySelector("a .sr").textContent)));
+  assert.ok(d.querySelectorAll(".ev-research").length >= 8, "scholarly references labelled as research");
+});
+
+test("Chinese: new pages and interface text are translated", async () => {
+  const { w, d, data, errors } = await loadApp("", "zh-CN");
+  assert.match(d.querySelector(".intro").textContent, /有研究依据/);
+  assert.match(d.querySelector("#siteFoot").textContent, /关于与方法/);
+  await go(w, "paths");
+  assert.match(d.querySelector("main h1").textContent, /学习路径/);
+  assert.ok(/[㐀-鿿]/.test(d.querySelector(".path-steps p").textContent));
+  await go(w, "about");
+  assert.match(d.querySelector("main h1").textContent, /关于 PM 工具箱/);
+  await go(w, "scrum");
+  assert.match(d.querySelector(".takeaways h2").textContent, /要点/);
+  assert.match(d.querySelector(".meta").textContent, /阅读约 \d+ 分钟/);
+  assert.deepEqual(errors, []);
 });

@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- Mind map ---------- */
-const GDESC={tools:"Logs and registers that help run a project.",frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",raid:"Controls for risks, assumptions, issues and dependencies.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
+const GDESC={tools:"Logs, registers and matrices that help run a project.",frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
 const KW={
   "raid-log":["raid log","risk register","issue log","assumption log","dependency log"],
   waterfall:["waterfall","v-model","sequential","big design up front","phase gate","requirements specification"],
@@ -14,10 +14,6 @@ const KW={
   rapid:["decide","decision","veto","rapid"],
   "power-interest":["stakeholder"],
   "role-map":["role"],
-  risk:["risk"],
-  assumptions:["assumption"],
-  issues:["issue","off-specification","exception"],
-  dependencies:["dependenc"],
   okr:["okr","key result"],
   kpi:["kpi","metric","measure","indicator"],
   "business-justification":["business case","benefit","justification"],
@@ -84,7 +80,7 @@ function seeAlso(id){
   if(n.gloss){const x=XREF.get(id);const text=(n.label+" "+n.desc).toLowerCase();
     const kw=Object.entries(KW).filter(([tid])=>TOPICS[tid]).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,c])=>c>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([tid])=>"t:"+tid);
     return [...new Set([...x.same,...x.out,...x.in.slice(0,4),...kw])].slice(0,10);}
-  if(n.kind==="topic"){const t=TOPICS[n.topic];(t.related||[]).concat(t.group==="frameworks"?["role-map","raid-map"]:[]).forEach(r=>{if(TOPICS[r])out.push("t:"+r);});}
+  if(n.kind==="topic"){const t=TOPICS[n.topic];(t.related||[]).concat(t.group==="frameworks"?["role-map"]:[]).forEach(r=>{if(TOPICS[r])out.push("t:"+r);});}
   else if(n.kind==="section"||n.kind==="item"){
     (LABELS.get(n.label.toLowerCase())||[]).forEach(o=>{const t=NX.get(o).topic;if(o!==id&&t!==n.topic&&!out.some(x=>NX.get(x).topic===t))out.push(o);});
     const text=(n.label+" "+n.desc).toLowerCase();

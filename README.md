@@ -6,10 +6,11 @@ No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools covers the RACI, RAPID and power–interest matrices and, nested under it, RAID: the RAID log, risks, assumptions, issues, dependencies and RAID across frameworks. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log and the RACI, RAPID and power–interest matrices. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
-- **Search** across all topics and glossary entries.
+- **Search** with suggestions as you type (topics, glossary terms and pages; arrow keys and Enter) and full-text results on Enter.
+- **Orientation and trust**: role-based learning paths, an About and method page, key takeaways on the core pages, reading time, last-updated date and source counts on every page, evidence labels on every source link (a guide to the kind of source, not a quality score), copy-link and cite actions, a footer with feedback links, a skip link, 44px touch targets on touch screens and a print stylesheet. See `UX-AUDIT.md` for the audit behind these changes.
 - **Best practices**: 17 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
 - **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Sans (loaded as Noto Sans SC from Google Fonts, same design).
 - **Offline**: installable as a PWA when served over HTTPS.
@@ -38,7 +39,9 @@ js/data/waterfall.js       Waterfall model page and glossary, its columns in the
 js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
-js/core.js                 Utilities, sidebar, section renderer
+js/data/guide.js          Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
+js/ui-extras.js            Search suggestions, footer, skip link, copy and cite, back to top, print
+js/core.js                 Utilities, sidebar, evidence labels, section renderer
 js/glossary.js             Merges glossary data, glossary tables and the Glossary page
 js/views.js                Home, topic pages, search, role-map column toggles
 js/mindmap.js              Mind map model, cross-references, layout, rendering, interaction

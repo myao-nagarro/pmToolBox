@@ -1,7 +1,7 @@
 "use strict";
 /* Simplified Chinese interface text. Keys are the English strings used with tr(). */
 const ZH_TOPICS = {}, ZH_GL = {};
-const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", tools:"项目管理工具", raid:"RAID", concepts:"相关概念", bestpractices:"最佳实践"};
+const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", tools:"项目管理工具", concepts:"相关概念", bestpractices:"最佳实践"};
 Object.assign(ZH_UI, {
   /* header and page chrome */
   "PM Toolbox":"PM 工具箱", "Menu":"菜单", "PM Toolbox home":"PM 工具箱首页",
@@ -10,13 +10,25 @@ Object.assign(ZH_UI, {
   "Collapse or expand the topic list":"展开或收起主题列表", "Toggle topic list":"切换主题列表", "Toggle theme":"切换主题", "Toggle dark theme":"切换深色主题",
   "Switch to light theme":"切换为浅色主题", "Switch to dark theme":"切换为深色主题",
   "PM Toolbox needs JavaScript to show its content.":"PM 工具箱需要启用 JavaScript 才能显示内容。",
-  "Language":"语言", "Updated {d}":"更新于 {d}", "Last updated":"最近更新", "Switch to Chinese":"切换为中文", "Switch to English":"切换为英文",
+  "Language":"语言",
+  /* audit improvements */
+  "Skip to content":"跳到正文", "Learn":"学习", "Learning paths":"学习路径", "About":"关于", "Where to start for your role":"按你的角色选择起点", "Method, sources and limits":"方法、来源与局限",
+  "Back to top":"回到顶部", "Page":"页面", "Overview":"总览",
+  "A research-backed reference to project management frameworks, tools and practice.":"有研究依据的项目管理框架、工具和实践参考。", "How it is built":"内容如何形成", "Start here":"从这里开始", "Start here by role":"按角色开始",
+  "{n} min read":"阅读约 {n} 分钟", "Updated {d}":"更新于 {d}", "{n} sources":"{n} 个来源", "{n} scholarly":"其中 {n} 个学术来源", "Key takeaways":"要点", "Copy link":"复制链接", "Cite this page":"引用本页", "Link copied":"链接已复制", "Citation copied":"引用已复制", "Copy this text":"请复制此文本",
+  "Where to start for your role: a short, ordered route through the topics that matter most.":"按角色选择起点：沿着最重要的主题，按顺序走一条简短的路线。",
+  "Report an issue":"报告问题", "Source on GitHub":"GitHub 源码", "(opens in a new tab)":"（在新标签页打开）", "Label":"标签", "Typically":"通常包括", "About and method":"关于与方法", "Site information":"网站信息",
+  "Summaries are paraphrased and are not endorsed by the organizations or standards bodies mentioned. PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners.":"摘要为意译，并未获得文中提及的组织或标准机构的认可。PMBOK、PRINCE2、SAFe、ITIL 和 TOGAF 均为其各自所有者的商标。",
+  "Source type: {t}":"来源类型：{t}", "Research":"研究", "Government":"政府", "Company source":"企业来源", "Standard or professional body":"标准或专业机构", "Press, blog or wiki":"媒体、博客或维基", "Web":"网页",
+  "Peer-reviewed papers, journals, case studies and academic repositories":"同行评议论文、期刊、案例研究和学术资料库", "Government and public-body guidance and audits":"政府和公共机构的指南与审计", "Standards, professional bodies and framework owners":"标准、专业机构和框架所有者", "The organization’s own pages, documentation and engineering blogs":"组织自己的网页、文档和工程博客", "News, blogs, community posts and wikis (secondary)":"新闻、博客、社区帖子和维基（二手资料）", "Anything else":"其他",
+  "No matching topic or term. Press Enter to search all text.":"没有匹配的主题或术语。按 Enter 键搜索全部文本。", "Search all text for “{q}”":"在全部文本中搜索“{q}”",
+ "Updated {d}":"更新于 {d}", "Last updated":"最近更新", "Switch to Chinese":"切换为中文", "Switch to English":"切换为英文",
   /* sidebar */
   "Compare frameworks":"框架对比", "Side by side":"并排比较", "Best practices overview":"最佳实践总览", "How leading organizations run projects":"领先组织如何管理项目",
   "Navigate every concept and its links":"浏览每个概念及其关联", "Key terms per framework, with sources":"各框架关键术语及出处",
   /* home */
-  "Principles, roles and artefacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定", "Risks, assumptions, issues, dependencies":"风险、假设、问题项、依赖",
-  "Logs and registers for running a project":"用于管理项目的日志和登记册", "Logs and registers that help run a project.":"帮助管理项目的日志和登记册。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
+  "Principles, roles and artefacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定",
+  "Logs, registers and matrices for running a project":"用于管理项目的日志、登记册和矩阵", "Logs, registers and matrices that help run a project.":"帮助管理项目的日志、登记册和矩阵。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
   "PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.":"PMBOK、PRINCE2、SAFe、ITIL 和 TOGAF 均为其各自所有者的商标。内容为意译摘要，完整细节请查阅官方出版物。",
   /* compare */
   "Frameworks side by side":"框架并排对比", "A quick way to choose, or to combine them in a hybrid approach.":"帮助你快速选择，或在混合式方法中组合使用。",
@@ -61,7 +73,6 @@ Object.assign(ZH_UI, {
   "Every framework and concept in this toolbox. Select a branch to open it; the dashed nodes lead to related ideas in other frameworks.":"本工具箱中的所有框架和概念。选择一个分支即可展开；虚线节点指向其他框架中的相关概念。",
   "End-to-end ways of running projects, programmes and services.":"管理项目、项目集和服务的端到端方法。",
   "Who does what, who decides, and who needs to be engaged.":"谁做什么、谁来决定、哪些人需要参与。",
-  "Controls for risks, assumptions, issues and dependencies.":"针对风险、假设、问题项和依赖的管控方法。",
   "Ideas that connect projects to strategy, value and architecture.":"把项目与战略、价值和架构联系起来的理念。",
   "How leading companies and organizations run projects, with sources.":"领先企业和组织如何管理项目，并附来源。",
   "Example":"示例", "Mind map path":"思维导图路径",

@@ -1,8 +1,8 @@
 "use strict";
-/* ---------- RAID log page (PM Tools > RAID) ----------
-   Applied as a patch on the other data, in English here and in Chinese from i18n-apply.js. */
+/* ---------- RAID log page (PM Tools) ----------
+   Inserted here in English; the Chinese text is overlaid in i18n-apply.js. */
 const RAIDLOG_TOPIC = {
- "group": "raid",
+ "group": "tools",
  "title": "RAID log",
  "tagline": "One shared, owned and regularly reviewed list of a project’s risks, assumptions, issues and dependencies.",
  "sections": [
@@ -478,27 +478,16 @@ const RAIDLOG_TOPIC = {
   }
  ],
  "related": [
-  "risk",
-  "assumptions",
-  "issues",
-  "dependencies",
-  "raid-map",
   "pmbok",
   "prince2",
   "scrum",
   "safe"
  ]
 };
-/** Link the other RAID pages to the RAID log. */
-function applyRaidLogPatch(T) {
-  ["risk", "assumptions", "issues", "dependencies", "raid-map"].forEach(id => {
-    if (T[id] && !T[id].related.includes("raid-log")) T[id].related.push("raid-log");
-  });
-}
-/* Add the page first among the RAID topics. */
+/* Add the page first among the PM Tools, and drop links to pages that do not exist. */
 (function () {
   const rest = Object.entries(TOPICS);
   Object.keys(TOPICS).forEach(k => { delete TOPICS[k]; });
-  rest.forEach(([k, v]) => { if (k === "risk") TOPICS["raid-log"] = RAIDLOG_TOPIC; TOPICS[k] = v; });
-  applyRaidLogPatch(TOPICS);
+  rest.forEach(([k, v]) => { if (k === "raci") TOPICS["raid-log"] = RAIDLOG_TOPIC; TOPICS[k] = v; });
+  Object.values(TOPICS).forEach(t => { if (t.related) t.related = t.related.filter(r => TOPICS[r]); });
 })();

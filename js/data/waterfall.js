@@ -17,19 +17,14 @@ const WF_CMP = {
     ["Project office and configuration manager", "项目办公室和配置管理员"],
     ["Change control board", "变更控制委员会"],
     ["Chief architect or design review board", "首席架构师或设计评审委员会"]],
-  raidMap: [ /* Risks, Assumptions, Issues, Dependencies */
-    ["Risk register and risk management plan; risks are assessed at each phase gate. Late integration and testing can hide risk until the end", "风险登记册和风险管理计划；在每个阶段关口评估风险。集成和测试靠后，会让风险拖到末期才暴露"],
-    ["Recorded in the requirements specification and the plan; validated at phase reviews", "记录在需求规格说明和计划中；在阶段评审时验证"],
-    ["Issue log with escalation to the project manager or steering committee; changes go to the change control board", "问题日志，上报至项目经理或指导委员会；变更提交变更控制委员会"],
-    ["Logical relationships in the schedule network, plus hand-offs between phases and with external suppliers", "进度网络中的逻辑关系，以及阶段之间和与外部供应商之间的交接"]],
   raci: [ "Waterfall model", "Roles are fixed per phase in the project plan and contract: sponsor, project manager, analysts, designers, developers, testers and a change control board. Named approvers sign off to close each phase.", "Natural fit: a RACI matrix per phase or deliverable is a standard waterfall artefact.",
           "瀑布模型", "角色按阶段固定在项目计划和合同中：发起人、项目经理、分析师、设计师、开发人员、测试人员和变更控制委员会。由指定的批准人签字后，该阶段才算结束。", "天然契合：按阶段或可交付成果制定 RACI 矩阵，是瀑布式项目的标准工件。"],
   rapid: [ "Waterfall model", "Decisions are made at phase gates and by the change control board; the sponsor or steering committee approves baselines and each phase sign-off.", "Sponsor or steering committee = D; change control board = A (agrees changes); project manager = R; phase teams = P; subject experts = I.",
            "瀑布模型", "决策在阶段关口和变更控制委员会做出；发起人或指导委员会批准基线和每个阶段的签字。", "发起人或指导委员会 = D；变更控制委员会 = A（同意变更）；项目经理 = R；各阶段团队 = P；领域专家 = I。"],
   compare: [ ["Waterfall model", "waterfall", "Stable, well-understood requirements; fixed-scope contracts; regulated, hardware and construction work", "Full plan up front, then sequential phases with sign-off gates", "Sponsor, project manager, analysts, testers, change control board", "Formal change control against baselines"],
              ["瀑布模型", "waterfall", "需求稳定且明确；固定范围合同；受监管行业、硬件和建筑工程", "先完成完整计划，再按顺序推进各阶段，并设签字关口", "发起人、项目经理、分析师、测试人员、变更控制委员会", "基于基线的正式变更控制"] ],
-  rolemapLabel: ["Waterfall", "瀑布模型"], /* column heading in the role and RAID maps */
-  related: { pmbok: 1, prince2: 1, scrum: 1, kanban: 1, risk: 1, raci: 1, "pmo-governance": 1, "role-map": 1, "raid-map": 1 }
+  rolemapLabel: ["Waterfall", "瀑布模型"], /* column heading in the role map */
+  related: { pmbok: 1, prince2: 1, scrum: 1, kanban: 1, raci: 1, "pmo-governance": 1, "role-map": 1 }
 };
 
 /** Apply the comparison patches to a TOPICS-shaped object (English: lang 0, Chinese: lang 1). */
@@ -37,9 +32,6 @@ function applyWfPatch(T, CMP, lang, ORG) {
   const rm = T["role-map"].sections.find(s => s.t === "rolemap");
   rm.cols.unshift(WF_CMP.rolemapLabel[lang]); rm.links.unshift("waterfall");
   rm.rows.forEach((r, i) => r.splice(2, 0, WF_CMP.roleMap[i][lang]));
-  const ra = T["raid-map"].sections.find(s => s.t === "rolemap");
-  ra.cols.unshift(WF_CMP.rolemapLabel[lang]); ra.links.unshift("waterfall");
-  ra.rows.forEach((r, i) => r.splice(2, 0, WF_CMP.raidMap[i][lang]));
   const tbl = id => T[id].sections.filter(s => s.t === "table").pop();
   tbl("raci").rows.unshift(WF_CMP.raci.slice(lang * 3, lang * 3 + 3));
   tbl("rapid").rows.unshift(WF_CMP.rapid.slice(lang * 3, lang * 3 + 3));

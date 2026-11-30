@@ -1,0 +1,196 @@
+# PM Toolbox: UX, UI and Product Audit
+
+Prepared against the brief in `pmToolsPrompt.md`. **How this was done:** a review of the application's source, content and test suite, plus knowledge of the reference sites named in the brief. It was *not* a moderated usability study, and no live-browser screenshots or automated accessibility scanner were available, so scores are judgement calls, not measurements. Anything marked **Done** was implemented in this pass and is covered by tests.
+
+## Executive summary
+
+PM Toolbox already has the hard part of an authoritative knowledge hub: broad, sourced content (framework pages, glossary, best practices with evidence caveats, scholarly references), two languages, a mind map, and an honest habit of saying where evidence is thin. What held it back was **orientation and trust signalling**, not content:
+
+- A first-time visitor saw category cards but no statement of purpose, audience or starting point.
+- Sources were listed, but a reader could not tell a peer-reviewed paper from a vendor blog at a glance.
+- Nothing explained how the content is built, how current it is, or how to cite it; there was no footer, About page or feedback route.
+- Long pages had no summary: a reader had to open sections to learn the point.
+- Search only returned full-text results after typing, with no suggestions.
+
+This pass addresses those gaps with changes that are small in code and large in perceived professionalism (see **Done** below).
+
+## Overall scores (1–10)
+
+Scores before this pass, then after (judgement; see method note).
+
+| Area | Before | After | Main reason |
+| --- | --- | --- | --- |
+| UX | 7 | 8 | Role paths, suggestions, takeaways; still no saved progress |
+| Visual design | 7 | 7.5 | Consistent Material-style system; a few dense tables remain |
+| Information architecture | 6.5 | 7.5 | PM Tools category and learning paths; some overlap remains (below) |
+| Accessibility | 7 | 8 | Skip link, combobox pattern, new-tab warnings, touch targets; no scanner run |
+| Professionalism | 7 | 8 | Footer, About, citation, dates |
+| Discoverability | 6 | 8 | Typeahead, paths, “Start here” |
+| Mobile experience | 7 | 7.5 | Tables become cards; 44px touch targets added |
+| Trust and authority | 7 | 8.5 | Evidence labels, sources count, method page; no per-page review date yet |
+
+## Key findings
+
+### First impression
+- **Strengths:** clean, compact landing hub; consistent colour-coded categories; dark mode; bilingual; credible sourcing culture.
+- **Weaknesses:** the landing page did not say what the product is or who it is for; no “start here”.
+- **Opportunities:** role-based entry points; a visible method statement.
+- **Priority:** purpose line + role chips (**Done**).
+
+### Information architecture
+- Categories now: PM frameworks · People and roles · **PM Tools** (RAID log, RACI, RAPID and Power–interest matrices) · Related concepts · Best Practices.
+- **Overlap and inconsistency still present:**
+  - *Related concepts* mixes unlike things (ITIL, TOGAF, OKR, KPI, PMO governance, business justification, strategic cascade). ITIL and TOGAF are frameworks; OKR and KPI are measurement tools.
+  - *People and roles* now holds one page (role map).
+  - *Governance* has no home of its own (it sits in Related concepts).
+  - *DORA* is mentioned in best practices but has no page.
+- **Recommended category model** (not yet applied, because it moves many pages and links):
+  1. **Frameworks and methods:** Waterfall, PMBOK, PRINCE2, Agile/Scrum, SAFe, Lean/Kanban, ITIL, TOGAF
+  2. **Governance and value:** PMO governance, business justification, strategic cascade
+  3. **Measurement:** OKR, KPI, DORA metrics (new)
+  4. **PM Tools:** RAID log, RACI, RAPID, Power–interest, templates (new)
+  5. **Roles:** role map (and role descriptions, new)
+  6. **Best practices:** organizations
+- **Recommended site map:** Home · Learn (paths) · Frameworks · Tools · Roles · Governance · Measurement · Best practices · Compare · Glossary · Mind map · About (method, evidence labels, feedback).
+
+### UX: discoverability, readability, scannability, guidance
+
+| Issue | Severity | User impact | Recommendation | Status |
+| --- | --- | --- | --- | --- |
+| No statement of purpose or audience on the landing page | High | Visitors cannot tell what it is or where to start | One-line purpose + role entry points | **Done** |
+| No learning paths | High | New users face 40 pages with no order | Five role paths with ordered steps and a reason for each | **Done** |
+| Long pages have no summary | High | Readers must open sections to find the point | “Key takeaways” box on the core pages | **Done** for 12 core pages; extend to the rest |
+| Search shows nothing until a full results page | Medium | Hard to find a page or term quickly | Typeahead with topics, terms and pages | **Done** |
+| No reading time or recency on pages | Medium | Readers cannot judge effort or freshness | Meta line: minutes, updated date, source count | **Done** |
+| Dense text blocks in some Best Practices pages | Medium | High cognitive load | Break the introduction into a two-line summary + “what is documented / not documented” | Open |
+| Mind map is powerful but unexplained on first use | Low | Some users never use it | One-time hint on first open | Open |
+
+### Visual design
+- **Typography:** Source Sans (English) and Source Han Sans (Chinese) read well; scale is consistent (15px base, 1.5 line height). Keep.
+- **Layout and spacing:** a 4/8px rhythm is used consistently; recent changes made pages compact. Collapsible sections reduce scrolling but hide content; the “Expand all” control mitigates this.
+- **Colour:** Material-style tonal system with per-category hues; contrast of body and muted text is adequate in light and dark themes. The lightest category tints behind small text should be checked with a scanner.
+- **Components:** cards, chips, tables (cards on narrow screens), accordions, and a new combobox are consistent. Evidence labels reuse the existing tonal chip language.
+- **Design system (current, recommended to keep):**
+  - Fonts: Source Sans 3 / Source Han Sans SC.
+  - Type scale: 0.7 · 0.82 · 0.9 · 1 · 1.1 · 1.25 · 1.5 · 2 rem.
+  - Palette: primary indigo `#3B5BDB`; category hues frameworks `#3B5BDB`, people `#007A6C`, tools `#2E7D32`, concepts `#7A3FC0`, best practices `#C2306B`.
+  - Spacing: 4, 8, 12, 16, 24, 32 px. Radius: 8, 12, 16, 20, 28 px. Elevation: three levels.
+  - Reference systems: Atlassian Design System (tokens, accessibility), Microsoft Fluent 2 (components), Stripe Docs (reading layout).
+
+### Professionalism
+- **Looked unfinished:** no footer, no About, no feedback route, no “how this is built”, no dates. **Done.**
+- **Reduces confidence:** a few pages describe thin evidence in long notes. The notes are honest and should stay, but each page needs a compact **evidence summary** at the top (open).
+- **Gap to PMI/Microsoft Learn level:** certification alignment (which exam covers which page), downloadable templates, and named reviewers.
+
+### Content presentation and research credibility
+- **Done:** evidence labels on every source link (research, government, standard or professional body, company, press/blog/wiki, web), assigned from the address and documented on the About page as *a guide, not a quality score*; source and scholarly counts on each page; “Cite this page” and “Copy link”.
+- **Recommended additions:** Executive summary and Quick reference box on framework pages; Common mistakes (exists for Best Practices as dos and don’ts); downloadable templates (RAID log, RACI, stakeholder register); diagrams (phase flow for waterfall, release train for SAFe).
+
+### Search and discovery
+- **Done:** suggestions for topics, glossary terms and pages with keyboard support (arrow keys, Enter, Escape) and a screen-reader-friendly combobox; Enter runs the full-text search.
+- **Recommended:** filters on results (category, type); tagging by role and by lifecycle stage; “Users also viewed” needs analytics (see below); a knowledge graph is partly present as the mind map and glossary cross-references.
+
+### Authority and trust signals
+| Signal | Status | How it builds trust |
+| --- | --- | --- |
+| Evidence indicators | **Done** (automatic labels) | Shows the kind of source at a glance |
+| Academic references | Present on Best Practices and the RAID log | Peer-reviewed support, with limits stated |
+| Last updated date | **Done** (site-wide, footer and each page) | Signals currency |
+| Per-page last reviewed date and revision history | Open | Needs a reviewed-on field in the data and a changelog page |
+| Confidence rating and source quality score | Open | Needs a defensible rubric before showing a number; the current text notes are safer |
+| Expert contributors | Open | Needs real contributors; do not fabricate |
+
+### Mobile
+- Tables become cards; the sidebar is a slide-over; touch targets are now 44px on touch screens (**Done**).
+- **Risks:** long Best Practices pages; the mind map needs pinch-zoom guidance; the suggestion list should be tested on small screens.
+
+### Accessibility (WCAG 2.2)
+
+| Issue | Impact | WCAG area | Recommendation | Status |
+| --- | --- | --- | --- | --- |
+| No skip link | Keyboard users tab through the header on every page | 2.4.1 Bypass blocks | Skip to content | **Done** |
+| Search had no combobox semantics | Screen readers do not announce suggestions | 4.1.2 Name, role, value | `role=combobox`, listbox, `aria-activedescendant` | **Done** |
+| Links opening new tabs were not announced | Unexpected context change | 3.2.5 / 2.4.4 | Hidden “(opens in a new tab)” text | **Done** |
+| Touch targets under 44px | Hard to tap | 2.5.8 Target size | 44px minimum on touch screens | **Done** |
+| Focus ring | Needed to stay obvious on every component | 2.4.7 / 2.4.11 | 3px ring, offset | Already present, kept |
+| Contrast of small tinted chips | Possible failures | 1.4.3 | Run a contrast scanner over every category tint | Open |
+| Mind map is pointer-first | Keyboard users get a reduced experience | 2.1.1 | Nodes are focusable buttons that expand on focus; add arrow-key navigation | Partly done |
+| Motion | Animations should respect user settings | 2.3.3 | `prefers-reduced-motion` honoured | Already present |
+
+### Competitive benchmarking (general, not a fresh review)
+- **PMI:** authoritative, certification-led, paywalled depth; PM Toolbox is free and comparative but lacks credentials. *Opportunity:* certification alignment pages.
+- **Microsoft Learn:** learning paths, progress, assessments. *Missing here:* progress tracking and quizzes. *Done:* paths.
+- **Atlassian docs/Team Playbook:** practical plays, templates. *Missing here:* downloadable templates.
+- **Scrum.org:** guides and assessments; deep on one framework. PM Toolbox’s edge is cross-framework comparison.
+- **DORA:** research-led metrics; PM Toolbox could add a DORA metrics page.
+- **Gartner-style hubs:** maturity ratings, vendor-neutral analysis. *Opportunity:* framework maturity indicators, but only with a transparent method.
+
+## Critical issues (before this pass)
+1. No purpose, audience or start point on the landing page. *Fixed.*
+2. Source type invisible. *Fixed.*
+3. No method, About, footer or feedback route. *Fixed.*
+
+## Quick wins
+**Within a day (all Done):** purpose line · role chips · skip link · footer · new-tab hints · 44px touch targets · back-to-top · print styles · copy link · cite.
+**Within a week (Done or next):** typeahead (**Done**) · learning paths (**Done**) · key takeaways for 12 core pages (**Done**) · About page (**Done**) · evidence labels (**Done**) · takeaways for the remaining pages · per-page “reviewed” date · evidence summary box on Best Practices pages · downloadable RAID log / RACI templates · DORA metrics page · result filters.
+
+| Improvement | UX impact | Effort | Priority |
+| --- | --- | --- | --- |
+| Purpose line and role entry points | High | Low | Done |
+| Evidence labels on sources | High | Low | Done |
+| Key takeaways box | High | Medium | Done for 12 pages |
+| Typeahead search | High | Medium | Done |
+| Learning paths | High | Medium | Done |
+| About, method and footer | Medium | Low | Done |
+| Per-page reviewed date and changelog | Medium | Medium | Next |
+| Evidence summary on Best Practices pages | Medium | Low | Next |
+| Templates (RAID log, RACI, stakeholder register) | High | Medium | Next |
+| Category rework (see model above) | Medium | High | Later |
+
+## Medium-term improvements
+- Re-group *Related concepts* (see category model); add Governance and Measurement categories and a DORA page.
+- Evidence summary strip at the top of every Best Practices page (types and counts of sources, what is not documented).
+- Templates, each with a worked example, downloadable as CSV/XLSX.
+- Result filters and tagging by role and lifecycle stage.
+- Keyboard arrow navigation in the mind map; first-use hint.
+- Contrast scan and screen-reader pass (NVDA, VoiceOver) with fixes.
+
+## Long-term vision
+A research-backed, enterprise-grade knowledge platform:
+- **Information architecture:** the six categories above, a visible site map, and role views.
+- **Learning model:** paths with progress, short self-checks, and certification alignment (PMI, PRINCE2, Scrum.org, SAFe) stated plainly as *topic coverage*, never as exam preparation claims.
+- **Search:** suggestions, filters, “related” by shared sources and terms; a knowledge graph view generalizing the mind map.
+- **Trust:** per-page review date, revision history, named reviewers (only real ones), explicit evidence summary, and a public method page.
+- **Community:** issue-based corrections (exists), later suggestions and expert review.
+- **Monetization (only if desired):** sponsored certification partners clearly labelled, a paid template pack, team workspaces. Keep the reference free and independent to protect credibility.
+
+## Wireframe recommendations
+
+**Homepage**
+```
+[Header: logo · Learn · Mind map · Best practices · Compare · Glossary · search ▾ suggestions · EN/中文 · theme]
+[One-line purpose]  [Start here: Project manager | PMO | Scrum Master/PO | Programme manager | Executive]
+[Category cards: Frameworks | People & roles | PM Tools (RAID log first) | Concepts | Best practices]
+[Popular: RAID log · RACI matrix · Scrum · PMBOK · Waterfall]   [Recently updated]
+[Footer: About and method · Learning paths · Report an issue · Source · trademark note]
+```
+**Topic page**
+```
+[Category tab] Title
+Tagline · 6 min read · Updated 30 Nov 2026 · 11 sources (8 scholarly)
+[Actions: Show in mind map · Copy link · Cite this page]
+[Key takeaways: 3 bullets]
+[On this page chips]
+▸ Section (collapsible)  … tables become cards on narrow screens
+▸ Sources, each with an evidence label
+[Related topics] [Previous / Next]
+```
+
+## Prioritized roadmap
+1. **Now (done in this pass):** orientation, trust signals, search suggestions, accessibility basics, print.
+2. **Next:** takeaways for all pages, reviewed dates and changelog, evidence summary strip, templates, DORA page.
+3. **Then:** category rework, filters, tags, keyboard map navigation, accessibility scan.
+4. **Later:** progress and self-checks, certification alignment pages, contributor and review workflow.
+
+## Final redesign vision
+PM Toolbox becomes the place a practitioner opens to answer three questions quickly: *what should I use, how do I do it, and how sure are we?* Orientation (paths, takeaways) answers the first, practical tools and templates the second, and visible evidence (labels, dates, scholarly references, honest limits) the third.

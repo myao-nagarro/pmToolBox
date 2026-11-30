@@ -1,6 +1,6 @@
 "use strict";
 function glRef(fw,ref){const i=ref.indexOf(":");const id=i<0?ref:ref.slice(0,i),loc=i<0?"":ref.slice(i+1);const S=GLOSSARY[fw].sources[id];
-  const name=S.u?`<a href="${S.u}" target="_blank" rel="noopener" title="${esc(S.t)}">${esc(S.s)}</a>`:`<span title="${esc(S.t)}">${esc(S.s)}</span>`;
+  const name=S.u?`<a href="${S.u}" target="_blank" rel="noopener" title="${esc(S.t)}">${esc(S.s)}${NEWTAB}</a>`:`<span title="${esc(S.t)}">${esc(S.s)}</span>`;
   return name+(loc?`, ${esc(loc)}`:"");}
 function glTable(fw,terms){return `<div class="tbl-wrap"><table class="gl"><thead><tr><th scope="col">${tr("Term")}</th><th scope="col">${tr("Definition (paraphrased)")}</th><th scope="col">${tr("Source")}</th></tr></thead><tbody>${terms.map(([a,b,r,x])=>`<tr><th scope="row">${esc(a)}</th><td data-label="${tr("Definition")}">${esc(b)}${x?`<p class="gl-ex"><span>${tr("Example:")}</span> ${esc(x)}</p>`:""}</td><td class="gl-ref" data-label="${tr("Source")}">${glRef(fw,r)}</td></tr>`).join("")}</tbody></table></div>`;}
 function glSources(fw){const S=GLOSSARY[fw].sources;return `<ul class="gl-src">${Object.values(S).map(s=>`<li>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}${s.p?". "+esc(s.p):""}.</li>`).join("")}</ul>`;}

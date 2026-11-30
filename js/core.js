@@ -25,7 +25,7 @@ function sideGroup(g){
   return `<section class="grp${g.parent?" sub":""}" style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
 }
 function buildSide(){
-  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mind map")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a>`;
+  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#paths" data-nav="paths">${tr("Learning paths")}<small>${tr("Where to start for your role")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mind map")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
 }
 buildSide();
 /** Accordion: only one category is open at a time. */
@@ -47,6 +47,30 @@ function closeNav(){side.classList.remove("open");menuBtn.setAttribute("aria-exp
 menuBtn.addEventListener("click",()=>{const o=side.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(o));});
 side.addEventListener("click",e=>{if(e.target.closest("a"))closeNav();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});
+
+/* ---------- Evidence labels ----------
+   A guide to the kind of source, assigned from the web address (not a quality score). */
+const EV_RULES=[
+  ["research",/(doi\.org|sciencedirect|sagepub|tandfonline|springer|emerald|ieee|acm\.org|arxiv|researchgate|semanticscholar|sloanreview|hbr\.org|hbs\.edu|gsb\.stanford|london\.edu|strathprints|ssrn|journals\.|mdpi|wiley|jstor|oup\.com|cambridge\.org|ntrs\.nasa|dblp|econbiz|econpapers|scholar|repository|eecg\.utoronto|usenix|aisnet|huji\.ac\.il)/i],
+  ["gov",/(gov\.uk|\.gov(\/|$|\.)|nao\.org|nasa\.gov|europa\.eu|sec\.gov|llis\.nasa)/i],
+  ["company",/(microsoft\.com|google|withgoogle|sre\.google|dora\.dev|aws\.amazon|amazon\.com|aboutamazon|adobe\.com|alibabacloud|aliyun|atlassian\.com|cisco\.com|ibm\.com|meta\.com|fb\.com|oracle\.com|samsung|sap\.com|tencent|toyota|larksuite|anthropic\.com|accenture\.com|newsroom\.accenture)/i],
+  ["standard",/(pmi\.org|apm\.org|peoplecert|axelos|iso\.org|scrumguides|scrum\.org|kanban\.guide|scaledagile|opengroup|agilemanifesto|whatmatters)/i],
+  ["press",/(infoq|scmp|techwire|eweek|businessinsider|tmtpost|36kr|huxiu|besthub|medium\.com|forrester|crisp\.se|techwell|tomshardware|cleantechnica|slideshare|wikipedia|dzone|builtin|isixsigma|fortune|techcrunch|hackernoon|walrus|mosaicprojects)/i]
+];
+const EV_LABEL={research:"Research",gov:"Government",company:"Company source",standard:"Standard or professional body",press:"Press, blog or wiki",web:"Web"};
+function evidenceOf(url,force){
+  if(force)return force;
+  for(const [k,rx] of EV_RULES)if(rx.test(url))return k;
+  return "web";
+}
+const evBadge=k=>`<span class="ev ev-${k}" title="${esc(tr("Source type: {t}",{t:tr(EV_LABEL[k])}))}">${esc(tr(EV_LABEL[k]))}</span>`;
+const NEWTAB=`<span class="sr"> ${tr("(opens in a new tab)")}</span>`;
+/** The "Updated" date as text, in the current language. */
+function updatedText(){
+  if(typeof APP_UPDATED==="undefined")return "";
+  const dt=new Date(APP_UPDATED+"T00:00:00Z");
+  return isNaN(dt)?"":dt.toLocaleDateString(LANG==="zh"?"zh-CN":"en-GB",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"});
+}
 
 /* ---------- Section renderer ---------- */
 const QUADS_EN = [
@@ -78,7 +102,7 @@ function sec(s){
     case "steps": return `<section class="block"><h2>${esc(s.h)}</h2><ol class="steps">${s.i.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></section>`;
     case "table": return `<section class="block"><h2>${esc(s.h)}</h2><div class="tbl-wrap"><table><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td${lab(s.head[i])}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
     case "dd": return `<section class="block"><h2>${esc(s.h)}</h2><div class="dd"><div class="dd-col do"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>${tr("Do")}</h3><ul>${s.dos.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div><div class="dd-col dont"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>${tr("Don’t")}</h3><ul>${s.donts.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div></div><p class="dd-note">${tr("Lessons drawn from the practices above; they are our reading of public material, not official guidance.")}</p></section>`;
-    case "links": return `<section class="block"><h2>${esc(s.h)}</h2><ul class="src-list">${s.i.map(([a,b,u])=>`<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a>`:esc(a)}<span>${esc(b)}</span></li>`).join("")}</ul></section>`;
+    case "links": return `<section class="block"><h2>${esc(s.h)}</h2><ul class="src-list">${s.i.map(([a,b,u])=>`<li>${u?evBadge(evidenceOf(u,/^(Scholarly references|学术参考文献)$/.test(s.h)?"research":null))+` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}${NEWTAB}<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a>`:esc(a)}<span>${esc(b)}</span></li>`).join("")}</ul></section>`;
     case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
     case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;
     case "gloss": return `<section class="block"><h2>${esc(tr(s.h))}</h2><p class="sec-sub">${tr("Key terms with their source. Definitions are paraphrased; follow the source for the official wording.")}</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">${tr("Sources")}</p>${glSources(s.fw)}</section>`;

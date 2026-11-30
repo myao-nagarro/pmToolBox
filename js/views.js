@@ -2,7 +2,7 @@
 /* ---------- Views ---------- */
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
-const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),tools:tr("Logs and registers for running a project"),raid:tr("Risks, assumptions, issues, dependencies"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
+const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
 const topicIds=gid=>Object.keys(TOPICS).filter(k=>TOPICS[k].group===gid);
 const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div>`;
 function homeCard(g){
@@ -12,6 +12,8 @@ function homeCard(g){
 }
 function renderHome(){
   main.innerHTML = `<div class="wrap home">
+  <section class="intro"><p>${tr("A research-backed reference to project management frameworks, tools and practice.")} <a href="#about">${tr("How it is built")}</a></p>
+  <div class="roles" role="group" aria-label="${tr("Start here by role")}"><span>${tr("Start here")}</span>${PATHS.map(p=>`<a href="#paths:${p.id}">${esc(pick(p.name))}</a>`).join("")}</div></section>
   <div class="index">${topGroups().map(homeCard).join("")}</div>
   <p class="foot">${tr("PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.")}</p>
   </div>`;
@@ -24,14 +26,29 @@ function renderCompare(){
   }</tbody></table></div></div>`;
 }
 
+/** Reading time, last update and number of sources, shown under the page title. */
+function topicMeta(id,t){
+  const txt=flat(t),words=LANG==="zh"?txt.replace(/\s/g,"").length/420:txt.split(/\s+/).length/200;
+  let src=0,sch=0;
+  t.sections.forEach(s=>{if(s.t==="links"){const n=s.i.filter(x=>x[2]).length;src+=n;if(/^(Scholarly references|学术参考文献)$/.test(s.h))sch+=n;}});
+  const parts=[tr("{n} min read",{n:Math.max(1,Math.round(words))})];
+  const u=updatedText();if(u)parts.push(tr("Updated {d}",{d:u}));
+  if(src)parts.push(tr("{n} sources",{n:src})+(sch?" ("+tr("{n} scholarly",{n:sch})+")":""));
+  return `<p class="meta">${parts.map(x=>`<span>${esc(x)}</span>`).join("")}</p>`;
+}
+function takeawaysHTML(id){
+  const k=TAKEAWAYS[id];if(!k)return "";
+  return `<aside class="takeaways" aria-labelledby="kt-h"><h2 id="kt-h">${tr("Key takeaways")}</h2><ul>${k.map(x=>`<li>${esc(pick(x))}</li>`).join("")}</ul></aside>`;
+}
 function renderTopic(id){
   const t=TOPICS[id];
-  const rel=(t.related||[]).concat(t.group==="frameworks"?["role-map","raid-map"]:[]).filter(r=>TOPICS[r]);
+  const rel=(t.related||[]).concat(t.group==="frameworks"?["role-map"]:[]).filter(r=>TOPICS[r]);
   const peers=Object.keys(TOPICS).filter(k=>TOPICS[k].group===t.group),pi=peers.indexOf(id);
   const prev=peers[pi-1],next=peers[pi+1];
   const hue=t.bp?`--gc:${t.bp.hue};`:`--gc:var(--c-${t.group});`;
   main.innerHTML = `<article class="topic wrap" style="${hue}">
-    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(groupPath(t.group))}</span><h1>${esc(t.title)}</h1><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
+    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(groupPath(t.group))}</span><h1>${esc(t.title)}</h1><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}${topicMeta(id,t)}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a><button class="btn small outlined" type="button" data-act="copy-link" data-id="${id}">${tr("Copy link")}</button><button class="btn small outlined" type="button" data-act="cite" data-id="${id}">${tr("Cite this page")}</button>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
+    ${takeawaysHTML(id)}
     <nav class="toc" aria-label="${tr("On this page")}"></nav>
     ${t.sections.map(sec).join("")}
     ${rel.length?`<section class="block related-block"><h2>${tr("Related topics")}</h2><div class="related">${rel.map(r=>`<a href="#${r}">${esc(TOPICS[r].title)}</a>`).join("")}</div></section>`:""}
@@ -102,6 +119,27 @@ function drawPractices(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");if(!b||!$("#bpGrid"))return;bpTheme=bpTheme===b.dataset.theme?"all":b.dataset.theme;drawPractices();});
 
+/* About */
+function renderAbout(){
+  main.innerHTML=`<div class="wrap about"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${tr("About")}</span><h1>${esc(pick(ABOUT.title))}</h1><p class="tagline">${esc(pick(ABOUT.lead))}</p></header>
+  ${ABOUT.sections.map(s=>`<section class="block"><h2>${esc(pick(s.h))}</h2>${s.p.map(p=>`<p class="prose">${esc(pick(p))}</p>`).join("")}${pick(s.h)===pick(ABOUT.sections[2].h)?evidenceLegend():""}</section>`).join("")}
+  <p class="topic-actions"><a class="btn small tonal" href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a class="btn small outlined" href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a><a class="btn small outlined" href="#paths">${tr("Learning paths")}</a></p></div>`;
+}
+function evidenceLegend(){
+  const rows=[["research","Peer-reviewed papers, journals, case studies and academic repositories"],["gov","Government and public-body guidance and audits"],["standard","Standards, professional bodies and framework owners"],["company","The organization’s own pages, documentation and engineering blogs"],["press","News, blogs, community posts and wikis (secondary)"],["web","Anything else"]];
+  return `<div class="tbl-wrap"><table><thead><tr><th scope="col">${tr("Label")}</th><th scope="col">${tr("Typically")}</th></tr></thead><tbody>${rows.map(([k,d])=>`<tr><th scope="row">${evBadge(k)}</th><td data-label="${tr("Typically")}">${esc(tr(d))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+/* Learning paths */
+function stepInfo(id){
+  if(TOPICS[id])return {title:TOPICS[id].title,href:"#"+id,tag:groupPath(TOPICS[id].group)};
+  return {title:tr(id==="compare"?"Compare frameworks":"Best practices"),href:"#"+id,tag:tr("Overview")};
+}
+function renderPaths(sel){
+  main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-people)"><span class="tab">${tr("Learn")}</span><h1>${tr("Learning paths")}</h1><p class="tagline">${tr("Where to start for your role: a short, ordered route through the topics that matter most.")}</p></header>
+  <div class="paths">${PATHS.map(p=>`<section class="path${p.id===sel?" sel":""}" id="path-${p.id}" aria-labelledby="ph-${p.id}"><h2 id="ph-${p.id}">${esc(pick(p.name))}</h2><p class="path-blurb">${esc(pick(p.blurb))}</p><ol class="path-steps">${p.steps.map(([id,why])=>{const s=stepInfo(id);return `<li><a href="${s.href}">${esc(s.title)}</a><span class="path-tag">${esc(s.tag)}</span><p>${esc(pick(why))}</p></li>`;}).join("")}</ol></section>`).join("")}</div></div>`;
+  if(sel){const el=document.getElementById("path-"+sel);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"});}
+}
+
 /* Search */
 function flat(t){
   const parts=[t.title,t.tagline];
@@ -119,7 +157,6 @@ function renderSearch(q){
     :`<div class="empty">${tr("No topic mentions “{q}”. Try a shorter word, such as “risk”, “sprint” or “board”.",{q:esc(q)})}</div>`}</div>`;
 }
 const qIn=$("#q");
-qIn.addEventListener("input",debounce(()=>{const v=qIn.value.trim();if(v.length>=(LANG==="zh"?1:2)){renderSearch(v);markActive("");}else if(!v)route();},120));
 qIn.addEventListener("keydown",e=>{if(e.key==="Escape"){qIn.value="";route();}});
 
 /* Role map: show or hide framework columns (keeps at least one visible) */

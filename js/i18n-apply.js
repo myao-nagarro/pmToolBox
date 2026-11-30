@@ -18,7 +18,7 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
       return en;
     }
     applyWfPatch(ZH_TOPICS, ZH_COMPARE, 1, WF_ORG);
-    applyRaidLogPatch(ZH_TOPICS);
+    Object.values(ZH_TOPICS).forEach(t => { if (t.related) t.related = t.related.filter(r => TOPICS[r]); });
     merge(TOPICS, ZH_TOPICS);
     merge(COMPARE, ZH_COMPARE);
     GROUPS.forEach(g => { if (ZH_GROUPS[g.id]) g.name = ZH_GROUPS[g.id]; GN[g.id] = g.name; });

@@ -1,15 +1,17 @@
 "use strict";
 /* ---------- Router ---------- */
-const VIEW_TITLES={home:tr("Library"),map:tr("Mind map"),glossary:tr("Glossary"),practices:tr("Best practices"),compare:tr("Compare frameworks")};
+const VIEW_TITLES={home:tr("Library"),map:tr("Mind map"),glossary:tr("Glossary"),practices:tr("Best practices"),compare:tr("Compare frameworks"),paths:tr("Learning paths"),about:tr("About")};
 let firstRoute=true;
 function route(){
-  const h=(location.hash||"").slice(1)||"home";
+  const raw=(location.hash||"").slice(1)||"home",h=raw.split(":")[0],arg=raw.split(":")[1];
   closeNav();
   if(qIn.value&&document.activeElement!==qIn)qIn.value="";
   if(h==="map")renderMap();
   else if(h==="glossary")renderGlossary();
   else if(h==="practices")renderPractices();
   else if(h==="compare")renderCompare();
+  else if(h==="about")renderAbout();
+  else if(h==="paths")renderPaths(arg);
   else if(TOPICS[h])renderTopic(h);
   else renderHome();
   const key=TOPICS[h]||VIEW_TITLES[h]?h:"home";
