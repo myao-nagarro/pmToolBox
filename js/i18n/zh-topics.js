@@ -2821,6 +2821,17 @@ Object.assign(ZH_TOPICS,{
 "https://newsroom.accenture.com/news/2020/accenture-introduces-powerful-new-version-of-mywizard-intelligent-automation-platform"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"未找到同行评议研究",
+"在 Project Management Journal、Google Scholar 及其他学术来源中检索，未发现研究埃森哲自身项目管理实践的文献。",
+""
+]
+]
 }
 ],
 "related": [
@@ -2996,6 +3007,22 @@ Object.assign(ZH_TOPICS,{
 "Agile work management (Adobe Workfront)（产品页）",
 "关于敏捷支持的产品页面。",
 "https://business.adobe.com/products/workfront/agile-work-management"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Reinventing Adobe",
+"Gupta, S. and Barley, L. (2014). Harvard Business School case 514-066。这是一个教学案例，讲述 Adobe 从盒装软件转向 Creative Cloud 订阅模式；与其产品交付战略相关，与项目管理方法本身无关。",
+"https://store.hbr.org/product/reinventing-adobe/514066"
+],
+[
+"Adobe in 2023: Transforming Marketing Through Digital Experience",
+"Burgelman, R. A. and Joshi, R. (2024). Stanford Graduate School of Business case SM379。梳理了 Adobe 2010 年至 2023 年的战略与严谨执行；属于战略层面的背景，而非项目管理实践。",
+"https://www.gsb.stanford.edu/faculty-research/case-studies/adobe-2023-transforming-marketing-through-digital-experience"
 ]
 ]
 }
@@ -3200,6 +3227,17 @@ Object.assign(ZH_TOPICS,{
 "https://help.aliyun.com/en/yunxiao/use-cases/agile-development/"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Alibaba’s IT Platform and Electronic Commerce Synergy in Driving “Singles’ Day”",
+"Wu, J.-H., Li, Q. and Wei, K. K. (2016). Journal of Organizational Computing and Electronic Commerce, 26(3), 193-202。基于访谈的案例，说明阿里巴巴的 IT 平台如何支撑“双十一”活动；属于平台与交付背景，并非项目管理框架研究。",
+"https://doi.org/10.1080/10919392.2016.1194050"
+]
+]
 }
 ],
 "related": [
@@ -3390,6 +3428,22 @@ Object.assign(ZH_TOPICS,{
 [
 "Inside Day 1 (SHRM People Strategy Journal)（Day 1 内幕）",
 "亚马逊如何使用敏捷团队结构。",
+"https://www.shrm.org/executive-network/insights/people-strategy/inside-day-1-how-amazon-uses-agile-team-structures-adaptive-practices-to-innovate-behalf-customers"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Disciplined innovation: a case study of the Amazon Working Backwards approach to internal corporate venturing",
+"Ates, A. and Suppayah, K. (2024). Research-Technology Management, 67(3), 23-33。经同行评审的案例研究，考察亚马逊的逆向工作法产品开发方式，并在一家《财富》500 强能源集团中进行了检验。",
+"https://doi.org/10.1080/08956308.2024.2326805"
+],
+[
+"Inside Day 1: How Amazon Uses Agile Team Structures and Adaptive Practices to Innovate on Behalf of Customers",
+"Galetti, B., Golden III, J. and Brozovich, S. (SHRM People + Strategy Journal)。作者来自亚马逊（并非独立研究）；介绍了小型单线程敏捷团队，以及亚马逊如何评审其团队结构。",
 "https://www.shrm.org/executive-network/insights/people-strategy/inside-day-1-how-amazon-uses-agile-team-structures-adaptive-practices-to-innovate-behalf-customers"
 ]
 ]
@@ -3620,6 +3674,17 @@ Object.assign(ZH_TOPICS,{
 "https://www.atlassian.com/agile/ways-to-scale-agile"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Atlassian: Sales",
+"Saucedo, Bowman and Lattin (2017). Stanford GSB 案例，Harvard Business Review Press（编号 E625）。介绍 Atlassian 如何开发并销售 JIRA，以及如何建立免接触、低价的销售模式；与其产品交付战略相关，与其内部项目管理方法无关。",
+"https://store.hbr.org/product/atlassian-sales/E625"
+]
+]
 }
 ],
 "related": [
@@ -3823,6 +3888,17 @@ Object.assign(ZH_TOPICS,{
 "https://eu.36kr.com/en/p/3875167002154249"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Business Model Innovation and Experimentation in Transforming Economies: ByteDance and TikTok",
+"Ma and Hu (2021). Management and Organization Review 17(Special Issue 2), 382-388。案例短评，说明字节跳动在 TikTok 走向全球之前，如何在国内市场试验商业模式要素；属于战略层面，并非对其项目管理的研究。",
+"https://www.cambridge.org/core/journals/management-and-organization-review/article/business-model-innovation-and-experimentation-in-transforming-economies-bytedance-and-tiktok/057C8387EC953C14ED10AA8996F53947"
+]
+]
 }
 ],
 "related": [
@@ -4021,6 +4097,17 @@ Object.assign(ZH_TOPICS,{
 "https://dora.dev/"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Why Google Stores Billions of Lines of Code in a Single Repository",
+"Potvin and Levenberg (2016). Communications of the ACM 59, 78-87。介绍谷歌的单一代码库（monorepo）和主干开发，这是其工程团队集成与交付工作的基础。",
+"https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/"
+]
+]
 }
 ],
 "related": [
@@ -4210,6 +4297,17 @@ Object.assign(ZH_TOPICS,{
 "Scaled Agile Framework (IBM) （规模化敏捷框架）",
 "IBM 对 SAFe 的概述。",
 "https://ibm.com/think/topics/scaled-agile-framework"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Hybrid Project Management: Agile with Discipline",
+"Adelakun, Garcia, Tabaka and Ismail (2017). CONF-IRM 2017 Proceedings, AIS Electronic Library。在 IBM 芝加哥卓越中心开展的案例研究，包含对经理的访谈，描述了在敏捷框架中融入瀑布式要素的混合式做法。",
+"https://aisel.aisnet.org/confirm2017/14"
 ]
 ]
 }
@@ -4416,6 +4514,22 @@ Object.assign(ZH_TOPICS,{
 "Continuous deployment at Facebook and OANDA (Rossi et al., FSE 2016)",
 "关于发布频率、生产力和质量的研究。",
 "https://www.eecg.utoronto.ca/~stumm/Papers/Rossi-FSE-16.pdf"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Continuous Deployment at Facebook and OANDA",
+"Savor, Douglas, Gentili, Williams, Beck and Stumm (2016). ICSE 2016 Companion (38th International Conference on Software Engineering), pp. 21-30。将 Facebook 的持续部署与 OANDA 的做法进行比较，并指出随着团队和代码库增长，持续部署并未损害生产率或质量。",
+"https://dblp.dagstuhl.de/rec/conf/icse/SavorDGWBS16.html"
+],
+[
+"Conveyor: One-Tool-Fits-All Continuous Software Deployment at Meta",
+"Grubic et al. (2023). USENIX OSDI 2023。介绍 Meta 的部署工具，覆盖 30,000 多条流水线，其中大多数完全自动化；从交付侧呈现 Meta 如何发布软件。",
+"https://usenix.org/system/files/osdi23-grubic.pdf"
 ]
 ]
 }
@@ -4655,6 +4769,22 @@ Object.assign(ZH_TOPICS,{
 "https://www.microsoft.com/en-us/research/video/agile-project-management-with-kanban/"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"How Microsoft Builds Software",
+"Cusumano and Selby (1997). Communications of the ACM, 40(6), 53-61。介绍微软的同步与稳定方法（里程碑、每日构建），用于在产品开发中平衡灵活性与结构。",
+"https://doi.org/10.1145/255656.255698"
+],
+[
+"Synchronize-and-stabilize: an approach for balancing flexibility and structure in software product development",
+"MIT Sloan School of Management working paper no. 3930-96 (1996)，基于 Microsoft Secrets 一书（Cusumano and Selby, 1995）。对微软产品开发流程的早期阐述。",
+"https://dspace.mit.edu/handle/1721.1/2636"
+]
+]
 }
 ],
 "related": [
@@ -4863,6 +4993,27 @@ Object.assign(ZH_TOPICS,{
 "https://llis.nasa.gov/"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"History, Practices, and Future of Earned Value Management in Government: Perspectives from NASA",
+"Kwak and Anbari (2012). Project Management Journal, 43。考察 NASA 对挣值管理（EVM）的应用，以及其项目管理培训和全机构范围内的一致性。",
+"https://journals.sagepub.com/doi/10.1002/pmj.20272"
+],
+[
+"Organizational Behavior and Disaster: A Study of Conflict at NASA",
+"Dimitroff, Schmidt and Bond (2005). Project Management Journal, 36(2)。论证在 NASA 的灾难事故中，管理层冲突损害了安全这一铁三角要素。",
+"https://journals.sagepub.com/doi/abs/10.1177/875697280503600204"
+],
+[
+"Columbia Accident Investigation Board Report, Volume I",
+"Columbia Accident Investigation Board (2003). NASA。官方调查报告，将哥伦比亚号事故的组织与管理原因与物理原因置于同等重要的位置。",
+"https://www.nasa.gov/wp-content/uploads/static/history/columbia/reports/CAIBreportv1.pdf"
+]
+]
 }
 ],
 "related": [
@@ -5061,6 +5212,17 @@ Object.assign(ZH_TOPICS,{
 "Oracle Unified Method (Wikipedia)（维基百科）",
 "范围与历史概述。",
 "https://en.wikipedia.org/wiki/Oracle_unified_method"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"ERP Implementation in Kuwait O&G: Issues, Problems, and Concerns",
+"Albataineh, F. (2013). In F. Albadri (Ed.), Cases on Enterprise Information Systems and Implementation Stages, IGI Global。由一位甲骨文系统顾问撰写的从业者案例，涉及 Oracle E-Business Suite 的实施；内容关于客户的项目治理和失败风险，而非甲骨文自身的内部实践。",
+"https://www.igi-global.com/chapter/erp-implementation-kuwait/70300"
 ]
 ]
 }
@@ -5266,6 +5428,27 @@ Object.assign(ZH_TOPICS,{
 "Tencent’s AI horse race (TMTPost, 2026)（腾讯的 AI 赛马）",
 "关于内部竞争的近期报道。",
 "https://en.tmtpost.com/post/7860552"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Innovation and Agility at Tencent's WeChat",
+"Birkinshaw, J., de Diego, E., & Ke, D. L.-H. (2019). London Business School 案例研究。基于访谈的案例，说明一个半独立团队，以及自下而上与自上而下相平衡的方向把控，如何催生了微信。",
+"https://publishing.london.edu/cases/innovation-and-agility-at-tencents-wechat-cs-19-013/"
+],
+[
+"Effective Organizational Improvisation in Information Systems Development: Insights from the Tencent Messaging System Development",
+"Du, W., Wu, J., Liu, S., & Hackney, R. A. (2018/2019). Information & Management。案例研究，针对腾讯的即时通讯产品，提出在即兴探索与构建之间持续迭代的四阶段模型。",
+""
+],
+[
+"What Enables a Chinese Firm to Create New-to-the-World Innovations?",
+"Murmann, J. P., & Zhu, J. (2021). Strategy Science。历史案例研究，考察腾讯 QQ 团队与微信团队之间的企业内部竞争。",
+"https://doi.org/10.1287/stsc.2021.0142"
 ]
 ]
 }
@@ -5480,12 +5663,2296 @@ Object.assign(ZH_TOPICS,{
 "https://www.infoq.com/articles/scrum-the-toyota-way"
 ]
 ]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Toyota's Principles of Set-Based Concurrent Engineering",
+"Sobek, D. K. II, Ward, A. C., & Liker, J. K. (1999). MIT Sloan Management Review。解释丰田如何保持多种设计方案并逐步收窄，以加快车辆开发。",
+"https://sloanreview.mit.edu/article/toyotas-principles-of-setbased-concurrent-engineering"
+],
+[
+"The Toyota Way in Services: The Case of Lean Product Development",
+"Liker, J. K., & Morgan, J. M. (2006). Academy of Management Perspectives。论证丰田的产品开发体系可为服务业和知识型工作中的精益实践提供借鉴。",
+"https://conformabledecoders.media.mit.edu/courses/2023/decoders2.0/Papers/David%20Sadat/The%20Toyota%20Way%20in%20Services_The%20Case%20of%20Lean%20Product%20Development.pdf"
+]
+]
 }
 ],
 "related": [
 "kanban",
 "scrum",
 "kpi"
+]
+},
+"bp-spacex": {
+"group": "bestpractices",
+"title": "SpaceX",
+"tagline": "没有命名的框架：以飞行测试为核心的快速迭代式硬件开发，配合 NASA 固定价格的里程碑合同。",
+"bp": {
+"logo": "spacex",
+"hue": "#2F4B7C",
+"mark": "SX",
+"headline": "快速建造、试飞、失败、迭代",
+"fw": {
+"Stage-gate / predictive": 1,
+"Hybrid": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "SpaceX 并未公布 PMBOK、PRINCE2 或 SAFe 这类有名称的项目管理框架。它在自身资料中描述的是一种迭代方法：强调快速设计、测试和流程优化，尽可能多地让硬件在飞行环境中飞行。其公开的星舰（Starship）页面把这称为快速迭代开发流程。在 NASA 的项目中，付款依据里程碑和设计认证评审，采用固定价格合同，这是叠加在迭代之上的预测型、分关口的外层机制。我们没有找到 Scrum、SAFe、OKR 或 PMO 标准的第一方证据，而内部的计划、人员配置和需求流程在我们能打开的资料中也没有记载。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"SpaceX 如何使用",
+"证据"
+],
+"rows": [
+[
+"迭代式硬件开发",
+"制造并试飞一代代飞行器版本，通过频繁且常常是破坏性的测试快速学习，而不是做大量前期分析。",
+"SpaceX 网页（引自搜索结果）；公司欧盟招股说明书（2026 年 6 月）"
+],
+[
+"像飞行一样测试",
+"尽可能让飞行硬件处于飞行环境中；评论者提到其有意进行失败测试。",
+"SpaceX 网页；行业评论（二手资料）"
+],
+[
+"基于里程碑的 NASA 合同",
+"NASA 按固定价格付款，并与设计认证和就绪评审等里程碑挂钩；承包商承担技术和进度风险。",
+"NASA 监察长办公室审计报告"
+],
+[
+"《太空法案》协议",
+"在商业载人航天的早期开发阶段，NASA 使用《太空法案》协议，这类协议限制了 NASA 规定设计和安全要求的能力。",
+"NASA 监察长办公室审计报告"
+],
+[
+"垂直整合",
+"媒体和学术资料称其在内部设计和制造大部分硬件；我们没有打开过第一方的相关声明。",
+"仅有二手资料"
+],
+[
+"Scrum、SAFe、PMBOK、OKR",
+"没有公开的第一方证据表明在全公司范围内采用。",
+"未见记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"建造—试飞—学习循环",
+"每一代飞行器都把经验教训带入下一代，试飞被视为数据收集。"
+],
+[
+"硬件充足的测试",
+"当学到的东西比硬件更有价值时，接受试验件的损失。"
+],
+[
+"飞行环境测试",
+"与按部件逐个进行的长序列测试相比，更倾向于在真实条件下测试完整系统。"
+],
+[
+"按里程碑付款",
+"客户里程碑和认证评审确定合同工作的正式检查点。"
+],
+[
+"固定价格风险转移",
+"在固定总价条款下，除非范围变化，承包商承担成本和进度风险。"
+],
+[
+"公开的飞行测试报告",
+"每次星舰飞行都有独立的公开页面，概述目标和结果。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"方法随风险而定",
+"对开发型飞行器快速迭代；在必须向客户保证航天员安全的地方，使用正式的认证评审。"
+],
+[
+"不强加标准框架",
+"没有记载有名称的全公司方法；其做法被描述为一种运作模式，而不是框架。"
+],
+[
+"合同结构塑造流程",
+"NASA 从《太空法案》协议转向固定价格合同，决定了 SpaceX 必须通过哪些关口。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"尽早用真实硬件测试",
+"在试验台或试飞中发现的故障，比在服役中发现的故障成本更低。"
+],
+[
+"为每次测试定义学习目标",
+"每次飞行都应回答具体的问题。"
+],
+[
+"把付款与可验证的里程碑挂钩",
+"验收标准可避免对进展的争议。"
+],
+[
+"为安全关键的关口保留正式评审",
+"即使在快节奏的项目中，认证也能保护航天员。"
+]
+],
+"donts": [
+[
+"没有预算却照搬快速失败",
+"评论者估计每个试验飞行器成本巨大；小型项目无法承受。"
+],
+[
+"把失败当作没有代价",
+"行业观察者质疑这样的节奏能否一直保持成本效益。"
+],
+[
+"假定它是成文的框架",
+"SpaceX 并未发布过。"
+],
+[
+"依赖博客了解流程细节",
+"许多流行的说法没有来源。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"缩短测试周期",
+"规划能获得真实环境证据的最小测试，并尽早运行。"
+],
+[
+"写下学习目标",
+"在测试开始前，说明每次测试必须证明什么。"
+],
+[
+"只在需要保证的地方设置关口",
+"把固定的里程碑评审留给外部承诺和安全。"
+],
+[
+"为失败的成本定价",
+"事先确定计划能承受多少次失败的尝试。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "最有力的证据来自第一方：SpaceX 自己的星舰页面和招股说明书（由于页面是动态加载的，我们只看到搜索结果中的摘录），以及 NASA 监察长对合同结构的审计。我们没有找到可以核实的、关于 SpaceX 项目管理的同行评审研究；一篇题为 Failure is an option: How failure can lead to disruptive innovations 的 ScienceDirect 论文似乎包含 SpaceX 案例，但其作者和期刊无法确认，因此没有列出。网上许多评论只是博客水平，未被采用。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"SpaceX Starship flight 7 page",
+"SpaceX 对其快速迭代开发流程的自述。",
+"https://www.spacex.com/launches/starship-flight-7"
+],
+[
+"SpaceX Starship progress updates",
+"SpaceX 对猎鹰、龙飞船、星链和星舰全线采用迭代方法的说明。",
+"https://www.spacex.com/updates/starship-progress"
+],
+[
+"NASA OIG IG-20-005: Management of Crew Transportation to the ISS",
+"描述里程碑付款和固定价格风险分配的审计报告。",
+"https://oig.nasa.gov/docs/IG-20-005.pdf"
+],
+[
+"NASA OIG IG-14-001: Management of the Commercial Crew Program",
+"对《太空法案》协议阶段的审计。",
+"https://oig.nasa.gov/docs/IG-14-001.pdf"
+],
+[
+"Failure is an option (NPR, 2025)",
+"引述分析师对星舰迭代方法成本看法的新闻报道（二手资料）。",
+"https://npr.org/2025/03/08/g-s1-52745/spacex-nasa-commercial-spacecraft"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"未找到同行评议研究",
+"我们检索了 Project Management Journal、谷歌学术及其他学术来源，没有找到关于 SpaceX 自身项目管理实践的研究。",
+""
+]
+]
+}
+],
+"related": [
+"risk",
+"kpi",
+"pmo-governance"
+]
+},
+"bp-tesla": {
+"group": "bestpractices",
+"title": "特斯拉",
+"tagline": "没有命名的框架：垂直整合、频繁的软件发布，以及一个存在争议的敏捷式工厂。",
+"bp": {
+"logo": "tesla",
+"hue": "#E31937",
+"mark": "T",
+"headline": "垂直整合与软件速度的迭代",
+"fw": {
+"Scrum / Agile": 1,
+"DevOps / SRE": 1,
+"Kanban / flow": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "特斯拉并未公布有名称的项目管理框架。其年报把工程专长和垂直整合的商业模式视为差异化优势，设计、开发和制造都在同一屋檐下。学术研究描述了频繁的空中软件发布，在一项 2012 至 2016 年的研究中，Model S 大约每 11.5 天发布一次，这类似于持续交付。一篇 2022 年的讨论论文认为，敏捷方法已部分进入工厂车间，但并没有形成独特的特斯拉生产系统。我们没有找到 Scrum、SAFe、PMBOK 或 OKR 的第一方文档。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"特斯拉如何使用",
+"证据"
+],
+"rows": [
+[
+"垂直整合",
+"在内部设计和制造电池、车辆和充电设施；一项案例研究称之为闭环供应链。",
+"公司 10-K 年报；同行评审案例研究（2021）"
+],
+[
+"整体式产品架构",
+"把高度整体式的产品架构与大幅度的垂直整合结合起来。",
+"同行评审研究（2019）"
+],
+[
+"频繁的软件发布",
+"Model S 在约 1,344 天内收到 117 次软件发布，平均每 11.5 天一个新版本。",
+"同行评审书籍章节（2016）"
+],
+[
+"制造中的敏捷方法",
+"有观点认为敏捷和测试驱动的理念已进入装配线，但并非形成独立的生产系统。",
+"讨论论文（2022），经评审的工作论文"
+],
+[
+"超级工厂建设",
+"为生产电池、降低对供应商的依赖并获得规模而建。",
+"同行评审案例研究（2021）"
+],
+[
+"Scrum、SAFe、PMBOK、OKR",
+"没有公开的第一方证据表明在全公司范围内采用。",
+"未见记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"掌握关键技术栈",
+"把电池、软件和整车设计放在内部，以控制集成。"
+],
+[
+"以小增量交付软件",
+"频繁的更新让功能和修复在售后也能送达车辆。"
+],
+[
+"为集成而设计",
+"紧密耦合的架构对应紧密耦合的组织。"
+],
+[
+"产能与需求同步增长",
+"超级工厂扩大电池产能，以缓解供应瓶颈。"
+],
+[
+"运用约束思维",
+"一项案例研究用约束理论解读特斯拉的战略。"
+],
+[
+"监管驱动的更新",
+"有些发布是对安全或监管事件的响应。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"在瓶颈处做整合",
+"把电池这类约束环节收归内部，而不是依赖供应商。"
+],
+[
+"硬件公司里的软件文化",
+"研究者把特斯拉描述为一家采用软件式周期的数字化公司。"
+],
+[
+"没有声明的框架",
+"方法似乎由工程需要来选择；没有记载全公司统一的标准。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"让组织与架构相匹配",
+"整体式产品适合整合式团队。"
+],
+[
+"小步快跑地发布",
+"短周期能对已投入使用的产品提供快速反馈。"
+],
+[
+"先找出瓶颈",
+"投资于约束着整个系统的环节。"
+],
+[
+"为监管者做好计划",
+"安全或法律事件可能迫使更新。"
+]
+],
+"donts": [
+[
+"称之为教科书式的敏捷或 Scrum",
+"现有文档不足以支持给它冠以某个框架的名称。"
+],
+[
+"忽视其局限",
+"2021 年的案例研究列出了电网过载和原材料短缺。"
+],
+[
+"假定工厂的敏捷性已被证实",
+"2022 年的论文只是说存在迹象。"
+],
+[
+"盲目照搬垂直整合",
+"它需要资本和深厚的工程能力。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"梳理你的瓶颈",
+"列出制约交付的因素，并决定是否由自己掌控。"
+],
+[
+"缩短发布间隔",
+"朝着小而定期、带反馈的发布迈进。"
+],
+[
+"让团队结构与设计一致",
+"把紧密耦合的组件放在共同的负责之下。"
+],
+[
+"追踪更新的起因",
+"把计划中的功能与监管或安全修复区分开来。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "证据大多是二手的。我们核实了两个同行评审来源（2021 年 Sustainability 的案例研究和 2016 年关于 Model S 发布的书籍章节），以及一篇 2022 年经评审的讨论论文，后者我们只能读到摘要，无法阅读全文。2019 年 Journal of Engineering and Technology Management 的论文是通过目录列表确认的，而非全文。特斯拉自己的 10-K 只给出高层次的陈述。这些研究都不是专门讨论项目管理方法的。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Tesla annual report on Form 10-K (FY2022)",
+"特斯拉关于其工程能力和垂直整合商业模式构成差异化的陈述。",
+"https://sec.gov/Archives/edgar/data/1318605/000095017023001409/tsla-20221231.htm"
+],
+[
+"With software updates, Tesla upends product life cycle in the car industry (LSE Business Review, 2017)",
+"关于 Model S 软件更新的研究摘要。",
+"https://blogs.lse.ac.uk/businessreview/2017/01/31/with-software-updates-tesla-upends-product-lifecycle-in-the-car-industry/"
+],
+[
+"Agile Methods on the Shop Floor: Towards a Tesla Production System? (Weizenbaum Series 31)",
+"关于特斯拉工厂中敏捷方法的讨论论文。",
+"https://www.weizenbaum-institut.de/media/Publikationen/Weizenbaum_Series/Weizenbaum_Series_31.pdf"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Vertically Integrated Supply Chain of Batteries, Electric Vehicles, and Charging Infrastructure: A Review of Three Milestone Projects from Theory of Constraints Perspective",
+"Naor、Coman 和 Wiznizer（2021）。Sustainability 13(7)。以通用 EV1 和 Better Place 为对照，对特斯拉超级工厂和整合供应链的案例研究。",
+"https://econpapers.repec.org/RePEc:gam:jsusta:v:13:y:2021:i:7:p:3632-:d:523605"
+],
+[
+"Mirroring hypothesis and integrality: Evidence from Tesla Motors",
+"Chen、Chowdhury 和 Donada（2019）。Journal of Engineering and Technology Management 54，41-55。把特斯拉的整体式架构与其垂直整合联系起来。",
+"https://econbiz.de/Record/mirroring-hypothesis-and-integrality-evidence-from-tesla-motors-chen-yurong/10012138812"
+],
+[
+"The Ambivalent Characteristics of Connected, Digitised Products: Case Tesla Model S",
+"Lyyra 和 Koskinen（2016）。Springer，Lecture Notes in Business Information Processing 259。统计了 1,344 天内 Model S 的 117 次软件发布。",
+"https://link.springer.com/10.1007/978-3-319-43597-8_5"
+]
+]
+}
+],
+"related": [
+"kanban",
+"risk",
+"kpi"
+]
+},
+"bp-anthropic": {
+"group": "bestpractices",
+"title": "Anthropic",
+"tagline": "没有命名的框架：基于阈值的安全关口，加上快速、小型小队（POD）式的产品迭代。",
+"bp": {
+"logo": "anthropic",
+"hue": "#C96442",
+"mark": "An",
+"headline": "先设安全关口，再做快速的小队式迭代",
+"fw": {
+"Stage-gate / predictive": 2,
+"Scrum / Agile": 1,
+"DevOps / SRE": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "Anthropic 并未发布 Scrum、SAFe 或 PMBOK 这类命名的项目管理框架。其自述中记载了两类实践。在前沿模型风险方面，其负责任扩展政策（RSP）将能力阈值与必须落实的保障措施挂钩，并发布风险报告，设有明确的治理机构。在 Claude Code 等产品方面，其工程师介绍的是即时规划、大量原型试验、每日自用测试（dogfooding）和小型自主小队（POD），而不是冗长的路线图。我们找到的资料中，没有记载详细的内部发布关口、人员配置模式以及 OKR 的使用情况。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"Anthropic 如何使用",
+"依据"
+],
+"rows": [
+[
+"能力阈值关口（RSP）",
+"设定的能力阈值一旦触发，就需要更强的保障措施。公司表示，即使政策并未要求，也可能暂停开发。3.4 版于 2026 年 7 月 8 日生效。",
+"公司政策页面"
+],
+[
+"风险治理与评审",
+"发布经过删节的风险报告；长期利益信托（Long-Term Benefit Trust）可以要求对报告进行外部评审；另有独立的违规举报与反报复政策。",
+"公司政策页面"
+],
+[
+"即时规划",
+"Claude Code 团队用原型试验和早期内部反馈取代了冗长的预先规划路线图和设计文档，因为六个月的路线图很快就会过时。",
+"公司发布的演讲摘要（2026 年 6 月）"
+],
+[
+"持续内部发布",
+"据 2025 年报道，每天约有 60 至 100 次内部发布，以及约一次外部发布。",
+"媒体报道（二手来源，The Pragmatic Engineer）"
+],
+[
+"以评估驱动的智能体构建",
+"建议采用最简单可行的设计，只有在度量结果得到改善时才增加复杂度，并配合沙箱测试和人工监督。",
+"公司工程博客（2024 年 12 月）"
+],
+[
+"Scrum、SAFe、PMBOK、OKR",
+"没有公开的第一方证据表明公司范围内采用了这些方法。",
+"未见记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"由阈值触发的保障措施",
+"如果评估显示某个模型达到了设定的能力水平，就必须落实一套更强的防护措施。"
+],
+[
+"发布风险报告",
+"经过删节的报告会标明哪些内容被隐去，外部评审人员可以审查未删节的部分。"
+],
+[
+"先做原型，再写文档",
+"快速构建大量原型，在内部分享，只保留有效的那些。"
+],
+[
+"自用测试（dogfooding）",
+"团队中的每个人，包括跨职能伙伴，都必须使用自己构建的产品。"
+],
+[
+"小队自主权",
+"由小型小队组成的扁平团队，自行选择分诊、站会和计划的仪式。"
+],
+[
+"度量过程",
+"团队跟踪新人上手时间、拉取请求的周期时间以及由 AI 辅助提交所占的比例，并指出吞吐量不等于成功。"
+]
+]
+},
+{
+"t": "list",
+"h": "推广策略",
+"i": [
+[
+"分版本修订政策",
+"RSP 已多次重写并更新版本，规则会随证据的变化而变化。"
+],
+[
+"先不拘形式，再增加流程",
+"早期的 Claude Code 工作没有正式流程；团队被告知，可以质疑并取消不再有意义的仪式。"
+],
+[
+"先在内部推行",
+"Claude Code 自 2024 年 11 月起在公司内部使用，五天内覆盖约一半工程师，之后才公开发布。"
+],
+[
+"重新平衡人工评审",
+"人工继续负责评审安全、信任边界和产品品味，而自动化负责代码风格和测试；团队表示，随着模型的改进会重新审视这一分工。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"把风险控制与可度量的触发条件挂钩",
+"有了阈值，是否增加保障措施的决定就变得明确。"
+],
+[
+"工具变化快时，保持短周期计划",
+"Anthropic 称其路线图在数月内就已过时。"
+],
+[
+"让智能体有办法检查自己的工作",
+"其最佳实践指南指出，当 Claude 无法验证结果时，会话就会失败。"
+],
+[
+"定期精简仪式",
+"挑出最嘈杂的工作流，问一问它是否仍然有意义。"
+]
+],
+"donts": [
+[
+"把 RSP 当作具有约束力的外部标准",
+"它是公司自愿制定的政策，并且由公司自己修订。"
+],
+[
+"到处照搬不写设计文档的做法",
+"该做法针对的是小型、快速的产品团队，而不是受监管或安全关键的交付。"
+],
+[
+"把提交量等同于成功",
+"团队自己也提醒，吞吐量不等于成功。"
+],
+[
+"假定 2024 至 2025 年的文章仍然适用",
+"智能体那篇文章本身就说，其中很多工具已经发生了变化。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"定义关口触发条件",
+"写明哪些测试结果要求在进入下一阶段之前增加控制措施。"
+],
+[
+"用短规划周期取代冗长的路线图",
+"每隔几周，对照真实反馈审视一次计划。"
+],
+[
+"尽早自用测试（dogfooding）",
+"把内部版本交到用户手中，并根据他们的反馈采取行动。"
+],
+[
+"跟踪周期时间指标",
+"关注评审和构建的瓶颈，而不只是产出数量。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "关于 RSP 的证据较为充分：该政策及其版本历史均为第一方资料，并且有独立分析人士做过评估。产品流程方面的证据较单薄：只有一份公司发布的演讲摘要、一篇关于智能体的工程博客（并非团队流程），以及一篇部分内容需付费的媒体文章。批评者认为，自愿性框架的阈值含糊，无法取代公共规则；美国科学家联合会（Federation of American Scientists）2024 年的评述早于 2026 年的改写。我们没有找到针对 Anthropic 自身项目管理的同行评审研究。我们抓取的 RSP 页面也没有说明评估如何为每次发布设置关口。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Anthropic’s Responsible Scaling Policy",
+"公司政策页面，包含版本历史、风险报告和治理变更（公司声明）。",
+"https://www.anthropic.com/responsible-scaling-policy"
+],
+[
+"Building effective agents",
+"公司工程博客，作者 Erik S. 和 Barry Zhang，2024 年 12 月（公司声明）。",
+"https://www.anthropic.com/engineering/building-effective-agents"
+],
+[
+"Running an AI-native engineering org",
+"Fiona Fung 2026 年 6 月演讲的摘要，讲述即时规划和小队（公司发布）。",
+"https://claude.com/resources/articles/running-an-ai-native-engineering-org"
+],
+[
+"Best practices for Claude Code",
+"关于验证与设置的官方文档（公司文档）。",
+"https://code.claude.com/docs/en/best-practices"
+],
+[
+"How Claude Code is built",
+"Gergely Orosz，The Pragmatic Engineer，2025 年 9 月（第三方媒体，部分内容需付费）。",
+"https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built"
+],
+[
+"Scaling AI Safely: Can Preparedness Frameworks Pull Their Weight?",
+"Jack Titus，美国科学家联合会，2024 年 3 月（第三方政策分析，未经同行评审）。",
+"https://fas.org/publication/scaling-ai-safety/"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"未找到同行评议研究",
+"在 Project Management Journal、谷歌学术及其他学术来源中检索，没有找到研究 Anthropic 自身项目管理实践的论文。",
+""
+]
+]
+}
+],
+"related": [
+"risk",
+"pmo-governance",
+"kpi"
+]
+},
+"bp-palantir": {
+"group": "bestpractices",
+"title": "Palantir",
+"tagline": "嵌入式工程师、限时训练营和持续交付，没有命名的项目管理框架。",
+"bp": {
+"logo": "palantir",
+"hue": "#4A5568",
+"mark": "Pl",
+"headline": "让工程师嵌入客户，快速交付",
+"fw": {
+"Hybrid": 1,
+"DevOps / SRE": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "Palantir 并未发布 Scrum、SAFe 或 PRINCE2 这类命名的项目管理框架。其公开介绍的独特交付模式是前线部署工程（forward deployed engineering）：工程师嵌入客户现场，与负责部署策略的角色搭档，产品团队则把所构建的成果通用化。其 10-K 报告称，公司直接嵌入客户，并通过 AIP 训练营在数天内用客户数据交付真实的工作流。其持续交付产品 Apollo 负责向众多环境发布版本。公司没有记载客户项目的内部规划、估算或治理方法；大部分细节来自评论和招聘页面。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"Palantir 如何使用",
+"依据"
+],
+"rows": [
+[
+"前线部署工程",
+"被称为 Delta 的工程师为同一个客户开发多项能力，而 Dev 工程师为众多客户开发同一项能力；Echo 则专注于客户的使命与落地推广。",
+"公司博客（Dev 与 Delta 之比较），经 First Round Review 转载；Echo 的细节来自二手来源"
+],
+[
+"AIP 训练营",
+"为期约一到五天的短期活动，客户与 Palantir 人员一起构建一个用例；10-K 称工作流可在数天内基于真实客户数据运行。",
+"公司 10-K；公司营销材料"
+],
+[
+"嵌入客户",
+"10-K 称 Palantir 直接嵌入客户，其研发借此发现新的机会。",
+"公司 10-K（2025 财年）"
+],
+[
+"Apollo 持续交付",
+"CANARY、STABLE 等发布通道会按开发者设定的标准自动晋级版本；运维人员设置变更约束。",
+"公司文档"
+],
+[
+"落地并扩张（Land and expand）",
+"合同在现有客户内部逐步扩展到更多部门和用户；10-K 并未使用这一说法。",
+"公司 10-K（2025 财年）"
+],
+[
+"Scrum、SAFe、PMBOK、OKR",
+"没有公开的第一方证据表明采用了这些方法。",
+"未见记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"驻场嵌入",
+"工程师在客户的组织内部工作，完成产品的“最后一公里”。"
+],
+[
+"技术角色与使命角色搭档",
+"Delta 工程师负责构建，Echo 角色负责干系人和落地推广。"
+],
+[
+"为验证设定时间盒",
+"训练营把首次部署限制在数天之内，并使用真实数据。"
+],
+[
+"把现场工作反馈给产品",
+"据分析师和一篇公司文章所述，产品工程师会把现场团队构建的模式通用化。"
+],
+[
+"按通道发布",
+"Apollo 按既定规则，让构建版本依次经过 canary 和 stable 通道。"
+],
+[
+"为早期工作出资",
+"Everest Group 指出，为了赢得重要客户，Palantir 愿意预先承担工程时间的费用。"
+]
+]
+},
+{
+"t": "list",
+"h": "推广策略",
+"i": [
+[
+"先证明价值",
+"在做出更大的承诺之前，客户先在自己的数据上看到可运行的用例。"
+],
+[
+"横向与纵向扩张",
+"在现有客户内部，业务增长来自更多的部门、职能和用户。"
+],
+[
+"平台优先，服务其次",
+"通用平台让嵌入式工作成为可复用的成果，而不是定制开发。"
+],
+[
+"降低门槛",
+"开发者层级（Developer Tier）提供对 Foundry 和 AIP 的有限访问。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"为首次部署设定时间盒",
+"训练营能在真实数据上快速展示价值。"
+],
+[
+"让交付人员嵌入用户身边",
+"这样能发现真实的运营需求。"
+],
+[
+"把反复出现的现场工作转化为产品",
+"这样可以避开 a16z 所描述的服务陷阱。"
+],
+[
+"让方法与交易规模相匹配",
+"a16z 指出，定制化的嵌入适合高价值、高风险的工作。"
+]
+],
+"donts": [
+[
+"假定训练营等同于生产环境",
+"一位从业者的博客认为，五天无法覆盖生产环境的数据量、访问控制或可度量的成果。"
+],
+[
+"默认外来者会被接纳",
+"挪威警方的研究发现，Palantir 的工程师被视为外人。"
+],
+[
+"把转化率当作事实引用",
+"70% 至 75% 之类的数字来自第三方网站，而不是 Palantir。"
+],
+[
+"没有平台就照搬这一模式",
+"分析师认为，它需要可扩展的平台和长期的合作关系。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"用真实数据做一次短期验证",
+"约定一个范围狭窄的用例和一个截止日期。"
+],
+[
+"让构建者与干系人负责人搭档",
+"把技术交付与落地推广、沟通分开。"
+],
+[
+"通过通道发布",
+"只有设定的标准全部通过，才把变更从 canary 晋级到 stable。"
+],
+[
+"沉淀可复用的部分",
+"每次合作结束后，把可重复的工作转入共享工具。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "第一方证据是真实的，但范围有限：10-K、Apollo 文档、训练营材料，以及一篇关于 Dev 与 Delta 的公司博客。大部分交付方法的细节来自评论，包括 a16z 一位合伙人没有成果数据支撑的观点文章，以及咨询公司和与供应商关系密切的页面。关于 Palantir 的同行评审研究涉及的是警务和平台，而不是项目管理，不过对风险分析仍有参考价值。我们无法直接打开公司博客和期刊页面（返回 403 错误），这些细节依赖搜索结果。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Palantir Form 10-K, fiscal 2025",
+"公司备案文件：嵌入客户、AIP 训练营、客户账户扩张（公司声明）。",
+"https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000011/pltr-20251231.htm"
+],
+[
+"Apollo documentation",
+"关于发布通道和上线约束的公司文档（公司声明）。",
+"https://www.palantir.com/docs/apollo/core/introduction/index.html"
+],
+[
+"Dev versus Delta: Demystifying engineering roles at Palantir",
+"关于工程角色的公司博客（公司声明；页面未能打开）。",
+"https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87"
+],
+[
+"So you want to hire a forward deployed engineer",
+"First Round Review 关于 Palantir 前线部署工程师（FDE）模式的文章（第三方媒体）。",
+"https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/"
+],
+[
+"The Palantirization of Everything",
+"Marc Andrusko，a16z，2026 年 1 月（投资人观点，并非严谨研究）。",
+"https://a16z.com/the-palantirization-of-everything/"
+],
+[
+"Palantir’s commercial business scales with help of AI boot camps",
+"Constellation Research 的报道（分析机构媒体）。",
+"https://www.constellationr.com/insights/news/palantirs-commercial-business-scales-help-ai-boot-camps"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Resistance to platformization: Palantir in the Norwegian police",
+"Gundhus 和 Wathne（2024）。Information, Communication & Society。对一个 Gotham 项目的案例研究，该项目未能在 2018 年目标时间前投入运行，并于 2020 年终止；可作为交付风险的反例。",
+"https://doi.org/10.1080/1369118X.2024.2325533"
+],
+[
+"In Palantir we trust? Regulation of data analysis platforms in public security",
+"Ulbricht 和 Egbert（2024）。Big Data & Society。对德国黑森州 Palantir 平台的深入案例研究，与部署的治理相关。",
+"https://journals.sagepub.com/doi/10.1177/20539517241255108"
+],
+[
+"Palantir Technologies: Enabling AI and Data Science Transformation for Organizations",
+"Davis（2024）。INSEAD 教学案例 6902 号。关于扩大 AI 部署规模的商学院案例；不属于实证研究。",
+"https://publishing.insead.edu/case/palantir-technologies-enabling-ai-and-data-science-transformation-organizations"
+]
+]
+}
+],
+"related": [
+"risk",
+"pmo-governance",
+"strategic-cascade"
+]
+},
+"bp-nvidia": {
+"group": "bestpractices",
+"title": "英伟达",
+"tagline": "没有命名的框架：全栈协同设计、以验证为主导的进度安排，以及无晶圆厂的供应计划。",
+"bp": {
+"logo": "nvidia",
+"hue": "#5E8F00",
+"mark": "Nv",
+"headline": "全栈协同设计，尽早验证",
+"fw": {
+"Hybrid": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "英伟达没有公开发布命名的项目管理框架，例如 PMBOK、Scrum、SAFe 或正式的阶段关口模型。它公开描述的是一种全栈方法：芯片、系统、软件和算法一起开发，芯片设计、软件优化和系统工程之间形成反馈闭环。其年报称产品换代十分复杂，并描述了依赖台积电（TSMC）和三星等晶圆代工厂的无晶圆厂模式、较长的制造前置时间以及大额的提前供应承诺。至于流片关口、内部阶段评审、CUDA 发布治理或冲刺实践，在我们找到的资料中没有公开记载。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"英伟达如何使用",
+"依据"
+],
+"rows": [
+[
+"全栈协同设计",
+"硬件、软件和系统团队在持续的反馈闭环中工作；每一代芯片都有助于构建下一代。英伟达首席科学家曾表示，硬件和软件必须一起规划。",
+"公司博客（2023 年至 2026 年）；公司 10-K（2026 财年）"
+],
+[
+"以验证驱动进度",
+"英伟达正把其 Vera CPU 用于自家的验证和仿真工具（Cadence Jasper、Synopsys VCS），称更快的验证能更早发现问题，并减少代价高昂的后期修订。首席科学家 Bill Dally 被引述称验证是进度中的“长杆”。",
+"公司博客；媒体报道（二手来源）"
+],
+[
+"流片里程碑",
+"媒体报道称 Rubin GPU 和 Vera CPU 已经流片，正在台积电晶圆厂生产，相关平台有望在 2026 年推出。内部关口标准未公开。",
+"媒体报道（二手来源）"
+],
+[
+"无晶圆厂供应风险管理",
+"10-K 把依赖第三方晶圆代工厂、较长的前置时间（有时超过 12 个月）、在前置时间之前下达的不可取消订单以及长期产能承诺列为风险。",
+"公司 10-K（SEC 备案文件）"
+],
+[
+"Scrum、SAFe、PMBOK、阶段关口",
+"没有第一方证据表明公司范围内采用了某种命名的框架。",
+"无记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"跨学科协同设计",
+"芯片、软件和系统工程师共享需求和反馈，而不是按顺序交接工作。"
+],
+[
+"尽早且大量验证",
+"验证工作被视为主要的进度风险，英伟达投资于更快的仿真和形式化工具，以便在流片前发现缺陷。"
+],
+[
+"用自家产品来构建产品",
+"英伟达称在芯片设计流程中使用自家的 CPU 和 AI 方法，这缩短了内部反馈周期。"
+],
+[
+"公开发布的路线图",
+"Blackwell 和 Rubin 等架构在发布时会给出预计出货时间窗口，这使路线图成为一项对外承诺。"
+],
+[
+"供应先于需求规划",
+"在预期需求之前锁定产能并建立库存，同时接受减值风险。"
+],
+[
+"软件的平台视角",
+"CUDA 被定位为与硬件一体的平台的一部分，因此软件路线图与芯片路线图相互耦合。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"采用能缩短关键路径的做法",
+"公开表态聚焦于加速验证和设计的工具，而不是某种管理方法。"
+],
+[
+"保持单一的整合路线图",
+"全栈方法意味着方法的选择要适配相互耦合的芯片、系统和软件进度，而不是套用全公司统一的模板。"
+],
+[
+"通过技术论坛分享",
+"相关实践主要出现在 Hot Chips 演讲、EDA 厂商的案例材料和博客中，而不是管理类出版物中。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"让软件尽早参与芯片决策",
+"英伟达所述的协同设计方法把硬件特性与软件需求联系起来。"
+],
+[
+"把验证视为进度风险",
+"后期发现的缺陷会迫使重新流片，增加数月时间。"
+],
+[
+"明确披露供应风险",
+"10-K 点明了前置时间、承诺和集中度。"
+],
+[
+"把自己的产出当作试验场",
+"内部使用能形成快速的反馈闭环。"
+]
+],
+"donts": [
+[
+"假定英伟达使用 Scrum 或 SAFe",
+"没有第一方来源这样说。"
+],
+[
+"把媒体的流片报道当作关口数据",
+"它们只能确认里程碑，不能说明评审过程。"
+],
+[
+"只学节奏而没有相应的供应地位",
+"大额的提前承诺带来库存风险，10-K 中 45 亿美元的 H20 减值就是例证。"
+],
+[
+"从工程博客中以偏概全",
+"它们有所选择，并带有宣传性质。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"梳理关键路径",
+"找出最长的验证或确认任务，并优先投入资源。"
+],
+[
+"建立跨学科反馈闭环",
+"让硬件、软件和系统负责人处于同一个评审节奏中。"
+],
+[
+"自己用自己的工具",
+"在自家产品上运行内部工作负载，及早发现问题。"
+],
+[
+"把供应风险写进计划",
+"把前置时间和承诺作为风险记录下来，并指定责任人。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "就工程实践而言证据强度中等，就项目管理本身而言证据较弱。10-K 和公司博客属于第一方来源，但它们描述的是战略和工具，而不是治理。流片新闻和 Dally 的引述属于二手来源。西门子的验证研究是厂商调查，并非针对英伟达自身的流程。我们没有找到针对英伟达项目管理的同行评审研究，也无法直接使用谷歌学术。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"NVIDIA Harnesses Vera CPU to Speed Up Design of Next-Generation CPUs and GPUs",
+"公司博客，介绍验证工作负载和设计反馈闭环。",
+"https://blogs.nvidia.com/blog/vera-cpu-eda/"
+],
+[
+"NVIDIA Form 10-K, fiscal 2026 (SEC)",
+"公司备案文件：全栈方法、无晶圆厂模式、前置时间、采购承诺。",
+"https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
+],
+[
+"Heeding Huang’s Law (NVIDIA blog)",
+"公司博客，介绍 Bill Dally 在 Hot Chips 上关于软硬件协同设计的演讲。",
+"https://blogs.nvidia.com/blog/huangs-law-dally-hot-chips"
+],
+[
+"Nvidia’s Rubin GPU and Vera CPU taped out (Tom’s Hardware)",
+"关于流片和晶圆厂状态的媒体报道（二手来源）。",
+"https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-rubin-gpu-and-vera-cpu-data-center-ai-platforms-begin-tape-out-both-chips-in-fab-and-on-track-for-2026"
+],
+[
+"The 2026 Functional Verification Study (Siemens)",
+"由厂商开展的行业调查，涉及验证和首次流片成功率；并非专门针对英伟达。",
+"https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Does SoC Hardware Development Become Agile by Saying So: A Literature Review and Mapping Study",
+"Rautakoura 和 Hämäläinen（2023）。ACM Transactions on Embedded Computing Systems。综述了 SoC 项目中的敏捷方法，可为类似的芯片项目集提供背景参考；该文并未研究英伟达。",
+"https://doi.org/10.1145/3578554"
+]
+]
+}
+],
+"related": [
+"risk",
+"dependencies",
+"kpi"
+]
+},
+"bp-amd": {
+"group": "bestpractices",
+"title": "AMD",
+"tagline": "没有命名的框架：以路线图为主导的芯片项目集，以及开放、由 CI 驱动的软件栈。",
+"bp": {
+"logo": "amd",
+"hue": "#C8102E",
+"mark": "AMD",
+"headline": "长期路线图，开放的软件发布",
+"fw": {
+"DevOps / SRE": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "AMD 没有为芯片开发公开发布命名的项目管理框架。公开资料显示，它运行着由首席架构师主导的多代路线图，某一代核心的工作在发布前数年就已开始，并采用依赖台积电（TSMC）和其他第三方的无晶圆厂供应模式。对于 ROCm 软件栈，AMD 披露得更多：GitHub 拉取请求（pull request）工作流、公开的 CI、每夜构建，以及向名为 TheRock 的统一构建系统迁移。我们没有找到 PMBOK、SAFe、Scrum 或正式阶段关口模型的第一方证据，也没有找到对内部流片关口评审的描述。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"AMD 如何使用",
+"依据"
+],
+"rows": [
+[
+"多代路线图",
+"Zen 的首席架构师曾表示，他负责 Zen 路线图，每一代都有对应的首席架构师，Zen 5 的工作在发布前数年就已开始。",
+"行业媒体访谈（二手来源），AnandTech 2021"
+],
+[
+"无晶圆厂供应模式",
+"AMD 的所有晶圆都使用第三方晶圆代工厂；台积电为微处理器和 GPU 生产 7 nm 及以下的晶圆。部分供应商不受长期承诺约束，可能延长前置时间。",
+"公司 10-K（SEC 备案文件）"
+],
+[
+"开源 CI 与 PR 工作流",
+"ROCm 在 GitHub 上开发，使用拉取请求、用于特性提案的讨论区，以及在 TheRock 中测试每个拉取请求的 CI。",
+"公司文档和工程博客"
+],
+[
+"定期发布",
+"ROCm 7.9 预览版说明描述了向公开发布候选版本、每夜构建和固定发布周期的转变。",
+"公司发布说明"
+],
+[
+"Scrum、SAFe、PMBOK、阶段关口",
+"没有第一方证据表明公司范围内采用。",
+"无记载"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"由架构师负责路线图",
+"指定的首席架构师带领一项设计走完从规划到硅片及后续的全过程。"
+],
+[
+"尽早启动下一代",
+"由于项目周期长达数年，架构师会在当前一代的同时并行开展后续几代的工作。"
+],
+[
+"通过重新流片保持路线图灵活",
+"据媒体访谈，AMD 曾通过 3 nm Zen 5 变体等改款来调整路线图。"
+],
+[
+"软件的公开 CI",
+"每个 ROCm 拉取请求都会被自动测试，开发者可使用每夜构建。"
+],
+[
+"代码仓库整合",
+"ROCm 库正在合并到共享仓库中，以简化开发、CI 和集成。"
+],
+[
+"披露供应与路线图风险",
+"10-K 指出，AMD 无法保证其路线图会产出客户认可的产品，并且频繁换代会使供应计划复杂化。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"走向开放式开发",
+"AMD 描述了 ROCm 向完全开放模式的过渡，并通过预览版本做好准备。"
+],
+[
+"取代单体式发布",
+"模块化构建系统（TheRock）取代了此前一次性全部发布的流程。"
+],
+[
+"从过去的延误中吸取教训",
+"媒体报道提到了此前的延误（如 10 nm 时代），以及兑现承诺时间表的重要性；这属于第三方的解读。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"为路线图指定唯一责任人",
+"指定的架构师可以保证跨代的连续性。"
+],
+[
+"让各代之间重叠",
+"对后续核心的早期工作能让路线图按时推进。"
+],
+[
+"自动化集成测试",
+"针对每个拉取请求的 CI 能发现跨组件的破坏性变更。"
+],
+[
+"公开记录发布流程",
+"公开的发布说明能建立开发者的信任。"
+]
+],
+"donts": [
+[
+"声称 AMD 运行某种命名的框架",
+"没有第一方来源这样说。"
+],
+[
+"把媒体访谈当作流程文件",
+"它们反映的是意图和轶事，而不是治理。"
+],
+[
+"没有预案就依赖单一晶圆厂",
+"10-K 指出了对第三方产能的依赖。"
+],
+[
+"引用未经核实的发布说法",
+"一些关于 ROCm 版本的网络报道无法得到印证。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"指定路线图负责人",
+"让一个人对跨代工作负责。"
+],
+[
+"运行重叠的轨道",
+"在当前版本发布的同时，启动下一版本的探索。"
+],
+[
+"为每次变更加上 CI",
+"对相互依赖的组件逐个测试每个拉取请求。"
+],
+[
+"记录供应商风险",
+"把产能、前置时间和集中度列入风险登记册。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "ROCm 软件流程的证据强度中等，来自 AMD 自己的文档和博客；芯片项目集管理方面的证据较薄弱，主要依靠媒体访谈和 10-K 的风险表述。我们无法读取 AMD 10-K 的完整文本（PDF 未返回文字），只能依靠搜索摘要。AnandTech 页面无法再次获取，因此访谈内容依赖搜索摘要。我们没有找到针对 AMD 项目管理的同行评审研究，也没有直接访问谷歌学术。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"ROCm 7.9 Technology Preview: ROCm Core SDK and TheRock Build System",
+"AMD 博客，介绍 TheRock 构建系统、CI 和每夜构建。",
+"https://rocm.blogs.amd.com/software-tools-optimization/therock/README.html"
+],
+[
+"ROCm 7.0.0 release notes",
+"AMD 文档，介绍仓库整合和公开的变更日志。",
+"https://rocm.docs.amd.com/en/docs-7.0.0/about/release-notes.html"
+],
+[
+"AMD Form 10-K, fiscal 2025 (SEC)",
+"公司备案文件，包含晶圆厂依赖和路线图风险因素。",
+"https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm"
+],
+[
+"AnandTech Interviews Mike Clark, AMD’s Chief Architect of Zen",
+"行业媒体访谈（二手来源），谈路线图负责制和长周期。",
+"https://www.anandtech.com/show/17031"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Does SoC Hardware Development Become Agile by Saying So: A Literature Review and Mapping Study",
+"Rautakoura 和 Hämäläinen（2023）。ACM Transactions on Embedded Computing Systems。综述了 SoC 项目中的敏捷方法，可为类似的芯片项目集提供背景参考；该文并未研究 AMD。",
+"https://doi.org/10.1145/3578554"
+]
+]
+}
+],
+"related": [
+"risk",
+"dependencies",
+"kpi"
+]
+},
+"bp-samsung": {
+"group": "bestpractices",
+"title": "三星",
+"tagline": "六西格玛质量关口，后期转向敏捷，公开记录的项目方法很少。",
+"bp": {
+"logo": "samsung",
+"hue": "#1428A0",
+"mark": "Sa",
+"headline": "质量纪律在先，敏捷后加",
+"fw": {
+"Stage-gate / predictive": 1,
+"Scrum / Agile": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "三星电子没有公布全公司统一的、有名称的项目管理框架。记录最完整的方法是质量方法：三星自1999年起推行六西格玛 DMAIC，其半导体部门发布的质量手册以 PDCA 循环为基础，并通过了 ISO 9001 和 IATF 16949 认证。行业媒体报道，Galaxy 手机开发已从瀑布式转向敏捷；三星 SDS（独立的集团 IT 公司）则记录了自己推行 Scrum 和 XP 的过程。我们没有找到三星电子关于阶段关口模型、价值创新计划（VIP）内部机制或工艺节点量产爬坡治理的第一手说明。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"三星如何使用",
+"依据"
+],
+"rows": [
+[
+"六西格玛 / DMAIC",
+"自1999年起在外部顾问协助下推行，随后应用于制造、设计和支持职能；据报道有数千个项目和获得黑带认证的员工。",
+"二手文章（iSixSigma，2025年更新）；数据未经独立核实"
+],
+[
+"质量管理体系",
+"半导体部门介绍了基于 PDCA 的质量管理体系、流程 KPI、与客户和供应商的联合改进项目，以及 ISO 9001 和 IATF 16949 认证。",
+"公司质量手册和网页"
+],
+[
+"手机业务的敏捷",
+"据报道，为缩短 Galaxy 开发周期，从瀑布式转向敏捷，采用持续测试和更短的周期。",
+"行业媒体（Techwell，2015年），未获三星证实"
+],
+[
+"Scrum 和 XP（三星 SDS）",
+"该 IT 服务关联公司介绍了自2008年起分阶段推行敏捷的做法。它与三星电子是不同的公司。",
+"三星 SDS 的幻灯片和网页（公司声明）"
+],
+[
+"价值创新计划（VIP）",
+"VIP 中心隶属于质量创新组织，并开展高校产品策划项目。其内部阶段关口没有公开记录。",
+"三星韩国新闻中心（公司）"
+],
+[
+"协同创新组合",
+"一项案例研究发现，三星同时开展许多短期（收获型）和长期（播种型）创新项目，并与外部伙伴共同分担早期风险。",
+"同行评审案例研究（2019年）"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"DMAIC 改进项目",
+"定义、测量、分析、改进、控制被用作处理质量问题的可重复项目结构。"
+],
+[
+"PDCA 质量循环",
+"半导体质量手册将质量管理视为计划—执行—检查—处理的循环，并为每个流程设置 KPI。"
+],
+[
+"经认证的质量体系",
+"晶圆厂和工厂按照 ISO 9001 和 IATF 16949 接受审核。"
+],
+[
+"联合改进项目",
+"质量改进与客户和供应商共同推进。"
+],
+[
+"缩短手机周期",
+"行业媒体介绍了通过更紧密的协作和持续测试来缩短 Galaxy 的进度。"
+],
+[
+"播种与收获项目组合",
+"项目在短期产品收益与长期能力建设之间保持平衡。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"自上而下的推动",
+"据报道，六西格玛的推行始于高层管理者的支持和大规模的黑带培训。"
+],
+[
+"先引入外部专家",
+"根据二手文章，三星聘请了一家咨询公司来引入六西格玛。"
+],
+[
+"分阶段的敏捷浪潮",
+"三星 SDS 介绍说，2008年从少数几个项目开始，随后分批扩大。"
+],
+[
+"与伙伴协同创新",
+"根据2019年的案例研究，早期风险由外部伙伴共同分担。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"把改进项目与可衡量的 KPI 挂钩",
+"质量手册将流程 KPI 与 PDCA 循环联系起来。"
+],
+[
+"先大规模培训，再期待文化改变",
+"据报道，六西格玛在三年内覆盖了约三分之一的员工。"
+],
+[
+"分阶段推行敏捷",
+"先做试点项目，再分批扩大，正如三星 SDS 所介绍的。"
+],
+[
+"让客户和供应商参与改进",
+"联合项目是已公布的质量管理体系的一部分。"
+]
+],
+"donts": [
+[
+"把三星 SDS 的敏捷当作三星电子的做法",
+"两者是不同的公司，依据也不同。"
+],
+[
+"把六西格玛节省的成本当作已证实的事实引用",
+"节省金额的数据来自二手文章。"
+],
+[
+"假定存在已公布的阶段关口模型",
+"我们没有找到三星电子的相关资料。"
+],
+[
+"由 Galaxy 手机推及所有部门",
+"存储、晶圆代工和家电业务的工作方式可能不同；这方面没有公开记录。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"用 DMAIC 处理反复出现的缺陷",
+"把每次修复都按定义、测量、分析、改进、控制来组织。"
+],
+[
+"在 PDCA 循环下设定流程 KPI",
+"按固定节奏进行评审。"
+],
+[
+"分批推行敏捷",
+"从少数团队开始，总结经验，再扩大范围。"
+],
+[
+"尽早与伙伴分担风险",
+"对不确定的技术共同出资或联合开发。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "证据不多，且大多是二手资料。最有力的是三星自己的半导体质量页面，以及一项关于创新管理的同行评审案例研究，后者谈的更多是战略而非项目方法。六西格玛的数据和 Galaxy 敏捷转型的说法来自二手或行业媒体来源。三星 SDS 的资料涉及的是另一家公司。我们没有找到关于 VIP 内部机制、阶段关口或工艺节点量产爬坡治理的第一手资料。Springer 的文章页面被重定向到登录验证，因此其细节取自搜索结果摘要。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Samsung Semiconductor quality management",
+"公司关于认证和质量体系的页面。",
+"https://semiconductor.samsung.com/support/quality-support/quality-management/"
+],
+[
+"Samsung Semiconductor Quality Handbook",
+"介绍基于 PDCA 的质量管理体系的公司手册。",
+"https://download.semiconductor.samsung.com/resources/others/quality_handbook_200508.pdf"
+],
+[
+"How the Six Sigma DMAIC process made Samsung an industry leader (iSixSigma)",
+"关于1999年推行六西格玛的二手文章。",
+"https://www.isixsigma.com/dmaic-methodology/how-the-six-sigma-dmaic-process-made-samsung-into-an-industry-leader/"
+],
+[
+"Samsung Moving from Waterfall to Agile to Shorten Galaxy Development (Techwell)",
+"行业媒体报道，2015年。",
+"https://techwell.com/techwell-insights/2015/08/samsung-moving-waterfall-agile-shorten-galaxy-development"
+],
+[
+"Samsung SDS Agile Approach",
+"关联公司对其敏捷方法的介绍。",
+"https://samsungsds.com/en/agile/agile.html"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Planting and harvesting innovation: an analysis of Samsung Electronics",
+"Jang、Lee、Kim 和 Choi（2019）。International Journal of Quality Innovation。定性案例研究，探讨三星如何在整个生命周期中管理创新项目。",
+"https://link.springer.com/article/10.1186/s40887-019-0032-x"
+]
+]
+}
+],
+"related": [
+"kpi",
+"risk",
+"pmo-governance"
+]
+},
+"bp-micron": {
+"group": "bestpractices",
+"title": "美光科技",
+"tagline": "分阶段关口的产品导入和晶圆厂项目办公室，主要通过招聘启事了解。",
+"bp": {
+"hue": "#0A6FB7",
+"mark": "Mi",
+"headline": "从 NPI 到量产的阶段关口",
+"fw": {
+"Stage-gate / predictive": 2
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "存储芯片制造商美光科技没有公布有名称的项目管理框架。其招聘启事描述了分阶段关口的新产品导入（NPI），包含规划、学习、设置、试产和认证等交付物，晶圆厂设有项目办公室，并在量产爬坡时向制造部门移交。其公开的质量页面介绍了企业质量管理体系，包括内部审核和改进项目。我们没有找到第一手资料提及 Scrum、SAFe、PMBOK 或六西格玛，也没有关于美光自身项目实践的学术研究。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"美光如何使用",
+"依据"
+],
+"rows": [
+[
+"分阶段的 NPI 关口",
+"项目经理推动各阶段关口的交付物（规划、学习、设置、试产、认证），以达到大批量生产的就绪状态。",
+"招聘启事（次于流程文件）"
+],
+[
+"阶段关口评审",
+"跨职能评审和高层汇报，并在每个关口之前确定检验就绪要求。",
+"招聘启事"
+],
+[
+"晶圆厂项目办公室",
+"战略项目管理办公室跟踪路线图、度量指标、风险、范围变更和评审，以实现良率业务计划。",
+"招聘启事"
+],
+[
+"质量管理体系",
+"企业质量管理体系团队负责路线图、度量指标、流程、培训、内部审核和改进项目；全球质量管理办公室跟踪 ISO 标准。",
+"公司质量页面"
+],
+[
+"敏捷、SAFe、PMBOK、六西格玛",
+"未找到公开的第一手证据。",
+"无公开记录"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"有关口的 NPI 阶段",
+"工作按命名的阶段推进，每个关口都会检查交付物。"
+],
+[
+"认证试产",
+"产品就绪与发布前的认证试产挂钩。"
+],
+[
+"项目健康度报告",
+"招聘启事描述了项目组合状态的唯一可信来源。"
+],
+[
+"爬坡时移交",
+"量产爬坡时，NPI 项目移交给维持团队以及制造或供应链团队。"
+],
+[
+"风险与范围控制",
+"项目办公室与厂区领导层一起识别风险，并管理范围和计划的变更。"
+],
+[
+"跨厂区对标",
+"晶圆厂项目人员采用已知最佳方法，并与同类厂区比较。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"中央办公室，厂区网络",
+"战略项目办公室网络把各厂区连接起来，使方法和度量指标得以共享。"
+],
+[
+"以质量体系为骨干",
+"企业质量管理体系规定了项目必须遵循的流程、培训和审核。"
+],
+[
+"标准驱动",
+"认证路线图把新的或修订的标准纳入质量管理体系。"
+],
+[
+"行业对标",
+"美光曾主办 SEMI 质量对标联盟会议，议题为变更管理和 NPI 风险。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"定义带有交付物的命名阶段",
+"美光的招聘启事显示，关口与量产就绪挂钩。"
+],
+[
+"在每个关口之前设定就绪标准",
+"在评审之前先检查检验和计量的就绪情况。"
+],
+[
+"规划向制造部门的移交",
+"爬坡移交是项目明确的职责。"
+],
+[
+"在内部审核流程",
+"质量管理体系依靠内部审核员网络。"
+]
+],
+"donts": [
+[
+"把招聘广告当作流程文件",
+"它们反映的是意图，而不是实际程序。"
+],
+[
+"假定使用了六西格玛或敏捷",
+"美光的公开质量页面中两者都没有出现。"
+],
+[
+"把通用的晶圆厂爬坡建议当作美光的事实",
+"麦肯锡的爬坡文章并不是关于美光的。"
+],
+[
+"在项目目标中忽略良率",
+"晶圆厂项目岗位围绕良率和成本目标来设定。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"为阶段命名",
+"使用清晰的阶段，例如规划、学习、设置、试产、认证。"
+],
+[
+"写明关口标准",
+"列出评审之前必须就绪的内容，例如测量和检验。"
+],
+[
+"建立项目健康度视图",
+"只保留一个项目组合状态来源。"
+],
+[
+"规划爬坡移交",
+"明确产品上市后由谁负责。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "本页介绍存储芯片制造商美光科技（Micron Technology）。证据较弱：阶段关口的细节来自通过搜索摘要找到的招聘启事，而不是美光的流程文件，质量页面也只是简短的概括性描述。麦肯锡一篇关于晶圆厂爬坡的通用文章与美光无关，未用作证据。我们没有找到关于美光项目管理的同行评审或案例研究来源。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Micron quality management systems",
+"公司关于其企业质量管理体系的页面。",
+"https://www.micron.com/about/our-commitment/operating-thoughtfully/quality/quality-management-systems"
+],
+[
+"Micron program manager job posting (Built In)",
+"列出了 NPI 阶段关口的交付物。",
+"https://www.builtinla.com/job/program-manager/11697477"
+],
+[
+"Micron Yield PMO engineer job posting (Built In)",
+"介绍了晶圆厂的战略项目管理办公室。",
+"https://www.builtinchicago.org/job/yield-pmo-engineer-spmo-strategic-program-management-office/8805139"
+],
+[
+"SEMI: Quality Benchmark Consortium meets at Micron",
+"关于 NPI 和变更管理风险的行业博客。",
+"https://www.semi.org/en/blogs/collaborating-to-advance-quality-semi-quality-benchmark-consortium-meets-at-micron-technology"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"未找到同行评议研究",
+"在 Project Management Journal、Google Scholar 和其他学术来源中检索，没有找到关于美光自身项目管理实践的研究。",
+""
+]
+]
+}
+],
+"related": [
+"risk",
+"kpi",
+"pmo-governance"
+]
+},
+"bp-cisco": {
+"group": "bestpractices",
+"title": "思科",
+"tagline": "思科 IT 部门记录了 SAFe 和 Scrum 的实践；对外服务则按生命周期模型销售。",
+"bp": {
+"logo": "cisco",
+"hue": "#049FD9",
+"mark": "Ci",
+"headline": "IT 部门规模化敏捷，服务部门采用生命周期模型",
+"fw": {
+"Scrum / Agile": 2,
+"SAFe / scaling": 2,
+"Kanban / flow": 1,
+"DevOps / SRE": 1,
+"Stage-gate / predictive": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "思科记录最完整的内部实践来自思科 IT 部门：它把大型项目从瀑布式迁移到规模化敏捷框架（SAFe），在较小的项目上则把 Scrum 与极限编程实践结合使用，目标是实现持续交付。其面向客户的服务围绕网络生命周期（PPDIOO：准备、规划、设计、实施、运营、优化）组织，第三方资料将其简化为规划—构建—管理。公开资料对思科的产品开发方法论只是一笔带过，我们没有找到对其各阶段的公开描述。思科全公司统一采用某一种框架，或采用与 PMBOK 或 PMI 对齐的实践，也没有相关记录。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"思科如何使用",
+"证据"
+],
+"rows": [
+[
+"SAFe",
+"订阅计费平台于 2015 年从瀑布式迁移到 SAFe，设立了三列敏捷发布火车（能力、缺陷与修复、项目）。思科表示，对于松耦合的组件，SAFe 的部分要素（例如项目群层级）可以舍弃。",
+"公司 IT 案例研究（2016）"
+],
+[
+"Scrum 和 XP",
+"面向三星平板电脑的 WebEx 应用采用了三个冲刺，并结合测试驱动开发与持续集成。",
+"公司 IT 案例研究（2016）"
+],
+[
+"看板",
+"团队每天开一次 15 分钟的会议，并使用远程成员也能看到的看板。",
+"公司 IT 案例研究（2016）"
+],
+[
+"PPDIOO 生命周期（服务）",
+"思科的生命周期方法针对网络，共六个阶段。规划—构建—管理是由第三方资料描述的三阶段简化版本，我们无法确认它是思科自己定义的模型。",
+"公司白皮书；第三方指南（二手资料）"
+],
+[
+"产品开发方法论",
+"思科的安全开发生命周期被描述为其产品开发方法论的一部分，既适用于敏捷，也适用于瀑布式。未找到各阶段的说明。",
+"公司安全页面，仅见于搜索摘要（未重新核实）"
+],
+[
+"DevOps 培训",
+"思科提供涵盖 CI/CD 流水线的 DevOps 课程和认证。这是一项产品培训服务，并不能证明内部实践。",
+"公司培训页面（厂商营销材料）"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"敏捷发布火车",
+"思科 IT 部门把大型计费平台组织成多列火车，定期向集成与测试环节交付小型特性。"
+],
+[
+"基于冲刺的推广",
+"WebEx 应用的区域推广采用了 3 周、3 周和 5 周的 Scrum 冲刺。"
+],
+[
+"每日短会",
+"对分布式团队来说，一次 15 分钟的电话会议取代了多次较长的会议。"
+],
+[
+"测试自动化",
+"思科报告称，没有自动化就无法做到频繁的回归测试。"
+],
+[
+"稳定的全职团队",
+"大多数成员全职投入一个团队，并优先选择同一国家的团队。"
+],
+[
+"成果度量指标",
+"思科跟踪计划能力的按时交付情况以及缺陷度量。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"从试点项目开始",
+"两个指定项目被用作首批敏捷案例。"
+],
+[
+"全员敏捷，包括最大的项目",
+"明确的意图是让即使是大型分布式团队也脱离瀑布式。"
+],
+[
+"裁剪框架",
+"对于松耦合的组件，可以舍弃 SAFe 的部分层级。"
+],
+[
+"培训人员",
+"思科的演讲列出了 Scrum Master、产品负责人和 SAFe 培训。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"先在真实项目上试点",
+"思科在扩大规模之前，先从计费和 WebEx 案例中积累了经验。"
+],
+[
+"尽量让团队处于同一个国家",
+"思科发现，分散各地的开发人员会各自表现得像独立的团队。"
+],
+[
+"投资测试自动化",
+"频繁的回归测试依赖于此。"
+],
+[
+"根据架构裁剪 SAFe",
+"舍弃你不需要的层级。"
+]
+],
+"donts": [
+[
+"假定结果可以照搬",
+"思科自己也表示，可能有多种因素促成了这些结果，结果并无保证。"
+],
+[
+"把规划—构建—管理当作思科的标准",
+"它来自第三方资料。"
+],
+[
+"把 DevNet 培训等同于内部实践",
+"该培训是厂商提供的服务。"
+],
+[
+"从 2015 至 2016 年的案例推而广之",
+"此处没有记录思科当前的实践。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"把一个大型项目迁移到发布火车",
+"按类型拆分工作，例如特性、修复和项目。"
+],
+[
+"用冲刺做区域推广",
+"按区域安排推广的先后顺序。"
+],
+[
+"设定可衡量的目标",
+"跟踪前后的按时交付情况和缺陷趋势。"
+],
+[
+"记录经验教训",
+"像思科那样，记录团队结构和工具方面的经验教训。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "SAFe 和 Scrum 的证据来自第一方（2016 年思科 IT 案例研究，其中说明结果是思科自己的），外加一份 SAFe 厂商的案例研究。这些资料时间较早，只涵盖 IT 部门的少数项目，不代表整个思科。规划—构建—管理的对应关系来自第三方。我们没有找到对思科产品开发各阶段的公开描述，没有思科发布的与 PMI 相关的内容，也没有关于思科实践的同行评审研究。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Cisco IT: continuous delivery and agile development (2016)",
+"思科自己对两个 IT 项目中 SAFe 和 Scrum 的说明。",
+"https://www.cisco.com/c/en/us/solutions/collateral/enterprise/cisco-on-cisco/cs-boit-06172016-agile-development.html"
+],
+[
+"Cisco Lifecycle Services white paper",
+"思科的六阶段生命周期方法。",
+"https://www.cisco.com/c/dam/global/es_mx/assets/serviciospartners/other_files/pdf/lifecycle_services_white_paper.pdf"
+],
+[
+"A guide to network lifecycle management (TechTarget)",
+"第三方将规划—构建—管理与六个阶段对应起来。",
+"https://techtarget.com/searchnetworking/tip/A-guide-to-network-lifecycle-management"
+],
+[
+"Cisco IT: adopting agile development, a SAFe case study (Scaled Agile)",
+"厂商对同一项 SAFe 工作的案例研究。",
+"https://scaledagile.com/blog/topic/saas/"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"未找到同行评议研究",
+"检索《项目管理杂志》（Project Management Journal）、谷歌学术和其他学术来源后，未发现关于思科自身项目管理实践的研究。",
+""
+]
+]
+}
+],
+"related": [
+"safe",
+"scrum",
+"kanban",
+"itil"
+]
+},
+"bp-sap": {
+"group": "bestpractices",
+"title": "SAP",
+"tagline": "销售 SAP Activate 这一包含六个阶段、支持敏捷的方法；其内部自用方法没有记录。",
+"bp": {
+"logo": "sap",
+"hue": "#0A6ED1",
+"mark": "SAP",
+"headline": "Activate：分阶段、标准适配的交付",
+"fw": {
+"Hybrid": 2,
+"Scrum / Agile": 2,
+"SAFe / scaling": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "SAP 公开发布的主要项目方法是 SAP Activate，提供给客户和合作伙伴用于实施其解决方案。它分为六个阶段（探索 Discover、准备 Prepare、探究 Explore、实现 Realize、部署 Deploy、运行 Run），把标准适配工作坊与迭代式、由待办列表驱动的构建结合起来，既可按敏捷方式运行，也可按瀑布式运行。SAP Cloud ALM 通过路线图任务清单、冲刺和里程碑为其提供支持。我们没有找到任何资料说明 SAP SE 自身如何用 SAFe 或其他规模化框架开展内部开发，因此这里没有相关记录。关于 SAP 项目实际情况的证据来自客户案例研究和学术研究，而且多半是对 ERP 实施的泛泛研究。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或实践",
+"SAP 如何描述",
+"证据"
+],
+"rows": [
+[
+"SAP Activate 阶段",
+"从探索到运行共六个阶段。核心交付从准备持续到部署，在探究阶段可以开展完整的敏捷冲刺。",
+"公司产品和学习页面"
+],
+[
+"标准适配",
+"探究阶段使用基于 SAP 最佳实践内容的工作坊来确定适配情况并记录差异需求，这些需求进入待办列表。",
+"公司学习页面"
+],
+[
+"敏捷或瀑布式",
+"Activate 是模块化的，可以根据客户的敏捷成熟度进行调整。实现阶段从待办列表出发，迭代式地构建。",
+"公司学习页面"
+],
+[
+"SAP Cloud ALM",
+"根据所选的 Activate 路线图生成任务清单，并支持时间线、冲刺、用户故事和甘特图视图。",
+"公司支持门户"
+],
+[
+"Activate 与 SAFe",
+"一篇 SAP 社区博客讨论了在规模化敏捷环境（SAFe 4.6）中使用 Activate。SBB 等客户把 Activate 与 SAFe 结合使用。",
+"SAP 社区博客；厂商案例研究（Scaled Agile）"
+],
+[
+"SAP SE 内部的 SAFe 或 Scrum",
+"未找到第一方来源。",
+"没有记录"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"内含敏捷的阶段关口",
+"从准备到部署是核心阶段，部署之前必须完成完整的集成测试和用户验收测试。"
+],
+[
+"标准适配工作坊",
+"从 SAP 最佳实践出发，只记录差异。"
+],
+[
+"由待办列表驱动的构建",
+"探究阶段的需求进入产品待办列表，实现阶段据此逐项完成。"
+],
+[
+"基于路线图的任务清单",
+"Cloud ALM 把所选路线图转化为可跟踪的任务。"
+],
+[
+"重点保障期（Hypercare）",
+"持续维护和重点保障期属于部署阶段。"
+],
+[
+"可裁剪的方法",
+"Activate 可根据客户需求和敏捷成熟度进行调整。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"提供标准方法",
+"SAP 随其产品和云服务提供一套基于路线图的统一方法。"
+],
+[
+"让工具与方法绑定",
+"Cloud ALM 和路线图查看器承载同样的指引。"
+],
+[
+"支持规模化框架",
+"SAP 社区内容展示了在大型项目集中把 Activate 与 SAFe 结合使用。"
+],
+[
+"加以培训",
+"SAP Learning 提供关于 Activate 和 Cloud ALM 的课程。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"使用标准适配",
+"从标准内容出发，以减少定制化变更。"
+],
+[
+"规划完整的集成测试和验收测试",
+"Activate 要求在部署之前完成。"
+],
+[
+"根据敏捷成熟度裁剪",
+"这套方法本来就是为灵活调整而设计的。"
+],
+[
+"争取发起人支持和变革支持",
+"ERP 文献反复把管理层支持和用户培训列为成功因素。"
+]
+],
+"donts": [
+[
+"把 SAP 的页面当作独立证据",
+"它们是厂商材料。"
+],
+[
+"假定 SAP 内部使用 SAFe",
+"没有找到相关来源。"
+],
+[
+"把厂商给出的缺陷数据当作证明",
+"SAFe 用于 SAP 的论文中的数据是厂商自己发布的。"
+],
+[
+"忽视运行阶段",
+"持续维护是这套方法的一部分。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"把你的项目对应到这六个阶段",
+"把它们用作围绕敏捷迭代的关口。"
+],
+[
+"开展标准适配工作坊",
+"只把差异记入待办列表。"
+],
+[
+"把路线图载入跟踪工具",
+"据此生成任务。"
+],
+[
+"尽早定义测试关口和上线关口",
+"集成测试和验收测试先于部署。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "方法描述完全来自 SAP 自己的页面，因此反映的是预期的做法，而不是实际结果。规模化敏捷方面的材料来自一篇社区博客和一家 SAFe 厂商的案例研究。学术来源研究的是 ERP 和 SAP 实施的一般情况，而不是 SAP SE 自身的项目管理，其中一篇还是预印本。我们没有找到关于 SAP SE 内部采用敏捷的证据。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"SAP Activate (SAP)",
+"SAP 关于该方法论的产品页面。",
+"https://www.sap.com/products/erp/activate-methodology.html"
+],
+[
+"Discovering SAP Activate (SAP Learning)",
+"按阶段逐一说明。",
+"https://learning.sap.com/courses/discovering-sap-activate-agile-project-delivery/discovering-sap-activate_b99eb8ed-8a51-4975-9a29-6d3596d33bd3"
+],
+[
+"SAP Cloud ALM for implementation (SAP Support)",
+"围绕 Activate 路线图构建的工具功能。",
+"https://support.sap.com/en/alm/sap-cloud-alm/implementation.html"
+],
+[
+"Using SAP Activate in a scaled agile environment (SAP Community blog)",
+"从业者撰写的博客，介绍如何把 Activate 与 SAFe 结合。",
+"https://blogs.sap.com/2019/05/28/using-sap-activate-in-scaled-agile-environment/"
+],
+[
+"Swiss Federal Railways (SBB): SAP Activate and SAFe (Scaled Agile)",
+"厂商对一个客户项目集的案例研究。",
+"https://scaledagile.com/case_study/swiss-federal-railways-sbb/"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Success and failure factors of adopting SAP in ERP system implementation",
+"Gargeya 和 Brady（2005）。《业务流程管理杂志》（Business Process Management Journal）第 11 卷第 5 期。对 SAP 案例进行内容分析，探讨成功与失败的驱动因素。",
+"https://emerald.com/insight/content/doi/10.1108/14637150510619858/full/html"
+],
+[
+"ERP implementation: a compilation and analysis of critical success factors",
+"Finney 和 Corbett（2007）。《业务流程管理杂志》（Business Process Management Journal）。汇编了 ERP 文献中的关键成功因素。",
+"https://www.doi.org/10.1108/14637150710752272"
+],
+[
+"Choosing agile or plan-driven enterprise resource planning (ERP) implementations -- A study on 21 implementations from 20 companies",
+"Gren、Wong 和 Kristoffersson（2019 年预印本；STPIS 2018 研讨会）。arXiv。比较敏捷式与计划驱动式的 ERP 实施。",
+"https://arxiv.org/abs/1906.05220"
+]
+]
+}
+],
+"related": [
+"safe",
+"scrum",
+"pmbok",
+"raid-map"
 ]
 }
 });

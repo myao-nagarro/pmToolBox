@@ -108,15 +108,15 @@ test("cross-references are symmetric", async () => {
 test("best practices: ten organizations, filterable overview, sourced pages, TOGAF title", async () => {
   const { w, d, data, errors } = await loadApp("practices");
   const ids = Object.keys(data("TOPICS")).filter(k => data("TOPICS")[k].group === "bestpractices");
-  assert.equal(ids.length, 14);
+  assert.equal(ids.length, 24);
   assert.ok(!ids.includes("bp-pmalliance"));
-  assert.equal(d.querySelectorAll(".bp-card").length, 14);
+  assert.equal(d.querySelectorAll(".bp-card").length, 24);
   assert.ok(d.querySelectorAll(".bp-card .org-mark svg").length >= 9, "logos shown");
   for (const gone of ["bp-deloitte", "bp-capgemini"]) assert.ok(!ids.includes(gone));
-  for (const added of ["bp-tencent", "bp-alibaba", "bp-bytedance", "bp-oracle", "bp-meta"]) assert.ok(ids.includes(added));
+  for (const added of ["bp-tencent", "bp-alibaba", "bp-bytedance", "bp-oracle", "bp-meta", "bp-spacex", "bp-tesla", "bp-anthropic", "bp-palantir", "bp-nvidia", "bp-samsung", "bp-amd", "bp-micron", "bp-cisco", "bp-sap"]) assert.ok(ids.includes(added));
   d.querySelector('.theme[data-theme="SAFe / scaling"]').click();
   const n = d.querySelectorAll(".bp-card").length;
-  assert.ok(n > 0 && n < 14);
+  assert.ok(n > 0 && n < 24);
   for (const id of ids) {
     await go(w, id);
     const t = data("TOPICS")[id];
@@ -222,6 +222,7 @@ test("Chinese: content is translated and keeps the English structure", async () 
   const walk = (v, p) => {
     if (typeof v === "string") { if (v.length > 24 && / /.test(v) && !CJK.test(v) && !/^https?:/.test(v)) leaks.push(p + ": " + v.slice(0, 40)); }
     else if (Array.isArray(v)) v.forEach((x, i) => walk(x, p + "[" + i + "]"));
+    else if (v && typeof v === "object" && v.t === "links") { walk(v.h, p + ".h"); v.i.forEach((r, n) => walk(r[1], p + ".i[" + n + "][1]")); }
     else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => { if (k !== "fw") walk(x, p + "." + k); });
   };
   Object.entries(zh).forEach(([id, t]) => walk(t, id));
@@ -259,4 +260,18 @@ test("fonts: Source Sans for English, Source Han Serif for Chinese", () => {
   assert.ok(stack.indexOf("Source Sans") < stack.indexOf("Source Han Serif"), "Latin font listed before the Chinese serif");
   assert.match(stack, /Source Han Serif SC/);
   assert.match(stack, /Noto Serif SC/);
+});
+
+test("best practices: every organization lists scholarly references (or says none were found) and a dos/don'ts block", async () => {
+  const { w, d, data } = await loadApp("practices");
+  const T = data("TOPICS");
+  const ids = Object.keys(T).filter(k => T[k].group === "bestpractices");
+  assert.equal(ids.length, 24);
+  for (const id of ids) {
+    const refs = T[id].sections.find(s => s.t === "links" && s.h === "Scholarly references");
+    assert.ok(refs && refs.i.length >= 1, `${id} has no Scholarly references section`);
+    refs.i.forEach(r => { assert.equal(r.length, 3, id); assert.ok(r[2] === "" || /^https?:\/\//.test(r[2]), `${id}: bad reference link`); });
+  }
+  await go(w, "bp-ibm");
+  assert.ok([...d.querySelectorAll("details.fold summary")].some(s => /Scholarly references/.test(s.textContent)));
 });
