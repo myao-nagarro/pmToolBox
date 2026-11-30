@@ -48,12 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* Top app bar */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:var(--head-h);display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--container);box-shadow:0 1px 0 var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;font-size:1.25rem;letter-spacing:0;white-space:nowrap}
-.brand-mark{display:grid;grid-template-columns:repeat(4,6px);gap:2px;height:24px;align-items:end}
-.brand-mark i{display:block;border-radius:3px;height:100%}
-.brand-mark i:nth-child(1){background:var(--c-frameworks);height:60%}
-.brand-mark i:nth-child(2){background:var(--c-people);height:100%}
-.brand-mark i:nth-child(3){background:var(--c-raid);height:45%}
-.brand-mark i:nth-child(4){background:var(--c-bestpractices);height:80%}
+.brand-mark{width:32px;height:32px;border-radius:9px;flex:none}
 .search{flex:1;max-width:420px;margin-left:auto;position:relative}
 .search input{width:100%;height:38px;border:0;border-radius:999px;background:var(--soft);padding:0 20px;transition:box-shadow .15s}
 .search input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--primary)}
