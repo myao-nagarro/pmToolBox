@@ -96,6 +96,10 @@ test("mind map: collapsed overview, hover expands one branch, examples and cross
   await hover("g:frameworks");
   const kidsOf = id => nodes.get(id).children.length;
   assert.equal(count(), 1 + groups.length + kidsOf("g:frameworks"));
+  /* the node that just opened is centred on the stage */
+  await new Promise(r => setTimeout(r, 400));
+  const p = data("mmPos").get("g:frameworks"), pan = data("mmPan"), z = data("mmZoom");
+  assert.ok(Math.abs(pan.x + z * (p.x + p.w / 2)) < 1 && Math.abs(pan.y + z * (p.y + p.h / 2)) < 1, "hovered node centred");
   await hover("g:people");
   assert.equal(count(), 1 + groups.length + kidsOf("g:people"));
   assert.ok(!d.querySelector('[data-node="t:pmbok"]'), "first branch collapsed again");
@@ -368,19 +372,26 @@ test("Chinese: Waterfall model is translated everywhere", async () => {
   assert.ok([...d.querySelectorAll(".matrix thead th")].some(th => /瀑布式/.test(th.textContent)));
 });
 
-test("Tencent and Alibaba show wordmark logos in their original colours", async () => {
-  const { w, d } = await loadApp("practices");
-  for (const id of ["bp-tencent", "bp-alibaba"]) {
+test("every organization shows its logo in its own colours on a white tile", async () => {
+  const { w, d, data } = await loadApp("practices");
+  const T = data("TOPICS");
+  const ids = Object.keys(T).filter(k => T[k].group === "bestpractices");
+  const WM = data("BP_WORDMARK");
+  for (const id of ids) {
+    assert.ok(WM[id] && WM[id].a > 0 && /<svg[\s\S]*<\/svg>$/.test(WM[id].s), id + " has a logo");
     const card = d.querySelector(`.bp-card[href="#${id}"] .org-mark`);
-    assert.ok(card.classList.contains("wide") && card.querySelector("svg path"), id + " wordmark in the card");
-    assert.ok(/fill="#|fill:#/.test(card.innerHTML), id + " keeps its own colours");
+    assert.ok(card.classList.contains("wide") && card.querySelector(".wm svg"), id + " logo on the card");
+    assert.ok(/fill="#|fill:#|stop-color/.test(WM[id].s), id + " keeps its own colours");
   }
-  assert.equal(d.querySelectorAll(".matrix .org-mark.wide").length, 2);
-  assert.ok(d.querySelector('.bp-card[href="#bp-alphabet"] .org-mark:not(.wide):not(.has-logo)'), "Alphabet keeps a lettered tile");
-  for (const id of ["bp-tencent", "bp-alibaba"]) {
+  assert.equal(d.querySelectorAll(".matrix .org-mark.wide").length, ids.length);
+  for (const id of ["bp-tencent", "bp-toyota", "bp-nasa"]) {
     await go(w, id);
-    assert.ok(d.querySelector(".topic-head .org-mark.lg.wide svg"), id + " wordmark in the page header");
+    assert.ok(d.querySelector(".topic-head .org-mark.lg.wide .wm svg"), id + " logo in the page header");
   }
+  const sheet = Object.values(WM).map(x => x.s).join("");
+  assert.ok(!/<script|onload=|javascript:/i.test(sheet), "logos are plain SVG");
+  const idsInSvg = [...sheet.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(idsInSvg).size, idsInSvg.length, "SVG ids are unique across logos");
 });
 
 test("PM Tools: RACI, RAPID and Power–interest matrices sit under PM Tools, with RAID nested inside", async () => {
@@ -414,4 +425,13 @@ test("RAID log page: why, what and how, with sources and scholarly references, f
   for (const id of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(T[id].related.includes("raid-log"), id);
   assert.match(d.querySelector(".topic-head .tab").textContent, /PM Tools › RAID/);
   assert.deepEqual(errors, []);
+});
+
+test("an updated date is shown next to the title, in both languages", async () => {
+  const en = await loadApp();
+  assert.match(en.d.querySelector("#brandDate").textContent, /^Updated \d{1,2} \w{3} \d{4}$/);
+  assert.match(en.data("APP_UPDATED"), /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(en.d.querySelector("#brandDate").previousElementSibling.classList.contains("brand"), "date sits right after the title");
+  const zh = await loadApp("", "zh-CN");
+  assert.match(zh.d.querySelector("#brandDate").textContent, /^更新于 \d{4}年\d{1,2}月\d{1,2}日$/);
 });

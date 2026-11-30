@@ -295,7 +295,7 @@ main:has(.mm-wrap){padding:16px clamp(12px,2vw,24px) 24px}
   .side{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + var(--head-h));left:0;bottom:0;height:auto;width:min(320px,86vw);transform:translateX(-102%);transition:transform .2s ease;background:var(--container);border-radius:0 24px 24px 0;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
   .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(10,14,20,.4)}
   .top-nav{display:none}
-  .brand span:last-child{display:none}
+  .brand-title,.brand-date{display:none}
   .topic-head{padding:22px 20px}
   .org-mark.lg{position:static;margin-bottom:12px}
 }
@@ -332,10 +332,6 @@ main:has(.mm-wrap){padding:16px clamp(12px,2vw,24px) 24px}
 .dd-col span{color:var(--muted);font-size:.9rem}
 .dd-note{margin:8px 0 0;color:var(--muted);font-size:.82rem}
 
-/* Brand glyphs */
-.org-mark.has-logo{background:var(--gc)}
-.org-mark svg{width:58%;height:58%;fill:#fff}
-.org-mark.sm svg{width:62%;height:62%}
 
 /* Landing page: a compact navigation hub */
 .index{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:0 0 12px}
@@ -382,11 +378,8 @@ details.fold .tbl-wrap{box-shadow:0 0 0 1px var(--line)}
 
 /* Wordmark logos (Tencent, Alibaba): wide white tile, original colours */
 .org-mark.wide{width:auto;min-width:48px;padding:0 12px;background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
-.org-mark.wide svg{width:auto;height:18px;max-width:104px;fill:initial}
 .org-mark.sm.wide{padding:0 7px;border-radius:9px}
-.org-mark.sm.wide svg{height:11px;max-width:60px}
 .org-mark.lg.wide{padding:0 16px}
-.org-mark.lg.wide svg{height:24px;max-width:132px}
 
 /* PM Tools: a category with a nested RAID group */
 .card .subcard{margin-top:10px;padding:8px 10px 10px;border-radius:14px;background:color-mix(in srgb,var(--gc) 10%,var(--surface))}
@@ -395,3 +388,12 @@ details.fold .tbl-wrap{box-shadow:0 0 0 1px var(--line)}
 .grp ul>li.sub{list-style:none}
 .grp.sub{margin:2px 0 0}
 .grp.sub .grp-btn{padding:8px 12px;font-size:.78rem}
+
+/* Logos: wordmark sized from its aspect ratio; --k scales it for small (matrix) and large (page header) tiles */
+.org-mark .wm{display:block}
+.org-mark .wm svg{display:block;width:100%;height:100%}
+.org-mark.sm{--k:.5}
+.org-mark.lg{--k:1.35}
+
+/* Updated date next to the title */
+.brand-date{flex:none;margin-left:-2px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:.74rem;font-weight:500;white-space:nowrap}

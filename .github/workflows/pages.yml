@@ -22,6 +22,8 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js .nojekyll css js icons _site/
+          # stamp the build date shown next to the title
+          printf '"use strict";\nconst APP_UPDATED = "%s";\n' "$(date -u +%F)" > _site/js/version.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

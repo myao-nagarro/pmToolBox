@@ -25,7 +25,7 @@ window.LANG=l==="zh"?"zh":"en";document.documentElement.lang=window.LANG==="zh"?
 <header class="top">
   <button class="icon-btn side-btn" id="sideBtn" aria-expanded="true" aria-controls="side" aria-label="Collapse or expand the topic list" title="Toggle topic list" data-i18n-attrs="aria-label|Collapse or expand the topic list;title|Toggle topic list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side" data-i18n="Menu">Menu</button>
-  <a class="brand" href="#home" aria-label="PM Toolbox home" data-i18n-attrs="aria-label|PM Toolbox home"><img class="brand-mark" src="icons/icon.svg" alt="" width="32" height="32"><span data-i18n="PM Toolbox">PM Toolbox</span></a>
+  <a class="brand" href="#home" aria-label="PM Toolbox home" data-i18n-attrs="aria-label|PM Toolbox home"><img class="brand-mark" src="icons/icon.svg" alt="" width="32" height="32"><span class="brand-title" data-i18n="PM Toolbox">PM Toolbox</span></a><span class="brand-date" id="brandDate"></span>
   <div class="search"><label class="sr" for="q" data-i18n="Search all topics">Search all topics</label><input id="q" type="search" placeholder="Search topics (press / to focus)" autocomplete="off" data-i18n-attrs="placeholder|Search topics (press / to focus)"></div>
   <nav class="top-nav" aria-label="Main" data-i18n-attrs="aria-label|Main"><a href="#home" data-nav="home" data-i18n="Library">Library</a><a href="#map" data-nav="map" data-i18n="Mind map">Mind map</a><a href="#practices" data-nav="practices" data-i18n="Best practices">Best practices</a><a href="#compare" data-nav="compare" data-i18n="Compare">Compare</a><a href="#glossary" data-nav="glossary" data-i18n="Glossary">Glossary</a></nav>
   <button class="lang-btn" id="langBtn" type="button">中文</button>
@@ -39,6 +39,7 @@ window.LANG=l==="zh"?"zh":"en";document.documentElement.lang=window.LANG==="zh"?
 <noscript><p style="padding:24px">PM Toolbox needs JavaScript to show its content. / PM 工具箱需要启用 JavaScript 才能显示内容。</p></noscript>
 
 <!-- Content (data only) -->
+<script src="js/version.js"></script>
 <script src="js/data/topics.js"></script>
 <script src="js/data/glossary.js"></script>
 <script src="js/data/glossary-examples.js"></script>

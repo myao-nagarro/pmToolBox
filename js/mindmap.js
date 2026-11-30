@@ -102,6 +102,7 @@ let mmOpen=new Set(["root"]);   /* nodes whose children are shown */
 let mmPos=new Map();            /* id -> {x,y,w,h}: target layout (x,y = top-left in world units) */
 let mmShown=new Map();          /* id -> {x,y}: where each node is drawn right now (while animating) */
 let mmAnim=0, mmHoverTimer=0;
+let mmPtr={x:-1e9,y:-1e9}, mmGuard=null;  /* pointer position, and where it was when the map last moved under it */
 const HGAP=64, VGAP=8, MAXW=190;
 function nodeColor(n){return n.group?`var(--c-${n.group})`:"var(--ink)";}
 const mmKids=id=>mmOpen.has(id)?NODES.get(id).children:[];
@@ -263,17 +264,21 @@ function renderPanel(){
 
 function setFocus(id,fromNode){
   if(!NODES.has(id))return;
-  const wasShown=mmShown.has(id)&&mmEls.has(id);
   mmFocus=id;mmReveal(id);
   if(!mmStage||!document.body.contains(mmStage))return;
-  drawMap({anchor:wasShown?id:null,center:wasShown?null:id});
+  mmGuard={...mmPtr};
+  drawMap(id==="root"?{fit:true}:{center:id});
   if(fromNode){const el=mmEls.get(id);if(el)el.focus({preventScroll:true});}
 }
-/** Hover or keyboard focus: open the path to this node without changing the selection. */
+/** Hover or keyboard focus: open the path to this node without changing the selection.
+    A node that opens is moved to the centre of the stage; a leaf stays where it is. */
 function mmExpand(id){
   const want=pathTo(id);
   if(want.length===mmOpen.size&&want.every(x=>mmOpen.has(x)))return;
-  mmReveal(id);drawMap({anchor:id});
+  mmReveal(id);
+  mmGuard={...mmPtr};
+  const opens=NODES.get(id).children.length>0;
+  drawMap(id==="root"?{fit:true}:opens?{center:id}:{anchor:id});
 }
 function bindStage(){
   let drag=null;
@@ -287,7 +292,10 @@ function bindStage(){
     zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
   },{passive:false});
   /* Hover (after a short pause, so passing over a node does not open it) and keyboard focus expand a branch. */
-  mmStage.addEventListener("mouseover",e=>{if(drag)return;const nd=e.target.closest("[data-node]");clearTimeout(mmHoverTimer);if(nd)mmHoverTimer=setTimeout(()=>mmExpand(nd.dataset.node),130);});
+  /* The map moves under a still pointer after it re-centres; ignore the hover that causes until the mouse really moves. */
+  mmStage.addEventListener("mousemove",e=>{mmPtr={x:e.clientX,y:e.clientY};if(mmGuard&&Math.hypot(mmPtr.x-mmGuard.x,mmPtr.y-mmGuard.y)>6)mmGuard=null;});
+  mmStage.addEventListener("mouseover",e=>{if(drag)return;const nd=e.target.closest("[data-node]");clearTimeout(mmHoverTimer);if(!nd)return;
+    mmHoverTimer=setTimeout(()=>{if(mmGuard&&mmPtr.x>-1e8&&Math.hypot(mmPtr.x-mmGuard.x,mmPtr.y-mmGuard.y)<=6)return;mmExpand(nd.dataset.node);},130);});
   mmStage.addEventListener("mouseleave",()=>clearTimeout(mmHoverTimer));
   mmStage.addEventListener("focusin",e=>{const nd=e.target.closest("[data-node]");if(nd)mmExpand(nd.dataset.node);});
   mmStage.addEventListener("keydown",e=>{

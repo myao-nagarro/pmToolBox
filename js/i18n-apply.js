@@ -39,6 +39,15 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
   document.querySelectorAll("[data-i18n-attrs]").forEach(el => {
     el.dataset.i18nAttrs.split(";").forEach(p => { const [a, k] = p.split("|"); if (a && k) el.setAttribute(a, tr(k)); });
   });
+  /* "Updated <date>" next to the title. */
+  const bd = document.getElementById("brandDate");
+  if (bd && typeof APP_UPDATED !== "undefined") {
+    const dt = new Date(APP_UPDATED + "T00:00:00Z");
+    if (!isNaN(dt)) {
+      bd.textContent = tr("Updated {d}", { d: dt.toLocaleDateString(LANG === "zh" ? "zh-CN" : "en-GB", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) });
+      bd.title = tr("Last updated") + ": " + APP_UPDATED;
+    }
+  }
   /* Language button: shows the language you can switch to. */
   const btn = document.getElementById("langBtn");
   if (btn) {

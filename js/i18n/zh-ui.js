@@ -10,7 +10,7 @@ Object.assign(ZH_UI, {
   "Collapse or expand the topic list":"展开或收起主题列表", "Toggle topic list":"切换主题列表", "Toggle theme":"切换主题", "Toggle dark theme":"切换深色主题",
   "Switch to light theme":"切换为浅色主题", "Switch to dark theme":"切换为深色主题",
   "PM Toolbox needs JavaScript to show its content.":"PM 工具箱需要启用 JavaScript 才能显示内容。",
-  "Language":"语言", "Switch to Chinese":"切换为中文", "Switch to English":"切换为英文",
+  "Language":"语言", "Updated {d}":"更新于 {d}", "Last updated":"最近更新", "Switch to Chinese":"切换为中文", "Switch to English":"切换为英文",
   /* sidebar */
   "Compare frameworks":"框架对比", "Side by side":"并排比较", "Best practices overview":"最佳实践总览", "How leading organizations run projects":"领先组织如何管理项目",
   "Navigate every concept and its links":"浏览每个概念及其关联", "Key terms per framework, with sources":"各框架关键术语及出处",
@@ -52,7 +52,7 @@ Object.assign(ZH_UI, {
   "Documented as used":"有文献表明已采用", "Supported, optional or partly documented":"支持、可选或仅部分有文献", "Supported or partly documented":"支持或部分有文献", "No public evidence":"无公开证据",
   "documented as used":"有文献表明已采用", "supported, optional, tailored or partly documented":"支持、可选、经裁剪或仅部分有文献", "no public evidence found":"未找到公开证据",
   "Waterfall":"瀑布式", "Scrum / Agile":"Scrum / 敏捷", "SAFe / scaling":"SAFe / 规模化", "Kanban / flow":"看板 / 流动", "Stage-gate / predictive":"阶段关口 / 预测型", "Hybrid":"混合式", "OKRs":"OKR", "DevOps / SRE":"DevOps / SRE",
-  "Summaries paraphrase public material and are not endorsed by the organizations. Figures that organizations report about themselves are self-reported. Always check the linked sources. Logos belong to their owners and are shown only to identify each organization (glyphs from Simple Icons; Tencent and Alibaba use wordmarks marked public domain on Wikimedia Commons; Alphabet has none and shows a letter).":"摘要为对公开资料的意译，并未获得相关组织的认可。组织自行报告的数据均为自述。请务必核对所附来源。标志归其所有者所有，仅用于标识各组织（图标来自 Simple Icons；腾讯和阿里巴巴使用在维基共享资源中标注为公有领域的文字标志；Alphabet 没有标志，因此显示字母）。",
+  "Summaries paraphrase public material and are not endorsed by the organizations. Figures that organizations report about themselves are self-reported. Always check the linked sources. Logos belong to their owners and are shown only to identify each organization (wordmarks and emblems marked public domain on Wikimedia Commons).":"摘要为对公开资料的意译，并未获得相关组织的认可。组织自行报告的数据均为自述。请务必核对所附来源。标志归其所有者所有，仅用于标识各组织（标志取自维基共享资源中标注为公有领域的文字标志和徽标）。",
   /* search */
   "Results for “{q}”":"“{q}”的搜索结果", "{n} topic found.":"找到 {n} 个主题。", "{n} topics found.":"找到 {n} 个主题。",
   "No topic mentions “{q}”. Try a shorter word, such as “risk”, “sprint” or “board”.":"没有主题提到“{q}”。请尝试更短的词，例如“风险”“冲刺”或“看板”。",
