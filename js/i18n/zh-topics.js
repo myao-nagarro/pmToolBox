@@ -3694,10 +3694,10 @@ Object.assign(ZH_TOPICS,{
 "rapid"
 ]
 },
-"bp-google": {
+"bp-alphabet": {
 "group": "bestpractices",
-"title": "谷歌",
-"tagline": "用 OKR 设定目标，用 SRE 保障可靠性；团队自行选择交付方法。",
+"title": "Alphabet",
+"tagline": "用 OKR 设定目标，用 SRE 保障可靠性；Grow with Google 还介绍如何在敏捷、看板、精益和瀑布之间做选择。",
 "bp": {
 "logo": "google",
 "hue": "#1A8F5B",
@@ -3711,14 +3711,14 @@ Object.assign(ZH_TOPICS,{
 "sections": [
 {
 "t": "p",
-"x": "谷歌最为人所知的是 OKR 和站点可靠性工程（SRE）：前者用于设定并对齐各团队的目标，后者用于平衡交付速度与可靠性。我们没有找到权威来源表明谷歌强制要求使用 Scrum 或其他交付框架；评论描述的是一种团队自行调整的轻量组合，但这属于二手资料。"
+"x": "Alphabet 是谷歌的母公司，下面的做法主要来自谷歌。谷歌最为人所知的是 OKR 和站点可靠性工程（SRE）：前者用于设定并对齐各团队的目标，后者用于平衡交付速度与可靠性。我们没有找到权威来源表明谷歌强制要求使用 Scrum 或其他交付框架；评论描述的是一种团队自行调整的轻量组合，但这属于二手资料。此外，Alphabet 的 Grow with Google 项目面向学习者讲授敏捷、Scrum、看板、精益和混合式方法，并建议按项目的波动性和不确定性来选择方法；这属于教育内容，并不是对谷歌内部做法的描述。"
 },
 {
 "t": "table",
 "h": "框架及其采用方式",
 "head": [
 "框架",
-"谷歌如何使用",
+"Alphabet 和谷歌如何使用",
 "依据"
 ],
 "rows": [
@@ -3741,6 +3741,11 @@ Object.assign(ZH_TOPICS,{
 "Scrum / 敏捷",
 "没有文献记载的全公司强制要求；团队自行选择工作方式。",
 "仅有二手评论"
+],
+[
+"敏捷、Scrum、看板、精益和混合式（教学内容）",
+"Grow with Google 讲授这些方法（Google Agile Essentials 课程和 Google 项目管理证书）。其文章建议按项目的波动性、不确定性、复杂性和模糊性（VUCA）来匹配方法：VUCA 高用敏捷，低则用瀑布式，二者之间可用 Scrumban 等混合方式。",
+"Grow with Google 文章（2025 年 6 月）；面向学习者的教育内容，并非谷歌的内部做法"
 ]
 ]
 },
@@ -3779,6 +3784,10 @@ Object.assign(ZH_TOPICS,{
 "公司设定目标；团队选择如何交付。"
 ],
 [
+"教授方法菜单，按情境选择",
+"Grow with Google 把敏捷、Scrum、看板、精益和混合式都作为可选方案，并建议按项目的波动性和不确定性来选择。"
+],
+[
 "用预算解决速度与可靠性之争",
 "错误预算取代争论。"
 ],
@@ -3797,6 +3806,10 @@ Object.assign(ZH_TOPICS,{
 "h": "宜与忌",
 "dos": [
 [
+"让方法匹配项目的不确定性",
+"做 VUCA 检查：波动性、不确定性、复杂性和模糊性高，适合敏捷；低则适合瀑布式。"
+],
+[
 "OKR 要少而有野心",
 "每个团队三到五个。"
 ],
@@ -3814,6 +3827,10 @@ Object.assign(ZH_TOPICS,{
 ]
 ],
 "donts": [
+[
+"把敏捷当作万能药",
+"Grow with Google 的文章指出，敏捷并不适合每个项目。"
+],
 [
 "把 OKR 与薪酬或评级挂钩",
 "这会鼓励设定保守的目标。"
@@ -3857,12 +3874,17 @@ Object.assign(ZH_TOPICS,{
 {
 "t": "note",
 "h": "注意",
-"x": "OKR 一旦与薪酬或绩效评级挂钩，价值就会下降。把它们用于聚焦和学习。"
+"x": "OKR 一旦与薪酬或绩效评级挂钩，价值就会下降。把它们用于聚焦和学习。Grow with Google 的文章是面向学习者的教育内容，并未描述 Alphabet 或谷歌自己如何管理项目。"
 },
 {
 "t": "links",
 "h": "资料来源",
 "i": [
+[
+"What is the Agile methodology in project management? (Grow with Google)",
+"介绍敏捷、Scrum、看板、精益、混合式方法和 VUCA 判断的教育文章（2025 年 6 月）。",
+"https://grow.google/grow-your-career/articles/agile-methodologies-in-project-management/"
+],
 [
 "re:Work – Set goals with OKRs （用 OKR 设定目标）",
 "谷歌自己的指南。",

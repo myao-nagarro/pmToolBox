@@ -849,25 +849,25 @@ const WF_ORG = {
    "note": "瀑布证据仅涉及 2015 年之前的一个 IT 平台，且为思科自行报告；思科产品工程中是否使用瀑布式并无记录。"
   }
  },
- "bp-google": {
-  "fw": 0,
+ "bp-alphabet": {
+  "fw": 1,
   "en": {
    "row": [
     "Waterfall model",
-    "No public first-party evidence was found that Google uses or used waterfall for its software or hardware work. Searches returned only generic hardware stage-gate (EVT, DVT, PVT) material, nothing specific to Google’s process.",
-    "Evidence: none found in searches (2026)"
+    "Grow with Google’s article presents waterfall as the sequential alternative to Agile and suggests it for projects with low volatility and uncertainty (a low VUCA score). That is guidance for learners; no source shows Google or Alphabet running its own projects as waterfall.",
+    "Evidence: Grow with Google article, June 2025 (educational); no internal evidence found"
    ],
    "sources": [],
-   "note": "Absence of evidence is not proof that no Google team uses sequential or gated methods, especially for hardware."
+   "note": ""
   },
   "zh": {
    "row": [
     "瀑布模型",
-    "未发现谷歌在其软件或硬件工作中使用或曾经使用瀑布式的公开一手证据。搜索只返回了通用的硬件阶段关口（EVT、DVT、PVT）资料，没有任何针对谷歌流程的内容。",
-    "证据：搜索中未找到（2026 年）"
+    "Grow with Google 的文章把瀑布式描述为敏捷之外的顺序式方案，并建议用于波动性和不确定性较低（VUCA 得分低）的项目。这是面向学习者的指导；没有来源表明谷歌或 Alphabet 自己的项目采用瀑布式。",
+    "证据：Grow with Google 文章，2025 年 6 月（教育性内容）；未发现内部证据"
    ],
    "sources": [],
-   "note": "没有证据并不证明没有谷歌团队使用顺序式或带关口的方法，尤其是在硬件方面。"
+   "note": ""
   }
  },
  "bp-ibm": {

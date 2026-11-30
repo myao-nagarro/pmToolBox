@@ -42,15 +42,16 @@ sections:[
 ["Agile Project Management with Kanban (video)","Eric Brechner, Xbox Engineering Services, Microsoft Research, 2015.","https://www.microsoft.com/en-us/research/video/agile-project-management-with-kanban/"]]}
 ],related:["scrum","kanban","pmo-governance"]},
 
-"bp-google":{group:"bestpractices",title:"Google",tagline:"OKRs for goals and SRE for reliability; teams pick their own delivery method.",
-bp:{logo:"google",hue:"#1A8F5B",mark:"G",headline:"Goals by OKR, reliability by SRE",fw:{"OKRs":2,"DevOps / SRE":2}},
+"bp-alphabet":{group:"bestpractices",title:"Alphabet",tagline:"OKRs for goals, SRE for reliability, and Grow with Google guidance on choosing between Agile, Kanban, Lean and waterfall.",
+bp:{hue:"#1A8F5B",mark:"A",headline:"Goals by OKR, reliability by SRE",fw:{"OKRs":2,"DevOps / SRE":2,"Scrum / Agile":1,"Kanban / flow":1,"Hybrid":1}},
 sections:[
-{t:"p",x:"Google is best known for OKRs, which it uses to set and align goals across teams, and for Site Reliability Engineering, which manages the balance between delivery speed and reliability. We found no authoritative source saying Google mandates Scrum or another delivery framework; commentary describes a lightweight mix that teams adapt themselves, but that is secondary."},
-{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Google uses it","Evidence"],rows:[
+{t:"p",x:"Alphabet is Google’s parent company, and the practices below are mostly Google’s. Google is best known for OKRs, which it uses to set and align goals across teams, and for Site Reliability Engineering, which manages the balance between delivery speed and reliability. We found no authoritative source saying Google mandates Scrum or another delivery framework; commentary describes a lightweight mix that teams adapt themselves, but that is secondary. Alphabet’s Grow with Google programme also teaches Agile, Scrum, Kanban, Lean and hybrid methods to learners and advises choosing the method by how volatile and uncertain the project is; that is educational content, not a description of Google’s internal practice."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Alphabet and Google use it","Evidence"],rows:[
 ["OKRs","Objectives with measurable key results, set openly at company, team and individual level and reviewed regularly.","Google’s re:Work guide and OKR playbook"],
 ["SRE practices","Error budgets balance release speed against reliability; blameless postmortems follow incidents; launch work is coordinated with checklists.","Google’s SRE book"],
 ["DORA metrics","Lead time, deployment frequency, change failure rate and time to restore measure delivery health.","Google’s DORA research programme"],
-["Scrum / Agile","No documented company-wide mandate; teams choose how they work.","Secondary commentary only"]]},
+["Scrum / Agile","No documented company-wide mandate; teams choose how they work.","Secondary commentary only"],
+["Agile, Scrum, Kanban, Lean and hybrid (taught)","Grow with Google teaches these approaches (Google Agile Essentials and the Google Project Management Certificate). Its article advises matching the method to how volatile, uncertain, complex and ambiguous (VUCA) the project is: Agile for high VUCA, waterfall for low, and blends such as Scrumban in between.","Grow with Google article (June 2025); education for learners, not Google’s internal practice"]]},
 {t:"list",h:"Project management practices",i:[
 ["Ambitious, open goals","OKRs are visible to everyone and scored, which aligns teams without detailed task control."],
 ["Error budget as a rule","When the budget is spent, feature releases slow until reliability recovers. The rule removes argument."],
@@ -62,8 +63,9 @@ sections:[
 ["Agree a quality budget","Define how much failure is acceptable and what happens when it’s used."],
 ["Run a postmortem","After the next incident, capture the timeline, causes and owned actions."],
 ["Track the four measures","Use them to spot flow problems."]]},
-{t:"note",h:"Caution",x:"OKRs lose value when tied to pay or performance ratings. Keep them for focus and learning."},
+{t:"note",h:"Caution",x:"OKRs lose value when tied to pay or performance ratings. Keep them for focus and learning. The Grow with Google article is educational content for learners and does not describe how Alphabet or Google run their own projects."},
 {t:"links",h:"Sources",i:[
+["What is the Agile methodology in project management? (Grow with Google)","Educational article on Agile, Scrum, Kanban, Lean, hybrid approaches and the VUCA test (June 2025).","https://grow.google/grow-your-career/articles/agile-methodologies-in-project-management/"],
 ["re:Work – Set goals with OKRs","Google’s own guide.","https://rework.withgoogle.com/en/guides/set-goals-with-okrs"],
 ["Google’s OKR playbook","Copy of the internal guide.","https://www.whatmatters.com/resources/google-okr-playbook"],
 ["Site Reliability Engineering book","Error budgets, postmortems and launches.","https://sre.google/sre-book/table-of-contents/"],
@@ -304,9 +306,9 @@ const BP_EXTRA={
 "bp-microsoft":{strat:[["Standardize the cadence first","Teams share a sprint length before the organization scales."],["Layer the plans","Sprint, plan, season and year plans stay connected."],["Extend agile into DevOps","When a product becomes a service, add live-site learning."],["Self-managed within a rhythm","Autonomy for teams, consistency in the calendar."],["Kanban where flow fits","Xbox Engineering Services used Kanban with sticky notes and a board, so teams can choose flow over sprints."]],
  dos:[["Align teams on one sprint length","Makes cross-team planning simpler."],["Plan at several horizons","Link the sprint to the strategy."],["Feed production data back","Add findings to the backlog."],["Let teams own their backlog","Managers set direction, not tasks."],["Try a simple physical Kanban board","The Xbox talk shows it can start with sticky notes and markers."]],
  donts:[["Treat the 2015–2018 pattern as current","Check what has changed."],["Add process before aligning cadence","Scaling needs a common rhythm first."],["Stop at the sprint","Ship and learn from the live service."],["Micromanage tasks","It defeats self-management."]]},
-"bp-google":{strat:[["Goals by OKR, method by team","The company sets goals; teams pick how to deliver."],["Settle speed versus reliability with a budget","An error budget replaces argument."],["Learn through blameless postmortems","Fix systems, not people."],["Measure delivery with DORA","Use four measures to see trends."]],
- dos:[["Keep OKRs few and ambitious","Three to five per team."],["Publish them openly","Visibility aligns teams."],["Agree error-budget rules in advance","So the response is automatic."],["Write blameless postmortems with owned actions","Include dates."]],
- donts:[["Tie OKRs to pay or ratings","It encourages safe goals."],["Assume a Scrum mandate","None is documented; teams choose."],["Turn DORA measures into individual targets","Our reading: use them as team signals."],["Assign blame in postmortems","It stops people reporting problems."]]},
+"bp-alphabet":{strat:[["Goals by OKR, method by team","The company sets goals; teams pick how to deliver."],["Teach a menu, choose by context","Grow with Google presents Agile, Scrum, Kanban, Lean and hybrids as options and suggests choosing by how volatile and uncertain the project is."],["Settle speed versus reliability with a budget","An error budget replaces argument."],["Learn through blameless postmortems","Fix systems, not people."],["Measure delivery with DORA","Use four measures to see trends."]],
+ dos:[["Match the method to the project’s uncertainty","Use a VUCA check: high volatility, uncertainty, complexity and ambiguity favour Agile; low favours waterfall."],["Keep OKRs few and ambitious","Three to five per team."],["Publish them openly","Visibility aligns teams."],["Agree error-budget rules in advance","So the response is automatic."],["Write blameless postmortems with owned actions","Include dates."]],
+ donts:[["Treat Agile as a silver bullet","The Grow with Google article says it does not suit every project."],["Tie OKRs to pay or ratings","It encourages safe goals."],["Assume a Scrum mandate","None is documented; teams choose."],["Turn DORA measures into individual targets","Our reading: use them as team signals."],["Assign blame in postmortems","It stops people reporting problems."]]},
 "bp-amazon":{strat:[["Organize by ownership, not by project","Small teams own a service over time."],["Start from the customer announcement","Working backwards before building."],["Match decision depth to reversibility","Fast for reversible, careful for irreversible."],["Build it, run it","Teams operate what they launch."]],
  dos:[["Name a single owner","One leader whose focus is the goal."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
  donts:[["Copy the model wholesale","AWS says it may not suit every unit."],["Build before the announcement reads well","The idea may not be ready."],["Rush irreversible decisions","Slow down when you can’t undo."],["Assume Amazon uses PMBOK or Scrum","No public evidence either way."]]},
@@ -1707,7 +1709,7 @@ const BP_REFS = {
    "https://store.hbr.org/product/atlassian-sales/E625"
   ]
  ],
- "bp-google": [
+ "bp-alphabet": [
   [
    "Why Google Stores Billions of Lines of Code in a Single Repository",
    "Potvin and Levenberg (2016). Communications of the ACM 59, 78-87. Describes Google's monorepo and trunk-based development, which underpins how its engineering teams integrate and deliver work.",
