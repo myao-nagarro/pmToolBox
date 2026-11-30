@@ -156,3 +156,12 @@ test("landing page is a compact hub; topic sections are collapsible; compare has
   assert.ok(folds.every(f => f.open));
   assert.deepEqual(errors, []);
 });
+
+test("best practices organizations are listed alphabetically", async () => {
+  const { d, data } = await loadApp("practices");
+  const T = data("TOPICS");
+  const titles = Object.keys(T).filter(k => T[k].group === "bestpractices").map(k => T[k].title);
+  assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })));
+  const shown = [...d.querySelectorAll(".bp-card h2")].map(h => h.textContent);
+  assert.deepEqual(shown, titles);
+});

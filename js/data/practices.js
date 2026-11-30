@@ -555,3 +555,12 @@ donts:[
 ["Continuous deployment at Facebook and OANDA (Rossi et al., FSE 2016)","Study of release frequency, productivity and quality.","https://www.eecg.utoronto.ca/~stumm/Papers/Rossi-FSE-16.pdf"]]}
 ],related:["kanban","kpi","risk"]}
 });
+
+/* List the organizations alphabetically everywhere (sidebar, overview, matrix, previous/next). */
+{
+  const bp=Object.keys(TOPICS).filter(k=>TOPICS[k].group==="bestpractices")
+    .sort((a,b)=>TOPICS[a].title.localeCompare(TOPICS[b].title,"en",{sensitivity:"base"}));
+  const saved=bp.map(k=>[k,TOPICS[k]]);
+  bp.forEach(k=>delete TOPICS[k]);
+  saved.forEach(([k,t])=>{TOPICS[k]=t;});
+}
