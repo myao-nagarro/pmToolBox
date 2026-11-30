@@ -254,7 +254,7 @@ main:has(.mm-wrap){padding:16px clamp(12px,2vw,24px) 24px}
 .mm-svg{position:absolute;left:0;top:0;overflow:visible}
 .mm-svg path{fill:none;stroke-width:2;opacity:.55}
 .mm-svg path.dash{stroke-dasharray:6 6;opacity:.7}
-.mm-node{position:absolute;left:0;top:0;max-width:170px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--gc);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .15s;box-shadow:var(--e1)}
+.mm-node{position:absolute;left:0;top:0;width:max-content;max-width:170px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--gc);background:var(--surface);color:var(--ink);font-size:.86rem;font-weight:500;line-height:1.25;text-align:center;cursor:pointer;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .15s;box-shadow:var(--e1)}
 .mm-node small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;margin-bottom:1px}
 .mm-node i{font-style:normal;display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--gc) 18%,transparent);color:var(--ink);font-size:.72rem;font-weight:700}
 .mm-node:hover{background:color-mix(in srgb,var(--gc) 12%,var(--surface))}

@@ -1,7 +1,7 @@
 "use strict";
 /* Simplified Chinese interface text. Keys are the English strings used with tr(). */
 const ZH_TOPICS = {}, ZH_GL = {};
-const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", raid:"RAID（风险、假设、问题项、依赖）", concepts:"相关概念", bestpractices:"最佳实践"};
+const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", raid:"RAID", concepts:"相关概念", bestpractices:"最佳实践"};
 Object.assign(ZH_UI, {
   /* header and page chrome */
   "PM Toolbox":"PM 工具箱", "Menu":"菜单", "PM Toolbox home":"PM 工具箱首页",

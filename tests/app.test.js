@@ -194,6 +194,7 @@ test("Chinese: site loads in Chinese and every page renders", async () => {
   const { w, d, data, errors } = await loadApp("", "zh-CN");
   assert.equal(d.documentElement.lang, "zh-CN");
   assert.equal(data("LANG"), "zh");
+  assert.equal(data("GN").raid, "RAID", "RAID keeps its English name");
   assert.match(d.querySelector(".top-nav").textContent, /资料库/);
   assert.equal(d.querySelector("#langBtn").textContent, "EN");
   assert.ok(CJK.test(d.querySelector(".index").textContent), "home cards in Chinese");
@@ -260,6 +261,7 @@ test("fonts: Source Sans for English, Source Han Sans for Chinese", () => {
   assert.ok(stack.indexOf("Source Sans") < stack.indexOf("Source Han Sans"), "Latin font listed before the Chinese sans");
   assert.match(stack, /Source Han Sans SC/);
   assert.match(stack, /Noto Sans SC/);
+  assert.match(css, /\.mm-node\{[^}]*width:max-content/, "mind map nodes size to their text, so Chinese labels do not break per character");
   assert.ok(!/Serif/.test(stack), "no serif font left in the stack");
   assert.match(fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"), /Noto\+Sans\+SC/);
 });
