@@ -80,19 +80,23 @@ sections:[
 ["Agile principles","Small autonomous teams own one service end to end and can ship independently.","AWS executive insights on two-pizza teams"],
 ["DevOps","Teams run what they build, which AWS describes in its DevOps guidance.","AWS whitepaper"],
 ["Own mechanisms","Working backwards (a press release and FAQ before building), written narratives and single-threaded leaders.","Amazon and AWS publications; secondary summaries"],
+["Working Backwards (PR/FAQ), as studied","Researchers describe the PR/FAQ as a document of about six pages: a press release and FAQ for a product that does not yet exist, with metrics for how customer behaviour should change and the actions and resources needed. A 2024 case study tested the approach, with small teams and single-threaded leaders, at a large energy company and reports success factors and pitfalls.","Denning (2021) commentary; Ates and Suppayah (2024) peer-reviewed case study"],
+["Reviewing team design","Amazon Devices is reported to use organizational network analysis to inspect and audit team structures, and to keep evaluating organizational design for speed.","Inside Day 1 (written by Amazon authors, so not independent)"],
 ["Scrum, PMBOK, PRINCE2","No public evidence of a company-wide adoption.","Not documented"]]},
 {t:"list",h:"Project management practices",i:[
 ["Two-pizza teams","Teams small enough to be fed by two pizzas, around five to ten people, each focused on one service."],
 ["Single-threaded owner","One leader responsible for the team’s goal, protected from distractions."],
 ["Working backwards","Write the customer-facing announcement first. If it doesn’t read well, the idea isn’t ready."],
 ["Written narratives","Read in silence at the start of key meetings instead of slides."],
-["Reversible and irreversible decisions","Decide fast on reversible choices, slowly on irreversible ones."]]},
+["Reversible and irreversible decisions","Decide fast on reversible choices, slowly on irreversible ones."],
+["Metrics in the announcement","The PR/FAQ states how customer behaviour should change, and the actions and resources needed to get there."],
+["Audit the team structure","Check regularly whether team design still gives speed and focus; Amazon Devices reportedly uses organizational network analysis."]]},
 {t:"steps",h:"What a project manager can copy",i:[
 ["Name a single owner","For each initiative, one person whose main job is its success."],
 ["Write the announcement first","One page: who the customer is and what changes for them."],
 ["Right-size the team","Aim for a team that can be fed by two pizzas."],
 ["Label decisions","Mark each as reversible or not, and set review depth accordingly."]]},
-{t:"note",h:"Caution",x:"AWS itself says the two-pizza model may not suit every organization or business unit."},
+{t:"note",h:"Caution",x:"AWS itself says the two-pizza model may not suit every organization or business unit. Scholarly evidence on Amazon’s own project management is thin: the Google Scholar results for “amazon project management” could not be opened automatically, so the same search was reproduced with web search. The studies found are about Working Backwards, often applied outside Amazon, and one insider account of team structures; none studies Amazon’s day-to-day project delivery, and we found no peer-reviewed study of its fulfilment or warehouse project management."},
 {t:"links",h:"Sources",i:[
 ["Amazon’s two-pizza team (AWS)","AWS executive insights.","https://aws.amazon.com/executive-insights/content/amazon-two-pizza-team/"],
 ["Two-pizza teams (AWS DevOps whitepaper)","How the model supports DevOps.","https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/two-pizza-teams.html"],
@@ -310,8 +314,8 @@ const BP_EXTRA={
  dos:[["Match the method to the project’s uncertainty","Use a VUCA check: high volatility, uncertainty, complexity and ambiguity favour Agile; low favours waterfall."],["Keep OKRs few and ambitious","Three to five per team."],["Publish them openly","Visibility aligns teams."],["Agree error-budget rules in advance","So the response is automatic."],["Write blameless postmortems with owned actions","Include dates."]],
  donts:[["Treat Agile as a silver bullet","The Grow with Google article says it does not suit every project."],["Tie OKRs to pay or ratings","It encourages safe goals."],["Assume a Scrum mandate","None is documented; teams choose."],["Turn DORA measures into individual targets","Our reading: use them as team signals."],["Assign blame in postmortems","It stops people reporting problems."]]},
 "bp-amazon":{strat:[["Organize by ownership, not by project","Small teams own a service over time."],["Start from the customer announcement","Working backwards before building."],["Match decision depth to reversibility","Fast for reversible, careful for irreversible."],["Build it, run it","Teams operate what they launch."]],
- dos:[["Name a single owner","One leader whose focus is the goal."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
- donts:[["Copy the model wholesale","AWS says it may not suit every unit."],["Build before the announcement reads well","The idea may not be ready."],["Rush irreversible decisions","Slow down when you can’t undo."],["Assume Amazon uses PMBOK or Scrum","No public evidence either way."]]},
+ dos:[["Name a single owner","One leader whose focus is the goal."],["Put metrics in the announcement","State how customer behaviour should change, so the idea can be judged."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
+ donts:[["Copy the model wholesale","AWS says it may not suit every unit."],["Assume it transfers unchanged","The 2024 case study applied Working Backwards outside Amazon and lists success factors and pitfalls."],["Build before the announcement reads well","The idea may not be ready."],["Rush irreversible decisions","Slow down when you can’t undo."],["Assume Amazon uses PMBOK or Scrum","No public evidence either way."]]},
 "bp-adobe":{strat:[["Let teams choose the method","Standardize reporting, not practice."],["Scale only when needed","Add program layers late."],["One system of work","Capture intake, resourcing and tracking together."]],
  dos:[["Separate method from reporting","Common measures over diverse methods."],["Add scaling layers late","When coordination is the bottleneck."],["Capture all work in one intake","Avoid hidden demand."],["Show capacity next to demand","Spot overload early."]],
  donts:[["Adopt SAFe because it’s popular","Adobe says smaller teams may prefer lighter options."],["Force one method on every team","Teams differ."],["Trust vendor figures unchecked","They come from marketing."],["Assume Adobe’s internal practice from product pages","It isn’t documented."]]},
@@ -1700,6 +1704,11 @@ const BP_REFS = {
    "Inside Day 1: How Amazon Uses Agile Team Structures and Adaptive Practices to Innovate on Behalf of Customers",
    "Galetti, B., Golden III, J. and Brozovich, S. (SHRM People + Strategy Journal). Written by Amazon authors (not independent); describes small single-threaded agile teams and how Amazon reviews its team structures.",
    "https://www.shrm.org/executive-network/insights/people-strategy/inside-day-1-how-amazon-uses-agile-team-structures-adaptive-practices-to-innovate-behalf-customers"
+  ],
+  [
+   "Generating market-creating innovation by working backwards from the future",
+   "Denning, S. (2021). Strategy & Leadership, 49(6), 32-36 (summary in the Quick takes column). Short commentary, not an empirical study: describes the Amazon PR/FAQ as a roughly six-page press release and FAQ that starts from imagined customer needs.",
+   "https://www.researchgate.net/publication/355804561_Generating_market-creating_innovation_by_working_backwards_from_the_future"
   ]
  ],
  "bp-atlassian": [

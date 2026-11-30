@@ -3290,6 +3290,16 @@ Object.assign(ZH_TOPICS,{
 "亚马逊和 AWS 的出版物；二手总结"
 ],
 [
+"逆向工作法（PR/FAQ），研究中的描述",
+"研究者把 PR/FAQ 描述为约六页的文档：为一个尚不存在的产品撰写新闻稿和常见问题解答，并写明客户行为应如何改变，以及所需的行动和资源。2024 年的一项案例研究在一家大型能源公司检验了这种方法（配合小团队和单线程负责人），并报告了成功因素和陷阱。",
+"Denning（2021）评论；Ates 和 Suppayah（2024）同行评议案例研究"
+],
+[
+"复盘团队设计",
+"据报道，Amazon Devices 使用组织网络分析来检查和审视团队结构，并持续评估组织设计对速度的影响。",
+"《Inside Day 1》（由亚马逊员工撰写，并非独立研究）"
+],
+[
 "Scrum、PMBOK、PRINCE2",
 "没有公开证据表明全公司采用。",
 "无文献记载"
@@ -3319,6 +3329,14 @@ Object.assign(ZH_TOPICS,{
 [
 "可逆与不可逆决策",
 "可逆的选择快速决定，不可逆的选择慢速决定。"
+],
+[
+"公告中写明指标",
+"PR/FAQ 写明客户行为应如何改变，以及实现这一点所需的行动和资源。"
+],
+[
+"审视团队结构",
+"定期检查团队设计是否仍能带来速度和专注；据报道 Amazon Devices 使用组织网络分析。"
 ]
 ]
 },
@@ -3353,6 +3371,10 @@ Object.assign(ZH_TOPICS,{
 "由一位领导者专注于目标。"
 ],
 [
+"在公告中写明指标",
+"说明客户行为应如何改变，便于判断这个想法。"
+],
+[
 "先写叙述文档或公告",
 "在纸面上检验想法。"
 ],
@@ -3369,6 +3391,10 @@ Object.assign(ZH_TOPICS,{
 [
 "整套照搬这种模式",
 "AWS 表示它未必适合每个单元。"
+],
+[
+"以为它可以原样迁移",
+"2024 年的案例研究把逆向工作法用在亚马逊之外，并列出了成功因素和陷阱。"
 ],
 [
 "公告还读不通就开始构建",
@@ -3409,7 +3435,7 @@ Object.assign(ZH_TOPICS,{
 {
 "t": "note",
 "h": "注意",
-"x": "AWS 自己也表示，两个披萨模式未必适合每个组织或业务单元。"
+"x": "AWS 自己也表示，两个披萨模式未必适合每个组织或业务单元。关于亚马逊自身项目管理的学术证据很少：谷歌学术“amazon project management”的结果无法自动打开，因此改用网络搜索重现了同一检索。找到的研究讲的是逆向工作法（多半应用于亚马逊之外）和一篇关于团队结构的内部人士文章；没有一篇研究亚马逊的日常项目交付，我们也没有找到关于其履约或仓储项目管理的同行评议研究。"
 },
 {
 "t": "links",
@@ -3445,6 +3471,11 @@ Object.assign(ZH_TOPICS,{
 "Inside Day 1: How Amazon Uses Agile Team Structures and Adaptive Practices to Innovate on Behalf of Customers",
 "Galetti, B., Golden III, J. and Brozovich, S. (SHRM People + Strategy Journal)。作者来自亚马逊（并非独立研究）；介绍了小型单线程敏捷团队，以及亚马逊如何评审其团队结构。",
 "https://www.shrm.org/executive-network/insights/people-strategy/inside-day-1-how-amazon-uses-agile-team-structures-adaptive-practices-to-innovate-behalf-customers"
+],
+[
+"Generating market-creating innovation by working backwards from the future",
+"Denning, S.（2021）。《Strategy & Leadership》，49(6)，32-36（“Quick takes”专栏中的摘要）。这是一篇简短评论，并非实证研究：把亚马逊的 PR/FAQ 描述为从设想的客户需求出发、约六页的新闻稿和常见问题解答。",
+"https://www.researchgate.net/publication/355804561_Generating_market-creating_innovation_by_working_backwards_from_the_future"
 ]
 ]
 }
