@@ -108,15 +108,15 @@ test("cross-references are symmetric", async () => {
 test("best practices: ten organizations, filterable overview, sourced pages, TOGAF title", async () => {
   const { w, d, data, errors } = await loadApp("practices");
   const ids = Object.keys(data("TOPICS")).filter(k => data("TOPICS")[k].group === "bestpractices");
-  assert.equal(ids.length, 24);
+  assert.equal(ids.length, 18);
   assert.ok(!ids.includes("bp-pmalliance"));
-  assert.equal(d.querySelectorAll(".bp-card").length, 24);
+  assert.equal(d.querySelectorAll(".bp-card").length, 18);
   assert.ok(d.querySelectorAll(".bp-card .org-mark svg").length >= 9, "logos shown");
-  for (const gone of ["bp-deloitte", "bp-capgemini"]) assert.ok(!ids.includes(gone));
-  for (const added of ["bp-tencent", "bp-alibaba", "bp-bytedance", "bp-oracle", "bp-meta", "bp-spacex", "bp-tesla", "bp-anthropic", "bp-palantir", "bp-nvidia", "bp-samsung", "bp-amd", "bp-micron", "bp-cisco", "bp-sap"]) assert.ok(ids.includes(added));
+  for (const gone of ["bp-deloitte", "bp-capgemini", "bp-amd", "bp-bytedance", "bp-nvidia", "bp-palantir", "bp-spacex", "bp-tesla"]) assert.ok(!ids.includes(gone));
+  for (const added of ["bp-tencent", "bp-alibaba", "bp-oracle", "bp-meta", "bp-anthropic", "bp-samsung", "bp-micron", "bp-cisco", "bp-sap"]) assert.ok(ids.includes(added));
   d.querySelector('.theme[data-theme="SAFe / scaling"]').click();
   const n = d.querySelectorAll(".bp-card").length;
-  assert.ok(n > 0 && n < 24);
+  assert.ok(n > 0 && n < 18);
   for (const id of ids) {
     await go(w, id);
     const t = data("TOPICS")[id];
@@ -266,7 +266,7 @@ test("best practices: every organization lists scholarly references (or says non
   const { w, d, data } = await loadApp("practices");
   const T = data("TOPICS");
   const ids = Object.keys(T).filter(k => T[k].group === "bestpractices");
-  assert.equal(ids.length, 24);
+  assert.equal(ids.length, 18);
   for (const id of ids) {
     const refs = T[id].sections.find(s => s.t === "links" && s.h === "Scholarly references");
     assert.ok(refs && refs.i.length >= 1, `${id} has no Scholarly references section`);
@@ -305,7 +305,7 @@ test("Waterfall model: page, glossary, comparison columns and every organization
   assert.ok([...d.querySelectorAll(".matrix thead th")].some(th => /Waterfall/.test(th.textContent)), "matrix column");
   d.querySelector('.theme[data-theme="Waterfall"]').click();
   const n = d.querySelectorAll(".bp-card").length;
-  assert.ok(n >= 8 && n < 24, "waterfall filter " + n);
+  assert.ok(n >= 8 && n < 18, "waterfall filter " + n);
   const nodes = data("NODES");
   assert.ok(nodes.has("t:waterfall"));
   assert.deepEqual(errors, []);

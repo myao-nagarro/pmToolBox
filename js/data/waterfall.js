@@ -752,39 +752,6 @@ const WF_ORG = {
    "note": "没有证据只反映我们搜索的结果，并不能证明亚马逊没有任何团队使用顺序式交付。"
   }
  },
- "bp-amd": {
-  "fw": 1,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "AMD describes a phase gate process in which gates at the end of each phase confirm that key criteria are met before a product moves on, tied to its New Product Introduction process. AMD does not call this waterfall, and the individual gates are not published.",
-    "Evidence: company quality page, read via search summary (current)"
-   ],
-   "sources": [
-    [
-     "AMD quality: design and development",
-     "AMD’s description of its phase gate process and New Product Introduction from concept to production.",
-     "https://www.amd.com/en/corporate/quality/design-development.html"
-    ]
-   ],
-   "note": "The AMD phase-gate statement comes from a search summary of AMD’s quality page, which could not be fetched in full; no source describes AMD’s own design flow as waterfall."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "AMD 描述了一种阶段关口流程：每个阶段结束时的关口确认关键准则已满足，产品才能进入下一步，并与其新产品导入（NPI）流程相关联。AMD 并未称之为瀑布式，各个关口的具体内容也未公布。",
-    "证据：公司质量页面，通过搜索摘要阅读（当前）"
-   ],
-   "sources": [
-    [
-     "AMD quality: design and development",
-     "AMD 对其阶段关口流程以及从概念到生产的新产品导入的描述。",
-     "https://www.amd.com/en/corporate/quality/design-development.html"
-    ]
-   ],
-   "note": "AMD 的阶段关口说法来自其质量页面的搜索摘要，未能获取完整页面；没有来源把 AMD 自己的设计流程描述为瀑布式。"
-  }
- },
  "bp-anthropic": {
   "fw": 0,
   "en": {
@@ -847,27 +814,6 @@ const WF_ORG = {
     ]
    ],
    "note": "Atlassian 的指南页面无法完整读取，因此内容取自搜索摘要；证据涉及的是对客户的指导，而非 Atlassian 的内部实践。"
-  }
- },
- "bp-bytedance": {
-  "fw": 0,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public evidence that ByteDance uses waterfall. Available material describes fast iteration, A/B testing and OKRs, and one anonymous employee post only hints at time-based project measures.",
-    "Evidence: web searches found no first-party or scholarly source (2026)"
-   ],
-   "sources": [],
-   "note": "The waterfall row rests on absence of evidence; interview guides and employee reviews seen are anecdotal."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "没有字节跳动使用瀑布式的公开证据。现有资料描述的是快速迭代、A/B 测试和 OKR，仅有一篇匿名员工帖子隐约提到基于时间的项目度量。",
-    "证据：网络搜索未找到一手来源或学术来源（2026 年）"
-   ],
-   "sources": [],
-   "note": "瀑布这一行基于没有证据；所见的面试指南和员工评价都只是轶事。"
   }
  },
  "bp-cisco": {
@@ -1107,27 +1053,6 @@ const WF_ORG = {
    "note": "使用情况因项目而异，并经批准后裁剪；手册页面将瀑布式描述为适合需求明确的模型，而非强制要求。"
   }
  },
- "bp-nvidia": {
-  "fw": 0,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public evidence found that Nvidia describes its development as waterfall. Sources show gated hardware milestones such as tape-out, with software work overlapping, but not a named waterfall method.",
-    "Evidence: none first-party; press and blog reports, 2025 to 2026"
-   ],
-   "sources": [],
-   "note": "A project-management blog calls Nvidia’s lifecycle a hybrid of iterative software and gated hardware milestones; we treated it as weak and did not rely on it."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "未发现英伟达将其开发描述为瀑布式的公开证据。来源显示硬件有流片等关口式里程碑，软件工作与之重叠，但没有一个被命名的瀑布方法。",
-    "证据：没有一手来源；媒体和博客报道，2025 年至 2026 年"
-   ],
-   "sources": [],
-   "note": "一篇项目管理博客称英伟达的生命周期是迭代式软件与关口式硬件里程碑的混合；我们认为其证据薄弱，未予采信。"
-  }
- },
  "bp-oracle": {
   "fw": 1,
   "en": {
@@ -1159,27 +1084,6 @@ const WF_ORG = {
     ]
    ],
    "note": "甲骨文与瀑布式的关联依据的是 OUM 资料的第三方副本和维基百科摘要；甲骨文没有公开把其项目描述为瀑布式。"
-  }
- },
- "bp-palantir": {
-  "fw": 0,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public evidence found that Palantir uses or has used waterfall for its own or customer projects; its described approach is embedded, time-boxed and iterative.",
-    "Evidence: searches 2026 found nothing first-party"
-   ],
-   "sources": [],
-   "note": "Searches for Palantir and waterfall mostly returned Palantir.net, an unrelated web agency, which was ignored."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "未发现 Palantir 在自身或客户项目中使用或曾经使用瀑布式的公开证据；其所述方法是嵌入式、时间盒和迭代式的。",
-    "证据：2026 年搜索未发现任何一手来源"
-   ],
-   "sources": [],
-   "note": "搜索 Palantir 和瀑布时，结果大多是 Palantir.net（一家无关的网络机构），已忽略。"
   }
  },
  "bp-samsung": {
@@ -1258,49 +1162,6 @@ const WF_ORG = {
    "note": "SAP 博客页面无法获取（HTTP 403）；其内容仅见于搜索结果摘要。"
   }
  },
- "bp-spacex": {
-  "fw": 1,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public evidence that SpaceX calls its method waterfall. NASA Commercial Crew work follows a sequence of milestone reviews (baseline review, requirements review, preliminary and critical design reviews, certification), which is phase-gated work for that customer on top of otherwise iterative development.",
-    "Evidence: NASA press releases and NASA OIG audits (2012-2020); no first-party SpaceX statement"
-   ],
-   "sources": [
-    [
-     "NASA Commercial Crew partner SpaceX completes orbit and entry review",
-     "NASA release on one of SpaceX’s numbered Commercial Crew milestone reviews.",
-     "https://www.nasa.gov/press/2013/august/nasa-commercial-crew-partner-spacex-completes-orbit-and-entry-review/"
-    ],
-    [
-     "NASA OIG IG-16-028: Commercial Crew Program",
-     "NASA Inspector General audit that defines design review gates such as preliminary and critical design review.",
-     "https://oig.nasa.gov/docs/IG-16-028.pdf"
-    ]
-   ],
-   "note": "The waterfall row rests on inference from NASA milestone and design-review structure; no source we saw uses the word waterfall for SpaceX."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "没有 SpaceX 将其方法称为瀑布式的公开证据。NASA 商业载人项目遵循一系列里程碑评审（基线评审、需求评审、初步和关键设计评审、认证），这是针对该客户的阶段关口式工作，叠加在其他方面迭代式的开发之上。",
-    "证据：NASA 新闻稿和 NASA 监察长审计（2012 年至 2020 年）；没有 SpaceX 的一手说法"
-   ],
-   "sources": [
-    [
-     "NASA Commercial Crew partner SpaceX completes orbit and entry review",
-     "NASA 关于 SpaceX 一次编号商业载人里程碑评审的新闻稿。",
-     "https://www.nasa.gov/press/2013/august/nasa-commercial-crew-partner-spacex-completes-orbit-and-entry-review/"
-    ],
-    [
-     "NASA OIG IG-16-028: Commercial Crew Program",
-     "NASA 监察长审计，定义了初步设计评审和关键设计评审等设计评审关口。",
-     "https://oig.nasa.gov/docs/IG-16-028.pdf"
-    ]
-   ],
-   "note": "瀑布这一行依据的是对 NASA 里程碑和设计评审结构的推断；我们所见的来源都没有用瀑布一词来描述 SpaceX。"
-  }
- },
  "bp-tencent": {
   "fw": 0,
   "en": {
@@ -1320,39 +1181,6 @@ const WF_ORG = {
    ],
    "sources": [],
    "note": "搜索腾讯与瀑布时只找到通用资料和产品页面；中文内部实践可能存在，但未找到。"
-  }
- },
- "bp-tesla": {
-  "fw": 0,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public evidence found that Tesla uses or has used waterfall; trade commentary describes it as applying agile principles and short cycles instead of long automotive development cycles. Whether hardware or factory programs use phase-gated steps is not documented in sources we saw.",
-    "Evidence: none found; secondary commentary (CleanTechnica, 2018) points the other way"
-   ],
-   "sources": [
-    [
-     "Tesla Has Applied Agile Software Development To Automotive Manufacturing",
-     "CleanTechnica commentary (2018, secondary) arguing Tesla avoids long automotive development cycles.",
-     "https://cleantechnica.com/2018/09/01/tesla-has-applied-agile-software-development-to-automotive-manufacturing"
-    ]
-   ],
-   "note": "The waterfall finding is an absence of evidence, not evidence of absence."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "未发现特斯拉使用或曾经使用瀑布式的公开证据；行业评论称其应用敏捷原则和短周期，而不是汽车行业漫长的开发周期。硬件或工厂项目是否采用阶段关口式步骤，在我们所见的来源中没有记录。",
-    "证据：未找到；二手评论（CleanTechnica，2018 年）的观点相反"
-   ],
-   "sources": [
-    [
-     "Tesla Has Applied Agile Software Development To Automotive Manufacturing",
-     "CleanTechnica 评论（2018 年，二手来源），认为特斯拉避开了汽车行业漫长的开发周期。",
-     "https://cleantechnica.com/2018/09/01/tesla-has-applied-agile-software-development-to-automotive-manufacturing"
-    ]
-   ],
-   "note": "瀑布方面的结论是没有找到证据，而不是证明不存在。"
   }
  },
  "bp-toyota": {
