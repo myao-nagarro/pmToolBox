@@ -435,3 +435,8 @@ test("an updated date is shown next to the title, in both languages", async () =
   const zh = await loadApp("", "zh-CN");
   assert.match(zh.d.querySelector("#brandDate").textContent, /^更新于 \d{4}年\d{1,2}月\d{1,2}日$/);
 });
+
+test("Chinese: Meta is listed as plain Meta", async () => {
+  const { data } = await loadApp("", "zh-CN");
+  assert.equal(data("TOPICS")["bp-meta"].title, "Meta");
+});

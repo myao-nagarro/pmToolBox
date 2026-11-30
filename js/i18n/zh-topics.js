@@ -4160,7 +4160,7 @@ Object.assign(ZH_TOPICS,{
 },
 "bp-meta": {
 "group": "bestpractices",
-"title": "Meta Platforms（Meta）",
+"title": "Meta",
 "tagline": "没有命名的框架：准持续发布、分阶段推出和功能开关。",
 "bp": {
 "logo": "meta",
