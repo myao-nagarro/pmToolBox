@@ -367,3 +367,18 @@ test("Chinese: Waterfall model is translated everywhere", async () => {
   await go(w, "practices");
   assert.ok([...d.querySelectorAll(".matrix thead th")].some(th => /瀑布式/.test(th.textContent)));
 });
+
+test("Tencent and Alibaba show wordmark logos in their original colours", async () => {
+  const { w, d } = await loadApp("practices");
+  for (const id of ["bp-tencent", "bp-alibaba"]) {
+    const card = d.querySelector(`.bp-card[href="#${id}"] .org-mark`);
+    assert.ok(card.classList.contains("wide") && card.querySelector("svg path"), id + " wordmark in the card");
+    assert.ok(/fill="#|fill:#/.test(card.innerHTML), id + " keeps its own colours");
+  }
+  assert.equal(d.querySelectorAll(".matrix .org-mark.wide").length, 2);
+  assert.ok(d.querySelector('.bp-card[href="#bp-alphabet"] .org-mark:not(.wide):not(.has-logo)'), "Alphabet keeps a lettered tile");
+  for (const id of ["bp-tencent", "bp-alibaba"]) {
+    await go(w, id);
+    assert.ok(d.querySelector(".topic-head .org-mark.lg.wide svg"), id + " wordmark in the page header");
+  }
+});

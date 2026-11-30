@@ -60,7 +60,10 @@ function buildToc(){
 /** Organization tile: brand glyph when we have one, otherwise a lettered mark. */
 function orgMark(t,cls=""){
   const g=t.bp.logo&&BP_LOGO[t.bp.logo];
-  return `<span class="org-mark ${cls}${g?" has-logo":""}" role="img" aria-label="${esc(tr("{t} logo",{t:t.title}))}">${g?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g}"/></svg>`:esc(t.bp.mark)}</span>`;
+  const wm=BP_WORDMARK[Object.keys(TOPICS).find(k=>TOPICS[k]===t)];
+  const label=`role="img" aria-label="${esc(tr("{t} logo",{t:t.title}))}"`;
+  if(wm)return `<span class="org-mark wide ${cls}" ${label}>${wm}</span>`;
+  return `<span class="org-mark ${cls}${g?" has-logo":""}" ${label}>${g?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${g}"/></svg>`:esc(t.bp.mark)}</span>`;
 }
 /* Best practices overview: who adopts which PM framework, with a filterable card list */
 let bpTheme="all";
@@ -80,7 +83,7 @@ function renderPractices(){
   <div class="themes" role="group" aria-label="${tr("Filter by framework")}">${BP_FW.map(f=>{const n=ids.filter(i=>TOPICS[i].bp.fw[f]).length;return `<button class="theme" data-theme="${esc(f)}" aria-pressed="false"><span>${esc(tr(f))}</span><b>${n}</b></button>`;}).join("")}</div>
   <div class="filter-bar"><button class="chip filter" data-theme="all" aria-pressed="true">${tr("All organizations ({n})",{n:ids.length})}</button><span id="bpCount" class="muted" aria-live="polite"></span></div>
   <div class="bp-grid" id="bpGrid"></div>
-  <p class="foot">${tr("Summaries paraphrase public material and are not endorsed by the organizations. Figures that organizations report about themselves are self-reported. Always check the linked sources. Logos belong to their owners and are shown only to identify each organization (glyphs from Simple Icons; Tencent, Alibaba and Alphabet have none in that set, so they show a letter).")}</p></div>`;
+  <p class="foot">${tr("Summaries paraphrase public material and are not endorsed by the organizations. Figures that organizations report about themselves are self-reported. Always check the linked sources. Logos belong to their owners and are shown only to identify each organization (glyphs from Simple Icons; Tencent and Alibaba use wordmarks marked public domain on Wikimedia Commons; Alphabet has none and shows a letter).")}</p></div>`;
   bpTheme="all";
   drawPractices();
 }
