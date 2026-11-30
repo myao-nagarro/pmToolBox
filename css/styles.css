@@ -128,8 +128,8 @@ h2.sec{font-weight:500;font-size:1.6rem;margin:0 0 6px}
 .topic-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .org-mark{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:16px;background:var(--gc);color:#fff;font-weight:700;font-size:.95rem;letter-spacing:-.02em}
 .org-mark.lg{position:absolute;right:20px;top:16px;width:56px;height:56px;border-radius:18px;font-size:1.3rem;box-shadow:var(--e2)}
-.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h));z-index:5;display:flex;gap:8px;overflow-x:auto;margin:0 -8px 8px;padding:6px 8px;background:var(--paper);scrollbar-width:thin}
-.toc a{white-space:nowrap;text-decoration:none;font-size:.88rem;font-weight:500;padding:6px 14px;border-radius:8px;border:1px solid var(--line);transition:background .15s}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 10px;padding:2px 0}
+.toc a{text-decoration:none;font-size:.86rem;font-weight:500;padding:5px 12px;border-radius:8px;border:1px solid var(--line);transition:background .15s}
 .toc a:hover{background:color-mix(in srgb,var(--gc) 10%,transparent)}
 .toc a[aria-current="true"]{background:color-mix(in srgb,var(--gc) 22%,var(--surface));border-color:transparent}
 .prose{font-size:1rem;line-height:1.6;max-width:72ch;margin:0 0 14px}
@@ -165,7 +165,7 @@ h2.sec{font-weight:500;font-size:1.6rem;margin:0 0 6px}
 /* Tables: fit the available width; become stacked cards when the container is narrow */
 .tbl-wrap{container-type:inline-size;border-radius:14px;background:var(--surface);box-shadow:var(--e1);margin:0 0 16px;overflow:hidden}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line);overflow-wrap:break-word;word-break:normal;hyphens:manual;text-wrap:pretty}
 thead th{background:var(--soft);font-weight:500}
 tbody tr:last-child>*{border-bottom:0}
 tbody tr:hover>*{background:color-mix(in srgb,var(--gc,var(--primary)) 6%,transparent)}
@@ -368,3 +368,14 @@ details.fold .tbl-wrap{box-shadow:0 0 0 1px var(--line)}
 .lang-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 :lang(zh) body{letter-spacing:.01em}
 :lang(zh) .brand,:lang(zh) h1,:lang(zh) h2{letter-spacing:0}
+
+/* Wide comparison tables (seven framework columns) switch to cards earlier, so no word is ever squeezed or cut */
+@container (max-width:1020px){
+  .rolemap,.rolemap tbody,.rolemap tr,.rolemap th,.rolemap td{display:block;width:100%}
+  .rolemap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rolemap tr{padding:8px 0;border-bottom:8px solid var(--paper)}
+  .rolemap tbody tr:last-child{border-bottom:0}
+  .rolemap th[scope=row]{width:100%;border-bottom:0;font-size:1.02rem;padding-bottom:4px}
+  .rolemap td{border-bottom:0;padding-top:6px;padding-bottom:6px}
+  .rolemap td[data-label]::before{content:attr(data-label);display:block;font-size:.74rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+}
