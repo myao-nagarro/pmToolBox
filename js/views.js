@@ -2,33 +2,28 @@
 /* ---------- Views ---------- */
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
-function heroArt(){
-  const d=[["frameworks",8,14],["people",58,2],["raid",34,58],["concepts",84,52],["bestpractices",60,86]];
-  return `<svg class="hero-art" viewBox="0 0 140 120" aria-hidden="true">
-  <circle cx="70" cy="60" r="46" class="ring"/><circle cx="70" cy="60" r="30" class="ring"/>
-  ${d.map(([g,x,y],i)=>`<g class="bubble b${i}" style="--gc:var(--c-${g})"><circle cx="${x+14}" cy="${y+14}" r="14"/><svg x="${x+6}" y="${y+6}" width="16" height="16" viewBox="0 0 24 24"><path d="${GICON[g]}"/></svg></g>`).join("")}</svg>`;
-}
+const GTAG={frameworks:"Principles, roles and artefacts",people:"Who does what and who decides",raid:"Risks, assumptions, issues, dependencies",concepts:"Strategy, value and architecture",bestpractices:"How leading organizations work"};
+const QUICK=[["#map","Mind map","M12 2a3 3 0 0 0-3 3c0 .5.13.97.35 1.38L7.4 8.5A3 3 0 0 0 5 8a3 3 0 1 0 2.4 4.8l2.35 1.6A3 3 0 1 0 15 14.5l2.35-1.6A3 3 0 1 0 17 8.5l-2-1.1A3 3 0 0 0 12 2z"],["#practices","Best practices",GICON.bestpractices],["#compare","Compare frameworks","M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"],["#role-map","Roles map",GICON.people],["#raid-map","RAID map",GICON.raid],["#glossary","Glossary","M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"]];
 function renderHome(){
-  main.innerHTML = `<div class="wrap">
+  main.innerHTML = `<div class="wrap home">
   <section class="hero">
     <div class="hero-text">
-    <p class="eyebrow">Project management field guide</p>
-    <h1>Frameworks, roles and controls in one place.</h1>
-    <p>Look up the principles, roles and artefacts of the main project management frameworks, follow the links between them on a mind map, and see how leading organizations run projects.</p>
-    <div class="btns"><a class="btn primary" href="#map" data-mm="root">Explore the mind map</a><a class="btn tonal" href="#practices">Best practices</a><a class="btn outlined" href="#pmbok">Browse frameworks</a></div>
-    <div class="stats"><span><b>${nTopics()}</b> topics</span><span><b>${nTerms()}</b> glossary terms</span><span><b>${GROUPS.length}</b> areas</span></div>
-    </div>${heroArt()}
+      <h1>Find a framework, role, control or practice.</h1>
+      <button class="hero-search" type="button" data-act="focus-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Search ${nTopics()} topics and ${nTerms()} glossary terms</span><kbd>/</kbd></button>
+      <nav class="quick" aria-label="Quick links">${QUICK.map(([h,l,p])=>`<a href="${h}"${h==="#map"?' data-mm="root"':""}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</a>`).join("")}</nav>
+    </div>
   </section>
-  <div class="index">${GROUPS.map(g=>`<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}${esc(g.name)}</h2><ul>${
-    Object.entries(TOPICS).filter(([,t])=>t.group===g.id).map(([id,t])=>`<li><a href="#${id}">${esc(t.title)}</a><span>${esc(t.tagline)}</span></li>`).join("")
-  }</ul></section>`).join("")}</div>
-  <h2 class="sec">Frameworks side by side</h2>
-  <p class="sec-sub">A quick way to choose, or to combine them in a hybrid approach.</p>
+  <div class="index">${GROUPS.map(g=>{const ids=Object.keys(TOPICS).filter(k=>TOPICS[k].group===g.id);return `<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${ids.length}</b></h2><div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div></section>`;}).join("")}</div>
+  <p class="foot">PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.</p>
+  </div>`;
+}
+document.addEventListener("click",e=>{if(e.target.closest('[data-act="focus-search"]')){e.preventDefault();qIn.focus();}});
+
+function renderCompare(){
+  main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${icon("frameworks")}Compare</span><h1>Frameworks side by side</h1><p class="tagline">A quick way to choose, or to combine them in a hybrid approach.</p></header>
   <div class="tbl-wrap"><table><thead><tr><th scope="col">Framework</th><th scope="col">Best for</th><th scope="col">Planning style</th><th scope="col">Key roles</th><th scope="col">Change handled through</th></tr></thead><tbody>${
     COMPARE.map(r=>`<tr><th scope="row"><a href="#${r[1]}">${esc(r[0])}</a></th><td data-label="Best for">${esc(r[2])}</td><td data-label="Planning style">${esc(r[3])}</td><td data-label="Key roles">${esc(r[4])}</td><td data-label="Change handled through">${esc(r[5])}</td></tr>`).join("")
-  }</tbody></table></div>
-  <p class="foot">PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased for quick reference; check the official publications for full detail.</p>
-  </div>`;
+  }</tbody></table></div></div>`;
 }
 
 function renderTopic(id){
@@ -44,16 +39,27 @@ function renderTopic(id){
     ${rel.length?`<section class="block related-block"><h2>Related topics</h2><div class="related">${rel.map(r=>`<a href="#${r}">${esc(TOPICS[r].title)}</a>`).join("")}</div></section>`:""}
     <nav class="pager" aria-label="More in ${esc(GN[t.group])}">${prev?`<a href="#${prev}"><small>Previous</small>${esc(TOPICS[prev].title)}</a>`:"<span></span>"}${next?`<a class="next" href="#${next}"><small>Next</small>${esc(TOPICS[next].title)}</a>`:"<span></span>"}</nav>
   </article>`;
+  collapsify();
   buildToc();
+}
+/** Turn each content block into a collapsible section: the first two open, the rest closed, with expand/collapse all. */
+function collapsify(){
+  const blocks=[...main.querySelectorAll(".topic > .block:not(.related-block)")];
+  blocks.forEach((sec,i)=>{
+    const h=sec.querySelector(":scope > h2");if(!h)return;
+    const d=document.createElement("details");d.className="block fold";d.id="sec-"+i;if(i<2)d.open=true;
+    const sm=document.createElement("summary");sm.innerHTML=h.innerHTML;h.remove();
+    d.append(sm,...sec.childNodes);sec.replaceWith(d);
+  });
 }
 /** "On this page" chips: jump to a section and highlight the one being read. */
 function buildToc(){
-  const toc=main.querySelector(".toc"),hs=[...main.querySelectorAll(".block:not(.related-block) > h2")];
+  const toc=main.querySelector(".toc"),hs=[...main.querySelectorAll(".fold > summary")];
   if(!toc)return;
   if(hs.length<3){toc.remove();return;}
-  hs.forEach((h,i)=>{h.parentElement.id="sec-"+i;});
-  toc.innerHTML=hs.map((h,i)=>`<a href="#sec-${i}" data-sec="sec-${i}">${esc(h.textContent)}</a>`).join("");
-  toc.addEventListener("click",e=>{const a=e.target.closest("a[data-sec]");if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec).scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});
+    toc.innerHTML=hs.map((h,i)=>`<a href="#sec-${i}" data-sec="sec-${i}">${esc(h.textContent)}</a>`).join("")+`<button class="toc-all" type="button" data-act="fold-all">Expand all</button>`;
+  toc.addEventListener("click",e=>{const a=e.target.closest("a[data-sec]");if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.sec);el.open=true;el.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});
+  toc.addEventListener("click",e=>{const b=e.target.closest('[data-act="fold-all"]');if(!b)return;const open=b.textContent==="Expand all";main.querySelectorAll(".fold").forEach(d=>{d.open=open;});b.textContent=open?"Collapse all":"Expand all";});
   if("IntersectionObserver" in window){
     const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){toc.querySelectorAll("a").forEach(l=>l.removeAttribute("aria-current"));const l=toc.querySelector(`[data-sec="${en.target.id}"]`);if(l)l.setAttribute("aria-current","true");}}),{rootMargin:"-20% 0px -70% 0px"});
     hs.forEach(h=>io.observe(h.parentElement));

@@ -136,3 +136,21 @@ test("RAID across frameworks: one row per RAID element, one cell per framework",
   assert.equal(data("TOPICS")["raid-map"].group, "raid");
   assert.deepEqual(errors, []);
 });
+
+test("landing page is a compact hub; topic sections are collapsible; compare has its own page", async () => {
+  const { w, d, errors } = await loadApp();
+  assert.ok(d.querySelectorAll(".index .card").length >= 5);
+  assert.ok(d.querySelectorAll(".tiles a").length >= 30, "topic links on the hub");
+  assert.ok(d.querySelector(".hero-search") && d.querySelector(".quick a"));
+  assert.ok(!d.querySelector("main table"), "no tables on the landing page");
+  assert.ok(d.querySelector("main").textContent.length < 3000, "landing page text is short");
+  await go(w, "compare");
+  assert.ok(d.querySelectorAll("main tbody tr").length >= 5);
+  await go(w, "pmbok");
+  const folds = [...d.querySelectorAll("details.fold")];
+  assert.ok(folds.length >= 3);
+  assert.equal(folds.filter(f => f.open).length, 2);
+  d.querySelector('[data-act="fold-all"]').click();
+  assert.ok(folds.every(f => f.open));
+  assert.deepEqual(errors, []);
+});
