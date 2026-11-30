@@ -85,15 +85,55 @@ test("search finds topics and highlights the match", async () => {
   assert.ok(d.querySelector(".results mark"));
 });
 
-test("mind map: overview, drill-down, examples and cross-references", async () => {
+test("mind map: collapsed overview, hover expands one branch, examples and cross-references", async () => {
   const { w, d, data } = await loadApp("map");
-  assert.equal(d.querySelectorAll(".mm-node").length, 1 + data("GROUPS").length + Object.keys(data("TOPICS")).length);
+  const count = () => d.querySelectorAll(".mm-node").length;
+  const groups = data("GROUPS");
+  assert.equal(count(), 1 + groups.length, "collapsed: the root and its groups only");
   const nodes = data("NODES");
+  /* hovering a group opens it; hovering another group collapses the first */
+  const hover = async id => { d.querySelector(`[data-node="${id}"]`).dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true })); await new Promise(r => setTimeout(r, 220)); };
+  await hover("g:frameworks");
+  const kidsOf = id => nodes.get(id).children.length;
+  assert.equal(count(), 1 + groups.length + kidsOf("g:frameworks"));
+  await hover("g:raid");
+  assert.equal(count(), 1 + groups.length + kidsOf("g:raid"));
+  assert.ok(!d.querySelector('[data-node="t:pmbok"]'), "first branch collapsed again");
+  /* a glossary term opens its whole path, with its example */
   const term = [...nodes.values()].find(n => n.gloss && n.fw === "prince2" && n.label === "Tolerance");
   data("setFocus")(term.id);
   assert.ok(d.querySelector(".mm-node.k-example"), "example node shown");
-  assert.ok(d.querySelectorAll(".mm-node.r-also").length > 0, "cross-reference nodes shown");
+  assert.equal(d.querySelector(".mm-node.sel").textContent.replace(/\d+$/, ""), "Tolerance");
   assert.match(d.querySelector("#mmPanel").textContent, /Source:/);
+  assert.ok(d.querySelectorAll("#mmPanel .mm-list button").length > 0, "cross-references listed in the panel");
+  /* collapse all */
+  d.querySelector('[data-mmz="collapse"]').click();
+  assert.equal(count(), 1 + groups.length);
+});
+
+test("mind map: no two visible nodes ever overlap", async () => {
+  const { d, data } = await loadApp("map");
+  const nodes = data("NODES");
+  const ids = [...nodes.keys()];
+  const overlaps = () => {
+    const P = data("Array.from(mmPos.entries())");
+    const bad = [];
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const [a, p] = P[i], [b, q] = P[j];
+      if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) bad.push(a + " / " + b);
+    }
+    return bad;
+  };
+  assert.deepEqual(overlaps(), []);
+  const pick = ids.filter((_, i) => i % 7 === 0).concat(["root", "t:waterfall", "t:role-map", "g:bestpractices"]);
+  for (const id of pick) {
+    data("setFocus")(id);
+    const bad = overlaps();
+    assert.deepEqual(bad, [], `overlap after opening ${id}`);
+    const P = data("Array.from(mmPos.entries())");
+    P.forEach(([k, p]) => assert.ok(Number.isFinite(p.x) && Number.isFinite(p.y) && p.w > 0 && p.h > 0, "finite layout for " + k));
+  }
+  assert.ok(d.querySelector(".mm-svg path"), "connectors drawn");
 });
 
 test("cross-references are symmetric", async () => {
@@ -245,7 +285,7 @@ test("Chinese: mind map keeps cross-references; glossary filter and pinyin order
   assert.ok(term, "Chinese tolerance term found");
   data("setFocus")(term.id);
   assert.ok(CJK.test(d.querySelector("#mmPanel").textContent));
-  assert.ok(d.querySelectorAll(".mm-node.r-also").length > 0, "cross-reference nodes shown");
+  assert.ok(d.querySelectorAll("#mmPanel .mm-list button").length > 0, "cross-references listed in the panel");
   await go(w, "glossary");
   const q = d.querySelector("#glq");
   q.value = "冲刺"; q.dispatchEvent(new w.Event("input", { bubbles: true }));

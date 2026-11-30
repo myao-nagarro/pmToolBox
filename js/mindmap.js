@@ -93,75 +93,155 @@ function seeAlso(id){
 }
 function pathTo(id){const p=[];let n=NODES.get(id);while(n){p.unshift(n.id);n=n.parent?NODES.get(n.parent):null;}return p;}
 
+/* ---------- Mind map: a collapsed tree that opens as you hover ----------
+   Layout is a left-to-right tree computed from measured node sizes: every depth is its own column and every
+   branch gets its own vertical block, so nodes can never overlap. Only the path you are on is open. */
 let mmFocus="root", mmZoom=1, mmPan={x:0,y:0}, mmEls=new Map(), mmStage=null, mmWorld=null, mmSvg=null;
-const VW=1000, VH=680;
+let mmOpen=new Set(["root"]);   /* nodes whose children are shown */
+let mmPos=new Map();            /* id -> {x,y,w,h}: target layout (x,y = top-left in world units) */
+let mmShown=new Map();          /* id -> {x,y}: where each node is drawn right now (while animating) */
+let mmAnim=0, mmHoverTimer=0;
+const HGAP=64, VGAP=8, MAXW=190;
 function nodeColor(n){return n.group?`var(--c-${n.group})`:"var(--ink)";}
+const mmKids=id=>mmOpen.has(id)?NODES.get(id).children:[];
+/** Open the path to a node (and show its children); every other branch collapses. */
+function mmReveal(id){mmOpen=new Set(pathTo(id));}
+function mmVisible(){const out=[];(function walk(id,d){out.push({id,d});mmKids(id).forEach(c=>walk(c,d+1));})("root",0);return out;}
+function nodeHTML(n){
+  if(n.kind==="example")return `<small>${tr("Example")}</small><span>${esc(n.desc)}</span>`;
+  return `<span>${esc(n.label)}</span>${n.children.length?`<i>${n.children.length}</i>`:""}`;
+}
 function mmLayout(){
-  const f=NODES.get(mmFocus);const out=[{id:mmFocus,x:0,y:0,role:"focus"}];const edges=[];
-  const rx=VW/2-95, ry=VH/2-40;
-  if(mmFocus==="root"){
-    const total=f.children.reduce((s,g)=>s+Math.max(1,NODES.get(g).children.length),0);
-    let a=-Math.PI/2;
-    f.children.forEach(g=>{
-      const kids=NODES.get(g).children;const span=2*Math.PI*Math.max(1,kids.length)/total;const mid=a+span/2;
-      out.push({id:g,x:Math.cos(mid)*rx*0.42,y:Math.sin(mid)*ry*0.42,role:"child"});edges.push([mmFocus,g,false]);
-      kids.forEach((k,i)=>{const ang=a+span*(i+0.5)/kids.length;out.push({id:k,x:Math.cos(ang)*rx,y:Math.sin(ang)*ry,role:"grand"});edges.push([g,k,false]);});
-      a+=span;
-    });
-  }else{
-    const kids=f.children, many=kids.length>12, sa=many?[]:seeAlso(mmFocus).filter(s=>!kids.includes(s)&&s!==f.parent);
-    if(many){
-      const fr=kids.length>26?[0.46,0.73,1]:[0.6,1];const wsum=fr.reduce((a,b)=>a+b,0);let idx=0;
-      fr.forEach((r,ri)=>{const n=ri===fr.length-1?kids.length-idx:Math.round(kids.length*r/wsum);
-        for(let j=0;j<n;j++){const k=kids[idx+j];const ang=-Math.PI/2+2*Math.PI*(j+(ri%2?0.5:0))/n;out.push({id:k,x:Math.cos(ang)*rx*r,y:Math.sin(ang)*ry*r,role:"child"});edges.push([mmFocus,k,false]);}
-        idx+=n;});
-    }else{
-    const k1=sa.length?(kids.length?0.55:0.62):0.72;
-    kids.forEach((k,i)=>{const ang=-Math.PI/2+2*Math.PI*i/kids.length;out.push({id:k,x:Math.cos(ang)*rx*k1,y:Math.sin(ang)*ry*k1,role:"child"});edges.push([mmFocus,k,false]);});
-    const off=kids.length?Math.PI/Math.max(kids.length,sa.length):0;
-    sa.forEach((k,i)=>{const ang=-Math.PI/2+off+2*Math.PI*i/sa.length;out.push({id:k,x:Math.cos(ang)*rx,y:Math.sin(ang)*ry,role:"also"});edges.push([mmFocus,k,true]);});
-    }
-    if(f.parent&&f.parent!=="root"&&!out.some(o=>o.id===f.parent)){out.push({id:f.parent,x:-rx*0.98,y:-ry*0.95,role:"up"});edges.push([mmFocus,f.parent,false]);}
+  const vis=mmVisible(),size=new Map();
+  vis.forEach(({id})=>{
+    const el=mmEls.get(id),n=NODES.get(id);let w=el?el.offsetWidth:0,h=el?el.offsetHeight:0;
+    if(!w||!h){const len=(n.kind==="example"?n.desc:n.label).length,cw=LANG==="zh"?15:7.2,maxw=n.kind==="example"?300:MAXW;w=Math.min(maxw,24+len*cw);h=Math.max(34,Math.ceil((24+len*cw)/maxw)*20+16);}
+    size.set(id,{w,h});
+  });
+  const colW=[];vis.forEach(({id,d})=>{colW[d]=Math.max(colW[d]||0,size.get(id).w);});
+  const colX=[];let x=0;colW.forEach((w,d)=>{colX[d]=x;x+=w+HGAP;});
+  const pos=new Map();
+  const shift=(ids,dy)=>ids.forEach(k=>{pos.get(k).y+=dy;shift(mmKids(k),dy);});
+  function place(id,d,top){
+    const {w,h}=size.get(id),kids=mmKids(id);
+    if(!kids.length){pos.set(id,{x:colX[d],y:top,w,h});return h;}
+    let y=top,first,last;
+    kids.forEach((k,i)=>{const bh=place(k,d+1,y);const p=pos.get(k);if(i===0)first=p;last=p;y+=bh+VGAP;});
+    let block=y-VGAP-top,ty=(first.y+first.h/2+last.y+last.h/2)/2-h/2;
+    if(ty<top){const dy=top-ty;shift(kids,dy);ty=top;block+=dy;}
+    block=Math.max(block,ty+h-top);
+    pos.set(id,{x:colX[d],y:ty,w,h});
+    return block;
   }
-  return {out,edges};
+  place("root",0,0);
+  return pos;
+}
+function mmBounds(ids){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  ids.forEach(id=>{const p=mmPos.get(id);if(!p)return;x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x+p.w);y1=Math.max(y1,p.y+p.h);});
+  return {x0,y0,x1,y1};
+}
+/** View that fits the whole visible tree in the stage. */
+function mmFitView(){
+  const W=mmStage.clientWidth,H=mmStage.clientHeight,b=mmBounds(mmVisible().map(v=>v.id));
+  const bw=b.x1-b.x0,bh=b.y1-b.y0;
+  const zoom=W&&H?Math.max(0.35,Math.min(1.1,(W-60)/bw,(H-60)/bh)):1;
+  return {zoom,pan:{x:-zoom*(b.x0+bw/2),y:-zoom*(b.y0+bh/2)}};
+}
+function mmSubtree(id){const out=[];(function walk(i){out.push(i);mmKids(i).forEach(walk);})(id);return out;}
+function applyView(){mmWorld.style.transform=`translate(${mmPan.x}px,${mmPan.y}px) scale(${mmZoom})`;}
+/** Draw nodes and connectors at their current (possibly mid-animation) positions. */
+function paintMap(){
+  const parts=[];
+  mmEls.forEach((el,id)=>{
+    const s=mmShown.get(id)||mmPos.get(id);if(!s)return;
+    el.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
+    const n=NODES.get(id);if(!n.parent||!mmEls.has(n.parent))return;
+    const ps=mmShown.get(n.parent)||mmPos.get(n.parent),pp=mmPos.get(n.parent),cp=mmPos.get(id);
+    const x1=ps.x+pp.w,y1=ps.y+pp.h/2,x2=s.x,y2=s.y+cp.h/2,mx=(x1+x2)/2;
+    parts.push(`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${mx.toFixed(1)} ${y1.toFixed(1)} ${mx.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" style="stroke:${nodeColor(n.group?n:NODES.get(n.parent))}"/>`);
+  });
+  mmSvg.innerHTML=parts.join("");
+  applyView();
+}
+function mmStop(){cancelAnimationFrame(mmAnim);mmPos.forEach((p,id)=>mmShown.set(id,{x:p.x,y:p.y}));}
+/**
+ * Rebuild the visible nodes, lay them out and move everything there.
+ * o.anchor: keep this (already visible) node where it is on screen; o.center: centre the view on this node; o.fit: fit all.
+ */
+function drawMap(o={}){
+  const animate=o.animate!==false&&typeof requestAnimationFrame==="function"&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  cancelAnimationFrame(mmAnim);
+  const oldShown=new Map(mmShown),oldPan={...mmPan},oldZoom=mmZoom;
+  const vis=mmVisible().map(v=>v.id),keep=new Set(vis);
+  mmEls.forEach((el,id)=>{if(!keep.has(id)){el.remove();mmEls.delete(id);mmShown.delete(id);}});
+  vis.forEach(id=>{
+    const n=NODES.get(id);let el=mmEls.get(id);
+    if(!el){el=document.createElement("button");el.type="button";el.dataset.node=id;mmWorld.appendChild(el);mmEls.set(id,el);}
+    el.className=`mm-node k-${n.kind}${id===mmFocus?" sel":""}${n.children.length&&mmOpen.has(id)?" open":""}`;
+    el.style.setProperty("--gc",nodeColor(n));
+    el.innerHTML=nodeHTML(n);
+    if(n.children.length)el.setAttribute("aria-expanded",String(mmOpen.has(id)));else el.removeAttribute("aria-expanded");
+    el.setAttribute("aria-label",n.label+(n.children.length?tr(", {n} branches",{n:n.children.length}):""));
+  });
+  mmPos=mmLayout();
+  /* where the view should end up */
+  let zoom=oldZoom,pan={...oldPan};
+  if(o.fit){const f=mmFitView();zoom=f.zoom;pan=f.pan;}
+  else if(o.center&&mmPos.has(o.center)){const p=mmPos.get(o.center);pan={x:-zoom*(p.x+p.w/2),y:-zoom*(p.y+p.h/2)};}
+  else if(o.anchor&&oldShown.has(o.anchor)&&mmPos.has(o.anchor)){
+    const a=oldShown.get(o.anchor),b=mmPos.get(o.anchor);
+    pan={x:oldPan.x+oldZoom*(a.x-b.x),y:oldPan.y+oldZoom*(a.y-b.y)};
+    const W=mmStage.clientWidth,H=mmStage.clientHeight;
+    if(W&&H){ /* keep the opened branch inside the stage when it fits */
+      const sb=mmBounds(mmSubtree(o.anchor)),m=24,hw=W/2-m,hh=H/2-m,ap=mmPos.get(o.anchor);
+      const R=pan.x+zoom*sb.x1;let dx=0;
+      if(R>hw)dx=-(R-hw);
+      const aL=pan.x+zoom*ap.x;if(aL+dx<-hw)dx=-hw-aL;
+      pan.x+=dx;
+      const T=pan.y+zoom*sb.y0,B=pan.y+zoom*sb.y1;
+      if(B-T<=2*hh){if(B>hh)pan.y-=B-hh;else if(T<-hh)pan.y+=-hh-T;}
+      else pan.y+=-hh-T;
+    }
+  }
+  const from=new Map();
+  vis.forEach(id=>{const s=oldShown.get(id);if(s)from.set(id,s);else{const par=NODES.get(id).parent;from.set(id,(par&&oldShown.get(par))||mmPos.get(id));}});
+  if(!animate){
+    mmPos.forEach((p,id)=>mmShown.set(id,{x:p.x,y:p.y}));mmPan=pan;mmZoom=zoom;paintMap();
+  }else{
+    const t0=performance.now(),D=240;
+    const step=now=>{
+      const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+      vis.forEach(id=>{const a=from.get(id),b=mmPos.get(id);mmShown.set(id,{x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e});});
+      mmPan={x:oldPan.x+(pan.x-oldPan.x)*e,y:oldPan.y+(pan.y-oldPan.y)*e};mmZoom=oldZoom+(zoom-oldZoom)*e;
+      paintMap();
+      if(k<1)mmAnim=requestAnimationFrame(step);
+    };
+    vis.forEach(id=>mmShown.set(id,from.get(id)));paintMap();
+    mmAnim=requestAnimationFrame(step);
+  }
+  renderPanel();
 }
 function renderMap(){
   main.innerHTML=`<div class="mm-wrap">
     <div class="mm-main">
       <nav class="mm-crumbs" aria-label="${tr("Mind map path")}" id="mmCrumbs"></nav>
-      <div class="mm-stage" id="mmStage" aria-label="${tr("Mind map. Select a node to open it.")}">
+      <div class="mm-stage" id="mmStage" aria-label="${tr("Mind map. Hover over a node to expand it; select it for details.")}">
         <div class="mm-world" id="mmWorld"><svg class="mm-svg" id="mmSvg" width="1" height="1" aria-hidden="true"></svg></div>
-        <div class="mm-tools"><button class="btn small" data-mmz="in" aria-label="${tr("Zoom in")}">+</button><button class="btn small" data-mmz="out" aria-label="${tr("Zoom out")}">−</button><button class="btn small" data-mmz="fit">${tr("Fit")}</button></div>
+        <div class="mm-tools"><button class="btn small" data-mmz="in" aria-label="${tr("Zoom in")}">+</button><button class="btn small" data-mmz="out" aria-label="${tr("Zoom out")}">−</button><button class="btn small" data-mmz="fit">${tr("Fit")}</button><button class="btn small" data-mmz="collapse">${tr("Collapse all")}</button></div>
       </div>
-      <p class="legend mm-legend"><span>${tr("Solid lines lead deeper into a topic.")}</span><span>${tr("Dashed nodes link to terms that share a name, refer to each other, or relate to other topics.")}</span><span>${tr("Drag to pan, scroll or use the buttons to zoom. Keys: Esc goes up a level, Home returns to the overview, + and − zoom, 0 fits.")}</span></p>
+      <p class="legend mm-legend"><span>${tr("Hover over a node to expand its branch; moving to another node collapses the first.")}</span><span>${tr("Click or press Enter for details. Drag to pan, scroll or use the buttons to zoom. Keys: Esc goes up a level, Home collapses everything, + and − zoom, 0 fits.")}</span></p>
     </div>
     <aside class="mm-panel" id="mmPanel" aria-live="polite"></aside>
   </div>`;
-  mmStage=$("#mmStage");mmWorld=$("#mmWorld");mmSvg=$("#mmSvg");mmEls=new Map();
-  bindStage();mmFit();drawMap(false);
+  mmStage=$("#mmStage");mmWorld=$("#mmWorld");mmSvg=$("#mmSvg");mmEls=new Map();mmShown=new Map();mmPos=new Map();
+  mmReveal(mmFocus);
+  bindStage();
+  drawMap({animate:false,fit:mmFocus==="root",center:mmFocus==="root"?null:mmFocus});
 }
-function mmFit(){const W=mmStage.clientWidth,H=mmStage.clientHeight;mmZoom=Math.min(1.1,W/(VW+40),H/(VH+40));mmPan={x:0,y:0};applyView();}
-function applyView(){mmWorld.style.transform=`translate(${mmPan.x}px,${mmPan.y}px) scale(${mmZoom})`;}
-function drawMap(animate){
-  const {out,edges}=mmLayout();const pos=new Map(out.map(o=>[o.id,o]));
-  const keep=new Set(out.map(o=>o.id));
-  mmEls.forEach((el,id)=>{if(!keep.has(id)){el.remove();mmEls.delete(id);}});
-  out.forEach(o=>{
-    const n=NODES.get(o.id);let el=mmEls.get(o.id);
-    if(!el){el=document.createElement("button");el.type="button";el.dataset.node=o.id;mmWorld.appendChild(el);mmEls.set(o.id,el);
-      if(animate){const pr=pos.get(mmFocus);el.style.transform=`translate(-50%,-50%) translate(${pr.x}px,${pr.y}px)`;el.getBoundingClientRect();}}
-    el.className=`mm-node k-${n.kind} r-${o.role}`;
-    el.style.setProperty("--gc",nodeColor(n));
-    const pre=o.role==="also"&&n.topic&&n.kind!=="topic"?`<small>${esc(TOPICS[n.topic].title)}</small>`:o.role==="up"?`<small>${tr("Back to")}</small>`:"";
-    const cnt=n.children.length&&o.role!=="focus"&&!n.gloss?`<i>${n.children.length}</i>`:"";
-    el.innerHTML=n.kind==="example"?`<small>${tr("Example")}</small><span>${esc(n.desc)}</span>`:`${pre}<span>${esc(n.label)}</span>${cnt}`;
-    el.setAttribute("aria-label",(o.role==="focus"?tr("Current: "):o.role==="also"?tr("Related: "):o.role==="up"?tr("Back to: "):"")+n.label+(n.children.length?tr(", {n} branches",{n:n.children.length}):""));
-    el.style.transform=`translate(-50%,-50%) translate(${o.x}px,${o.y}px)`;
-  });
-  mmSvg.innerHTML=edges.map(([a,b,d])=>{const p=pos.get(a),q=pos.get(b);const mx=(p.x+q.x)/2,my=(p.y+q.y)/2;const dx=q.x-p.x,dy=q.y-p.y;const cx=mx-dy*0.12,cy=my+dx*0.12;const n=NODES.get(b);
-    return `<path d="M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${q.x.toFixed(1)} ${q.y.toFixed(1)}" class="${d?"dash":""}" style="stroke:${nodeColor(n.group?n:NODES.get(a))}"/>`;}).join("");
-  renderPanel();
-}
+function mmFit(){mmStop();const f=mmFitView();mmZoom=f.zoom;mmPan=f.pan;paintMap();}
+function mmCollapseAll(){mmOpen=new Set(["root"]);drawMap({fit:true});}
+
 function renderPanel(){
   const n=NODES.get(mmFocus);const path=pathTo(mmFocus);
   $("#mmCrumbs").innerHTML=path.map((id,i)=>i===path.length-1?`<span aria-current="location">${esc(NODES.get(id).label)}</span>`:`<button class="crumb" data-focus="${id}">${esc(NODES.get(id).label)}</button><span aria-hidden="true">/</span>`).join("");
@@ -179,30 +259,43 @@ function renderPanel(){
     ${!XREF.has(mmFocus)&&sa.length?`<h3>${tr("Related elsewhere")}</h3><ul class="mm-list">${sa.map(c=>{const m=NODES.get(c);return `<li><button data-focus="${c}">${esc(m.label)}${m.kind!=="topic"?` <small>${tr("in {t}",{t:esc(TOPICS[m.topic].title)})}</small>`:""}</button></li>`;}).join("")}</ul>`:""}
   </div>`;
 }
+
 function setFocus(id,fromNode){
-  if(!NODES.has(id))return;mmFocus=id;
+  if(!NODES.has(id))return;
+  const wasShown=mmShown.has(id)&&mmEls.has(id);
+  mmFocus=id;mmReveal(id);
   if(!mmStage||!document.body.contains(mmStage))return;
-  mmPan={x:0,y:0};applyView();drawMap(true);
+  drawMap({anchor:wasShown?id:null,center:wasShown?null:id});
   if(fromNode){const el=mmEls.get(id);if(el)el.focus({preventScroll:true});}
+}
+/** Hover or keyboard focus: open the path to this node without changing the selection. */
+function mmExpand(id){
+  const want=pathTo(id);
+  if(want.length===mmOpen.size&&want.every(x=>mmOpen.has(x)))return;
+  mmReveal(id);drawMap({anchor:id});
 }
 function bindStage(){
   let drag=null;
-  mmStage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;drag={x:e.clientX,y:e.clientY,px:mmPan.x,py:mmPan.y};mmStage.setPointerCapture(e.pointerId);mmStage.classList.add("grab");});
+  mmStage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;mmStop();clearTimeout(mmHoverTimer);drag={x:e.clientX,y:e.clientY,px:mmPan.x,py:mmPan.y};mmStage.setPointerCapture(e.pointerId);mmStage.classList.add("grab");});
   mmStage.addEventListener("pointermove",e=>{if(!drag)return;mmPan={x:drag.px+e.clientX-drag.x,y:drag.py+e.clientY-drag.y};applyView();});
   const end=()=>{drag=null;mmStage.classList.remove("grab");};
   mmStage.addEventListener("pointerup",end);mmStage.addEventListener("pointercancel",end);
   mmStage.addEventListener("wheel",e=>{
-    e.preventDefault();
+    e.preventDefault();mmStop();
     const r=mmStage.getBoundingClientRect();
     zoomAt(e.deltaY<0?1.1:1/1.1,e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
   },{passive:false});
+  /* Hover (after a short pause, so passing over a node does not open it) and keyboard focus expand a branch. */
+  mmStage.addEventListener("mouseover",e=>{if(drag)return;const nd=e.target.closest("[data-node]");clearTimeout(mmHoverTimer);if(nd)mmHoverTimer=setTimeout(()=>mmExpand(nd.dataset.node),130);});
+  mmStage.addEventListener("mouseleave",()=>clearTimeout(mmHoverTimer));
+  mmStage.addEventListener("focusin",e=>{const nd=e.target.closest("[data-node]");if(nd)mmExpand(nd.dataset.node);});
   mmStage.addEventListener("keydown",e=>{
     if(e.target.closest("input,textarea"))return;
     const n=NODES.get(mmFocus);
     if(e.key==="Escape"&&n.parent){e.preventDefault();setFocus(n.parent,true);}
-    else if(e.key==="Home"){e.preventDefault();setFocus("root",true);}
-    else if(e.key==="+"||e.key==="="){zoomAt(1.2,0,0);}
-    else if(e.key==="-"){zoomAt(1/1.2,0,0);}
+    else if(e.key==="Home"){e.preventDefault();mmFocus="root";mmCollapseAll();}
+    else if(e.key==="+"||e.key==="="){mmStop();zoomAt(1.2,0,0);}
+    else if(e.key==="-"){mmStop();zoomAt(1/1.2,0,0);}
     else if(e.key==="0"){mmFit();}
   });
 }
@@ -213,13 +306,13 @@ function zoomAt(k,cx,cy){
 }
 document.addEventListener("click",e=>{
   const z=e.target.closest("[data-mmz]");
-  if(z){if(z.dataset.mmz==="fit")mmFit();else zoomAt(z.dataset.mmz==="in"?1.2:1/1.2,0,0);return;}
+  if(z){const a=z.dataset.mmz;if(a==="fit")mmFit();else if(a==="collapse")mmCollapseAll();else{mmStop();zoomAt(a==="in"?1.2:1/1.2,0,0);}return;}
   const nd=e.target.closest("[data-node]");
-  if(nd){if(nd.dataset.node!==mmFocus)setFocus(nd.dataset.node,true);return;}
+  if(nd){setFocus(nd.dataset.node,true);return;}
   const f=e.target.closest("[data-focus]");
   if(f){setFocus(f.dataset.focus,false);const el=mmEls.get(f.dataset.focus);if(el)el.focus({preventScroll:true});return;}
   const go=e.target.closest("[data-mm]");
   if(go){if(location.hash==="#map")setFocus(go.dataset.mm,false);else mmFocus=go.dataset.mm;}
 });
 let mmResize;
-window.addEventListener("resize",()=>{clearTimeout(mmResize);mmResize=setTimeout(()=>{if(mmStage&&document.body.contains(mmStage))mmFit();},150);});
+window.addEventListener("resize",()=>{clearTimeout(mmResize);mmResize=setTimeout(()=>{if(mmStage&&document.body.contains(mmStage)){if(mmOpen.size<=1)mmFit();else applyView();}},150);});
