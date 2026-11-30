@@ -6,7 +6,7 @@ No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles covers RACI, RAPID, the power–interest matrix and a cross-framework role map. RAID covers risks, assumptions, issues and dependencies. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools covers the RACI, RAPID and power–interest matrices and, nested under it, RAID: the RAID log, risks, assumptions, issues, dependencies and RAID across frameworks. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** across all topics and glossary entries.

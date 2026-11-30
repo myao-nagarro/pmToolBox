@@ -1,10 +1,10 @@
 /* Service worker: cache the app shell so PM Toolbox works offline.
    Bump CACHE when files change so clients pick up the new version. */
-const CACHE = "pm-toolbox-v17";
+const CACHE = "pm-toolbox-v18";
 const FILES = [
   "./", "./index.html", "./css/styles.css", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./js/data/topics.js", "./js/data/glossary.js", "./js/data/glossary-examples.js",
-  "./js/data/glossary-concepts.js", "./js/data/compare.js", "./js/data/practices.js", "./js/data/logos.js", "./js/data/waterfall.js",
+  "./js/data/glossary-concepts.js", "./js/data/compare.js", "./js/data/practices.js", "./js/data/logos.js", "./js/data/waterfall.js", "./js/data/raid-log.js",
   "./js/i18n.js", "./js/glossary-init.js", "./js/i18n-apply.js", "./js/i18n/zh-ui.js", "./js/i18n/zh-topics.js", "./js/i18n/zh-glossary.js", "./js/i18n/zh-compare.js",
   "./js/core.js", "./js/glossary.js", "./js/views.js", "./js/mindmap.js", "./js/router.js"
 ];

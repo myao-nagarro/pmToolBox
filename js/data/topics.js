@@ -3,11 +3,15 @@
 const GROUPS = [
   {id:"frameworks", name:"PM frameworks"},
   {id:"people", name:"People and roles"},
-  {id:"raid", name:"RAID"},
+  {id:"tools", name:"PM Tools"},
+  {id:"raid", name:"RAID", parent:"tools"},
   {id:"concepts", name:"Related concepts"},
   {id:"bestpractices", name:"Best Practices"}
 ];
 const GN = Object.fromEntries(GROUPS.map(g=>[g.id,g.name]));
+/** "PM Tools › RAID": the category path of a group (names follow the current language). */
+const groupPath = id => { const g = GROUPS.find(x => x.id === id); return g ? (g.parent ? groupPath(g.parent) + " › " : "") + g.name : ""; };
+const topGroups = () => GROUPS.filter(g => !g.parent);
 
 const TOPICS = {
 pmbok:{group:"frameworks",title:"PMI / PMBOK® Guide",tagline:"PMI’s standard: principles and performance domains you tailor to any delivery approach.",
@@ -237,7 +241,7 @@ sections:[
 {t:"note",h:"A common hybrid",x:"PRINCE2 governance on top, agile teams underneath: the Project Board and Project Manager stay, the Product Owner works closely with or reports to the Senior User, and self-managing teams take the place of the Team Manager role. This is the pattern PRINCE2 Agile describes."}
 ],related:["raci","rapid","pmbok","prince2","scrum","safe"]},
 
-raci:{group:"people",title:"RACI analysis",tagline:"Who does what: one matrix that clears up ownership for every activity.",
+raci:{group:"tools",title:"RACI matrix",tagline:"Who does what: one matrix that clears up ownership for every activity.",
 sections:[
 {t:"p",x:"A RACI matrix lists activities or deliverables in rows and roles in columns. Each cell says how a role is involved. It prevents the two most common failures in delivery: work nobody owns and work everybody thinks they own."},
 {t:"list",h:"The four letters",i:[
@@ -273,7 +277,7 @@ sections:[
 {t:"note",h:"Hybrid tip",x:"On a hybrid project, keep a light RACI for governance and handoffs between teams, and let agile teams use their own accountabilities inside. State where the two meet, for example that the Product Owner is the A for backlog content."}
 ],related:["rapid","power-interest","prince2","scrum","safe"]},
 
-rapid:{group:"people",title:"RAPID analysis",tagline:"How decisions are made: who recommends, who agrees, who decides.",
+rapid:{group:"tools",title:"RAPID matrix",tagline:"How decisions are made: who recommends, who agrees, who decides.",
 sections:[
 {t:"p",x:"RAPID, developed by Bain & Company, clarifies decision roles. Where RACI is about doing work, RAPID is about making a specific decision. The letters don’t follow the order of the process: a recommendation is formed with input, agreed, decided and then performed."},
 {t:"list",h:"The five roles",i:[
@@ -302,7 +306,7 @@ sections:[
 {t:"note",h:"Where RAPID adds value",x:"Scrum and Kanban already place decision rights in roles and policies. RAPID is most useful where decisions cross teams or levels, for example scope changes, vendor choice or go-live on a PRINCE2 or SAFe programme."}
 ],related:["raci","pmo-governance","power-interest","pmbok","prince2","scrum","safe"]},
 
-"power-interest":{group:"people",title:"Power–interest matrix",tagline:"Prioritize stakeholder engagement by how much they can affect the project and how much they care.",
+"power-interest":{group:"tools",title:"Power–interest matrix",tagline:"Prioritize stakeholder engagement by how much they can affect the project and how much they care.",
 sections:[
 {t:"p",x:"Based on Mendelow’s matrix, this grid places each stakeholder by power (ability to influence the project) and interest (how much the project affects them or how engaged they are). The quadrant suggests how much effort to spend on each relationship."},
 {t:"pi"},

@@ -1,7 +1,7 @@
 "use strict";
 /* Simplified Chinese interface text. Keys are the English strings used with tr(). */
 const ZH_TOPICS = {}, ZH_GL = {};
-const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", raid:"RAID", concepts:"相关概念", bestpractices:"最佳实践"};
+const ZH_GROUPS = {frameworks:"项目管理框架", people:"人员与角色", tools:"项目管理工具", raid:"RAID", concepts:"相关概念", bestpractices:"最佳实践"};
 Object.assign(ZH_UI, {
   /* header and page chrome */
   "PM Toolbox":"PM 工具箱", "Menu":"菜单", "PM Toolbox home":"PM 工具箱首页",
@@ -16,7 +16,7 @@ Object.assign(ZH_UI, {
   "Navigate every concept and its links":"浏览每个概念及其关联", "Key terms per framework, with sources":"各框架关键术语及出处",
   /* home */
   "Principles, roles and artefacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定", "Risks, assumptions, issues, dependencies":"风险、假设、问题项、依赖",
-  "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
+  "Logs and registers for running a project":"用于管理项目的日志和登记册", "Logs and registers that help run a project.":"帮助管理项目的日志和登记册。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
   "PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.":"PMBOK、PRINCE2、SAFe、ITIL 和 TOGAF 均为其各自所有者的商标。内容为意译摘要，完整细节请查阅官方出版物。",
   /* compare */
   "Frameworks side by side":"框架并排对比", "A quick way to choose, or to combine them in a hybrid approach.":"帮助你快速选择，或在混合式方法中组合使用。",

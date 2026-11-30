@@ -1,7 +1,8 @@
 "use strict";
 /* ---------- Mind map ---------- */
-const GDESC={frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",raid:"Controls for risks, assumptions, issues and dependencies.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
+const GDESC={tools:"Logs and registers that help run a project.",frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",raid:"Controls for risks, assumptions, issues and dependencies.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
 const KW={
+  "raid-log":["raid log","risk register","issue log","assumption log","dependency log"],
   waterfall:["waterfall","v-model","sequential","big design up front","phase gate","requirements specification"],
   pmbok:["pmbok","pmi","sponsor","wbs","baseline","charter"],
   prince2:["prince2","project board","senior user","senior supplier","executive","stage boundary"],
@@ -29,7 +30,7 @@ function buildNodes(TP,GL,GR,QD,o){
   const M=new Map();
   const add=n=>{n.children=[];M.set(n.id,n);if(n.parent)M.get(n.parent).children.push(n.id);return n;};
   add({id:"root",label:o.T("Project management toolbox"),kind:"root",group:null,desc:o.T("Every framework and concept in this toolbox. Select a branch to open it; the dashed nodes lead to related ideas in other frameworks.")});
-  GR.forEach(g=>add({id:"g:"+g.id,label:g.name,kind:"group",group:g.id,parent:"root",desc:o.T(GDESC[g.id]||"")}));
+  GR.forEach(g=>add({id:"g:"+g.id,label:g.name,kind:"group",group:g.id,parent:g.parent?"g:"+g.parent:"root",desc:o.T(GDESC[g.id]||"")}));
   Object.entries(TP).forEach(([tid,t])=>{
     const tn=add({id:"t:"+tid,label:t.title,kind:"topic",group:t.group,topic:tid,parent:"g:"+t.group,desc:t.tagline});
     t.sections.forEach((s,si)=>{
@@ -81,13 +82,13 @@ const XREF=new Map();
 function seeAlso(id){
   const n=NX.get(id);const out=[];
   if(n.gloss){const x=XREF.get(id);const text=(n.label+" "+n.desc).toLowerCase();
-    const kw=Object.entries(KW).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,c])=>c>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([tid])=>"t:"+tid);
+    const kw=Object.entries(KW).filter(([tid])=>TOPICS[tid]).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,c])=>c>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([tid])=>"t:"+tid);
     return [...new Set([...x.same,...x.out,...x.in.slice(0,4),...kw])].slice(0,10);}
   if(n.kind==="topic"){const t=TOPICS[n.topic];(t.related||[]).concat(t.group==="frameworks"?["role-map","raid-map"]:[]).forEach(r=>{if(TOPICS[r])out.push("t:"+r);});}
   else if(n.kind==="section"||n.kind==="item"){
     (LABELS.get(n.label.toLowerCase())||[]).forEach(o=>{const t=NX.get(o).topic;if(o!==id&&t!==n.topic&&!out.some(x=>NX.get(x).topic===t))out.push(o);});
     const text=(n.label+" "+n.desc).toLowerCase();
-    Object.entries(KW).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,s])=>s>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).forEach(([tid])=>out.push("t:"+tid));
+    Object.entries(KW).filter(([tid])=>TOPICS[tid]).map(([tid,ws])=>[tid,ws.filter(w=>text.includes(w)).length]).filter(([tid,s])=>s>0&&tid!==n.topic).sort((a,b)=>b[1]-a[1]).forEach(([tid])=>out.push("t:"+tid));
   }
   return [...new Set(out)].slice(0,6);
 }
@@ -248,7 +249,7 @@ function renderPanel(){
   const sa=seeAlso(mmFocus);
   const kindName=tr({root:"Overview",group:"Group",topic:"Topic",section:"Section",item:n.gloss?"Glossary term":"Concept",example:"Example"}[n.kind]);
   $("#mmPanel").innerHTML=`<div style="--gc:${nodeColor(n)}" class="mm-card">
-    <p class="mm-kind">${kindName}${n.group?tr(" in {g}",{g:esc(GN[n.group])}):""}${n.topic&&n.kind!=="topic"?`, ${esc(TOPICS[n.topic].title)}`:""}</p>
+    <p class="mm-kind">${kindName}${n.group?tr(" in {g}",{g:esc(groupPath(n.group))}):""}${n.topic&&n.kind!=="topic"?`, ${esc(TOPICS[n.topic].title)}`:""}</p>
     <h2>${esc(n.label)}</h2>
     ${n.desc?`<p class="mm-desc">${esc(n.desc)}</p>`:""}
     <div class="btns">${n.topic?`<a class="btn small" href="#${n.topic}">${tr("Open {t} page",{t:esc(TOPICS[n.topic].title)})}</a>`:""}${n.parent?`<button class="btn small" data-focus="${n.parent}">${tr("Up one level")}</button>`:""}</div>

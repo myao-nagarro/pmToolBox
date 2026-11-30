@@ -88,16 +88,16 @@ test("search finds topics and highlights the match", async () => {
 test("mind map: collapsed overview, hover expands one branch, examples and cross-references", async () => {
   const { w, d, data } = await loadApp("map");
   const count = () => d.querySelectorAll(".mm-node").length;
-  const groups = data("GROUPS");
-  assert.equal(count(), 1 + groups.length, "collapsed: the root and its groups only");
+  const groups = data("GROUPS").filter(g => !g.parent);
+  assert.equal(count(), 1 + groups.length, "collapsed: the root and its top-level categories only");
   const nodes = data("NODES");
   /* hovering a group opens it; hovering another group collapses the first */
   const hover = async id => { d.querySelector(`[data-node="${id}"]`).dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true })); await new Promise(r => setTimeout(r, 220)); };
   await hover("g:frameworks");
   const kidsOf = id => nodes.get(id).children.length;
   assert.equal(count(), 1 + groups.length + kidsOf("g:frameworks"));
-  await hover("g:raid");
-  assert.equal(count(), 1 + groups.length + kidsOf("g:raid"));
+  await hover("g:people");
+  assert.equal(count(), 1 + groups.length + kidsOf("g:people"));
   assert.ok(!d.querySelector('[data-node="t:pmbok"]'), "first branch collapsed again");
   /* a glossary term opens its whole path, with its example */
   const term = [...nodes.values()].find(n => n.gloss && n.fw === "prince2" && n.label === "Tolerance");
@@ -381,4 +381,37 @@ test("Tencent and Alibaba show wordmark logos in their original colours", async 
     await go(w, id);
     assert.ok(d.querySelector(".topic-head .org-mark.lg.wide svg"), id + " wordmark in the page header");
   }
+});
+
+test("PM Tools: RACI, RAPID and Power–interest matrices sit under PM Tools, with RAID nested inside", async () => {
+  const { d, data } = await loadApp();
+  const T = data("TOPICS");
+  assert.equal(T.raci.title, "RACI matrix");
+  assert.equal(T.rapid.title, "RAPID matrix");
+  assert.equal(T["power-interest"].title, "Power–interest matrix");
+  for (const id of ["raci", "rapid", "power-interest"]) assert.equal(T[id].group, "tools", id);
+  const g = data("GROUPS");
+  assert.equal(g.filter(x => !x.parent).map(x => x.id).join(), "frameworks,people,tools,concepts,bestpractices");
+  assert.equal(g.find(x => x.id === "raid").parent, "tools");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
+  const tools = d.querySelector("#grp-tools");
+  assert.ok(tools.querySelector("li.sub #grp-raid"), "RAID nested in the sidebar");
+  assert.ok([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).includes("RACI matrix"));
+  const card = [...d.querySelectorAll(".index .card")].find(c => /PM Tools/.test(c.querySelector("h2").textContent));
+  assert.ok(card.querySelector(".subcard .tiles a"), "RAID tiles inside the PM Tools card");
+});
+
+test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
+  const { w, d, data, errors } = await loadApp("raid-log");
+  const T = data("TOPICS");
+  const raid = Object.keys(T).filter(k => T[k].group === "raid");
+  assert.equal(raid[0], "raid-log");
+  assert.equal(T["raid-log"].title, "RAID log");
+  const heads = T["raid-log"].sections.map(s => s.h).filter(Boolean);
+  for (const h of ["Why keep a RAID log", "What goes in it", "How to create one", "Example entries", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
+  const refs = T["raid-log"].sections.find(s => s.h === "Scholarly references").i;
+  assert.ok(refs.length >= 8 && refs.every(r => r.length === 3 && (r[2] === "" || /^https?:/.test(r[2]))));
+  for (const id of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(T[id].related.includes("raid-log"), id);
+  assert.match(d.querySelector(".topic-head .tab").textContent, /PM Tools › RAID/);
+  assert.deepEqual(errors, []);
 });

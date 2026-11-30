@@ -2,10 +2,17 @@
 /* ---------- Views ---------- */
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
-const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),raid:tr("Risks, assumptions, issues, dependencies"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
+const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),tools:tr("Logs and registers for running a project"),raid:tr("Risks, assumptions, issues, dependencies"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
+const topicIds=gid=>Object.keys(TOPICS).filter(k=>TOPICS[k].group===gid);
+const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div>`;
+function homeCard(g){
+  const own=topicIds(g.id),subs=GROUPS.filter(x=>x.parent===g.id);
+  const total=own.length+subs.reduce((n,s)=>n+topicIds(s.id).length,0);
+  return `<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${total}</b></h2>${own.length?homeTiles(own):""}${subs.map(s=>`<div class="subcard" style="--gc:var(--c-${s.id})"><p class="sub-h">${icon(s.id)}${esc(s.name)}<small>${esc(GTAG[s.id]||"")}</small></p>${homeTiles(topicIds(s.id))}</div>`).join("")}</section>`;
+}
 function renderHome(){
   main.innerHTML = `<div class="wrap home">
-  <div class="index">${GROUPS.map(g=>{const ids=Object.keys(TOPICS).filter(k=>TOPICS[k].group===g.id);return `<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${ids.length}</b></h2><div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div></section>`;}).join("")}</div>
+  <div class="index">${topGroups().map(homeCard).join("")}</div>
   <p class="foot">${tr("PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.")}</p>
   </div>`;
 }
@@ -24,7 +31,7 @@ function renderTopic(id){
   const prev=peers[pi-1],next=peers[pi+1];
   const hue=t.bp?`--gc:${t.bp.hue};`:`--gc:var(--c-${t.group});`;
   main.innerHTML = `<article class="topic wrap" style="${hue}">
-    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(GN[t.group])}</span><h1>${esc(t.title)}</h1><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
+    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(groupPath(t.group))}</span><h1>${esc(t.title)}</h1><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
     <nav class="toc" aria-label="${tr("On this page")}"></nav>
     ${t.sections.map(sec).join("")}
     ${rel.length?`<section class="block related-block"><h2>${tr("Related topics")}</h2><div class="related">${rel.map(r=>`<a href="#${r}">${esc(TOPICS[r].title)}</a>`).join("")}</div></section>`:""}
@@ -108,7 +115,7 @@ function renderSearch(q){
   const hits=searchIndex().map(o=>{const tl=o.text.toLowerCase();const i=tl.indexOf(ql);if(i<0)return null;let n=0,p=tl.indexOf(ql);while(p>=0){n++;p=tl.indexOf(ql,p+ql.length);}const titleHit=o.t.title.toLowerCase().includes(ql);return {o,i,score:n+(titleHit?50:0)};}).filter(Boolean).sort((a,b)=>b.score-a.score);
   const snip=(text,i)=>{const s=Math.max(0,i-70),e=Math.min(text.length,i+q.length+90);const before=esc(text.slice(s,i)),hit=esc(text.slice(i,i+q.length)),after=esc(text.slice(i+q.length,e));return (s>0?"…":"")+before+"<mark>"+hit+"</mark>"+after+(e<text.length?"…":"");};
   main.innerHTML=`<div class="wrap"><h1 class="page-title">${tr("Results for “{q}”",{q:esc(q)})}</h1><p class="sec-sub">${tr(hits.length===1?"{n} topic found.":"{n} topics found.",{n:hits.length})}</p>${
-    hits.length?`<ul class="results">${hits.map(h=>`<li><a href="#${h.o.id}">${esc(h.o.t.title)}</a> <span class="chip">${esc(GN[h.o.t.group])}</span><p>${snip(h.o.text,h.i)}</p></li>`).join("")}</ul>`
+    hits.length?`<ul class="results">${hits.map(h=>`<li><a href="#${h.o.id}">${esc(h.o.t.title)}</a> <span class="chip">${esc(groupPath(h.o.t.group))}</span><p>${snip(h.o.text,h.i)}</p></li>`).join("")}</ul>`
     :`<div class="empty">${tr("No topic mentions “{q}”. Try a shorter word, such as “risk”, “sprint” or “board”.",{q:esc(q)})}</div>`}</div>`;
 }
 const qIn=$("#q");

@@ -1170,7 +1170,7 @@ Object.assign(ZH_TOPICS,{
 },
 "raci": {
 "group": "people",
-"title": "RACI 分析",
+"title": "RACI 矩阵",
 "tagline": "谁做什么：用一张矩阵厘清每项活动的归属。",
 "sections": [
 {
@@ -1358,7 +1358,7 @@ Object.assign(ZH_TOPICS,{
 },
 "rapid": {
 "group": "people",
-"title": "RAPID 分析",
+"title": "RAPID 矩阵",
 "tagline": "决策如何做出：谁建议、谁同意、谁决定。",
 "sections": [
 {
@@ -6847,6 +6847,494 @@ Object.assign(ZH_TOPICS,{
 "raci",
 "risk",
 "pmo-governance"
+]
+},
+"raid-log": {
+"group": "raid",
+"title": "RAID 日志",
+"tagline": "一份共享的、有人负责且定期评审的清单，集中记录项目的风险、假设、问题项和依赖。",
+"sections": [
+{
+"t": "p",
+"x": "RAID 日志是一份共享清单，项目在其中记录风险（Risks）、假设（Assumptions）、问题项（Issues）和依赖（Dependencies），每一条都有责任人、评级和下一步行动。这一缩写为从业者和专业机构所使用；例如，APM 的能力框架要求从业者确定适用的风险、假设、问题项和依赖（“RAIDs”），APM 的保证工具包也把持续维护的 RAID 日志列为标准项。有些指南把 D 理解为决策（Decisions）而不是依赖（Dependencies），不同组织对这一缩写末尾字母的理解也不尽相同；我们没有找到定义这些变体的权威标准，因此请把它们视为各组织自己的惯例。RAID 日志与分开的登记册（例如 PMBOK 的风险登记册、问题日志和假设日志，或 PRINCE2 的风险登记册和问题登记册）的区别主要在于呈现方式：内容相近，但一份清单意味着一次评审、一次与责任人的沟通，以及一个能看清四类条目如何相互影响的地方。该日志是指导层面的惯例，在大多数标准中并不是强制要求的工件，因此其价值取决于运作得好不好。"
+},
+{
+"t": "list",
+"h": "为什么要维护 RAID 日志",
+"i": [
+[
+"一个看清不确定性和问题的地方",
+"风险、假设、问题项和依赖都是项目无法控制或尚不了解的情况；英国政府职能标准 GovS 002 把风险和问题项放在一起处理，要求每一项都被识别、指定责任人并得到评估。"
+],
+[
+"责任清晰",
+"GovS 002（第 7.6 节）要求每个风险和问题项都有责任人，并指出责任人无法解决的事项应升级上报或重新分配；SAFe 的 ROAM 技术同样要求已认领的风险有明确的责任人。"
+],
+[
+"从假设中获得早期预警",
+"Olsson 和 Spjelkavik（2014）认为，项目假设应作为风险管理的基线，因为一个即将不再成立的假设就是早期预警信号；英国 Teal Book 补充说，重要的假设应当作为风险来处理。"
+],
+[
+"风险会变成问题项",
+"Teal Book 指出，已经发生的风险就成为问题项，必须按问题项来管理，所以把两者放在同一份日志中，可以让转换过程清晰可见，避免已关闭的风险悄悄消失。"
+],
+[
+"治理、状态报告和升级上报",
+"GovS 002 要求设定无需升级上报的容差，NAO 的项目集评审框架则询问关键风险是否有责任人、管理计划和升级上报标准；日志为状态报告和指导小组提供了具体的评审对象。"
+],
+[
+"依赖很容易被忽略",
+"Stray、Moe 和 Aasheim（2019）在一项大规模敏捷团队的案例研究中发现，处理依赖需要多种协调实践的组合，包括同步类工件，因此一份可见的依赖清单是这一组合中成本很低的一环。"
+],
+[
+"审计轨迹和经验教训",
+"Teal Book 把已关闭的风险保留在登记册中，并记录关闭的时间、原因和关闭人；APM 的能力框架要求记录问题项及其解决情况，以便为今后的计划提供参考；Kotnour（2000）在一项调查中发现，学习实践与项目知识和绩效相关。"
+]
+]
+},
+{
+"t": "table",
+"h": "日志里记录什么",
+"head": [
+"要素",
+"记录内容",
+"典型字段",
+"评审触发条件"
+],
+"rows": [
+[
+"风险",
+"尚未发生的不确定事件，一旦发生就会影响目标；APM 术语表把风险登记册定义为已识别风险事件及其计划应对措施的清单。",
+"ID、按“原因—事件—影响”形式写的描述、责任人、概率、影响、临近度、应对措施和行动、剩余评级、状态、提出日期",
+"每次例行评审、范围或计划发生变化、触发事件出现，或评级超出容差时"
+],
+[
+"假设",
+"在没有充分证据的情况下为了做计划而视为真实的陈述；Teal Book 指出，每条假设都要记录描述以及假设不成立时的影响。",
+"ID、陈述、依据或来源、假设不成立时的影响、责任人、验证方法、验证日期、状态",
+"每次计划更新时和决策关口之前，或验证日期一过、出现新证据时"
+],
+[
+"问题项",
+"已经发生、需要立即管理的事件；在 PRINCE2 7 中，问题实践涵盖任何可能影响项目的事项，只有当问题项被确认会导致变更时，它才会变成变更。",
+"ID、描述、提出日期、提出人、责任人、严重程度或优先级、行动、到期日、升级上报级别、状态、解决方案",
+"每次评审时、行动逾期时，或问题项超出责任人的容差时"
+],
+[
+"依赖",
+"与他人提供或需要项目提供的可交付成果、决策或工作之间的联系；GovS 002 要求在计划中识别相互依赖关系。",
+"ID、描述、提供方、接收方、需求日期、状态、责任人、联系人、延迟时的影响",
+"计划变化时、关口之前，以及需求日期进入一个评审周期之内时"
+]
+]
+},
+{
+"t": "steps",
+"h": "如何建立一份日志",
+"i": [
+[
+"确定格式和责任人",
+"选择团队真正会打开的最简单的共享格式（电子表格、维基页面或跟踪工具），并指定一个人（通常是项目经理）负责保持整洁，而各条目的责任人负责保持自己的条目是最新的。"
+],
+[
+"统一量表和定义",
+"明确风险、问题项、假设和依赖分别指什么，统一概率和影响的量表、临近度的表达方式以及怎样才算高，使评级对每个人都含义一致。"
+],
+[
+"用现有材料作为起点",
+"从商业论证、启动会、风险研讨会和计划中导入最初的条目，这些材料本应已包含假设、约束、关键路径和依赖（GovS 002，7.2.4）。"
+],
+[
+"为每个条目指定责任人和日期",
+"按照 GovS 002，每个风险和问题项都要有指定的责任人；再为每个条目加上下一步行动日期，避免任何条目只是一条被动的记录。"
+],
+[
+"把条目写得可以付诸行动",
+"把风险描述为原因、事件和影响（APM 知识体系草案把原因、风险事件和影响区分开来），并把假设写成可以检验的形式，同时注明验证日期。"
+],
+[
+"与计划和状态报告相连",
+"把条目与其影响的工作或里程碑关联起来，并把评级最高的条目纳入状态报告和红黄绿状态（RAG），使日志成为报告的一部分，而不是一份旁置的文件。"
+],
+[
+"确定评审节奏和升级上报阈值",
+"约定日志多久评审一次，以及达到什么评级或超出什么容差就触发升级上报，正如 GovS 002 要求设定无需升级上报的容差。"
+],
+[
+"关闭、归档并汇入经验教训",
+"关闭条目时记录日期和原因，而不是删除它们；保留这些条目作为审计轨迹，并在阶段结束和项目收尾时把已关闭的条目用于经验教训日志或报告。"
+]
+]
+},
+{
+"t": "table",
+"h": "条目示例",
+"head": [
+"ID",
+"类型",
+"条目",
+"责任人",
+"评级",
+"下一步行动"
+],
+"rows": [
+[
+"R1",
+"风险",
+"由于供应商的数据导出工具尚未在 Fjordbank 的数据量下测试过，工单历史迁移可能在夜间切换时失败，导致最多三天的事件记录丢失。",
+"迁移负责人",
+"P：中，I：高（高）",
+"在 3 月 14 日前进行一次全量彩排并报告耗时"
+],
+[
+"R2",
+"风险",
+"由于关键的服务台坐席还要参与年终处理，培训出勤率可能降到 80% 以下，从而推迟上线准备。",
+"服务台经理",
+"P：高，I：中（高）",
+"周五前与运营部门商定一份受保护的培训日历"
+],
+[
+"A1",
+"假设",
+"供应商的标准单点登录连接器无需定制开发即可与 Fjordbank 的身份提供方配合使用。",
+"解决方案架构师",
+"假设不成立时的影响：高",
+"在 2 月 28 日前于沙箱环境中验证"
+],
+[
+"A2",
+"假设",
+"约 20% 的历史工单可以归档，而不必迁移。",
+"数据分析师",
+"假设不成立时的影响：中",
+"在 3 月 7 日前与合规部门确认保留规则"
+],
+[
+"I1",
+"问题项",
+"证书过期后，测试环境已经四天无法使用，阻碍了集成测试。",
+"基础设施负责人",
+"严重程度：高",
+"今天重新签发证书；若周四前仍未修复，则升级上报给发起人"
+],
+[
+"I2",
+"问题项",
+"两位团队负责人对升级工单的优先级方案存在分歧，因此无法配置新的工作流。",
+"项目经理",
+"严重程度：中",
+"本周与两位负责人召开决策会议"
+],
+[
+"D1",
+"依赖",
+"在用户验收测试开始之前，身份团队必须为 120 名坐席开通测试账号。",
+"身份团队负责人（提供方）；测试负责人（接收方）",
+"需求日期：4 月 3 日；有风险",
+"提出正式请求并确认交付日期"
+],
+[
+"D2",
+"依赖",
+"5 月的核心银行系统发布冻结限制了集成变更的时间窗口。",
+"发布经理",
+"需求日期：4 月 25 日；进展正常",
+"使切换周末与变更日历保持一致"
+]
+]
+},
+{
+"t": "list",
+"h": "日常运作",
+"i": [
+[
+"让节奏与方法相匹配",
+"在传统项目中每周评审，或在例行项目会议上评审；在 Scrum 中，障碍在每日站会上浮现，Scrum Master 设法排除；在 SAFe 中，风险在 PI 规划时用 ROAM 逐项处理，之后在 ART 同步会上评审。"
+],
+[
+"保持简短和最新",
+"一份有几十条写得好、有人负责的条目的日志，比一份没人看的长清单更有用；删除重复项，合并重叠项，并关闭已完成的条目。"
+],
+[
+"让评级决定关注点",
+"把评审时间花在评级最高和已逾期的条目上，而不是逐行阅读，并在证据变化时重新评级。"
+],
+[
+"约定谁可以添加和关闭",
+"团队中的任何人都应能添加条目，但应由责任人提出关闭，并由项目经理或评审论坛确认，这样条目就不会被悄悄关闭。"
+],
+[
+"与红黄绿状态（RAG）关联",
+"用日志来支持状态颜色的判断：新出现的高评级风险或逾期的关键依赖，应当体现在报告中，而不只是在日志里。"
+],
+[
+"使用清晰的升级上报路径",
+"事先说明什么事项交给谁：超出责任人容差或无法解决的事项交给发起人或指导小组，正如 GovS 002 所述。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"为每个条目指定一位责任人和一个日期",
+"GovS 002 要求风险和问题项有责任人，而没有责任人的条目不太可能得到处理。"
+],
+[
+"把风险写成原因、事件和影响",
+"APM 知识体系草案建议把原因、风险事件和影响区分开来，因为这样便于后续分析。"
+],
+[
+"检验假设，并把它们当作风险来跟踪",
+"Olsson 和 Spjelkavik（2014）与 Teal Book 都把未经验证的假设视为风险来源和早期预警。"
+],
+[
+"把日志与管理层的实际关注结合起来",
+"Thamhain（2013）在一项实地研究中发现，近一半的意外情况在影响绩效之前没有被发现，所以日志必须由团队交流和管理层干预来充实。"
+],
+[
+"保留已关闭的条目并从中学习",
+"Teal Book 保留已关闭的风险以及原因和日期，NAO 框架则询问项目集是否从以往经验中学习。"
+]
+],
+"donts": [
+[
+"不要把日志当作一次性的启动会练习",
+"Teal Book 指出登记册应持续更新；过时的日志会带来虚假的安心感。"
+],
+[
+"不要以为有了登记册就等于有了风险管理",
+"NAO 2015 年关于服务转型的简报指出，为失败做计划不只是制作风险登记册和跟踪缓解措施。"
+],
+[
+"不要把一份标准的假设清单照搬到计划里",
+"一位从业者评论员（Andy Jordan，为 projectmanagement.com 撰稿）认为，在计划中罗列标准假设并不是假设管理；每一条都要检验。"
+],
+[
+"不要把风险和问题项混为一谈",
+"PMI 的指南把风险登记册（不确定的未来事件）与问题日志（已经发生的事件）分开，因为风险是被缓解的，而问题项是被解决的。"
+],
+[
+"不要让它变成追责清单",
+"这是从实践中得出的判断，而不是有文献支持的发现：如果人们害怕被点名，就不会上报；Taylor（2006）发现实践是务实且经过协商的，而不是纯粹形式化的。"
+]
+]
+},
+{
+"t": "list",
+"h": "格式和工具",
+"i": [
+[
+"电子表格",
+"最常见的起点：一个标签页或带类型列的筛选表，便于共享和评级，但版本控制和访问权限要靠纪律来保证。"
+],
+[
+"共享维基或 Confluence 页面",
+"维基或 Confluence 类页面（Confluence 是厂商产品）便于查看和评论，但在筛选和报告方面较弱。"
+],
+[
+"跟踪工具或工作管理工具",
+"Jira、Azure DevOps、Smartsheet 和 Microsoft Planner（均为厂商产品）可以把条目作为工作项或行来保存，带有责任人、日期和状态，使日志与交付工作放在一起。"
+],
+[
+"PPM 工具",
+"项目组合与项目管理套件通常提供带仪表盘和汇总功能的风险与问题模块，适合需要跨多个项目汇报的项目集。"
+],
+[
+"墙上的看板",
+"实体看板，例如 SAFe PI 规划中的 ROAM 看板，适合短时间、同地办公的研讨会，但需要转录才能用于审计。"
+],
+[
+"厂商中立的建议",
+"选择人们已经在用的格式，只保留一份主副本，在各项目中使用相同的字段以便汇总报告，并避免使用没人填写的、由工具驱动的字段。"
+]
+]
+},
+{
+"t": "list",
+"h": "在不同框架中",
+"i": [
+[
+"PMBOK / PMI",
+"风险登记册、问题日志、假设日志和经验教训登记册是各自独立的项目文件，在监控过程中更新；PMI 术语库定义了问题日志和假设日志。"
+],
+[
+"PRINCE2",
+"风险登记册和问题登记册与每日日志、经验教训日志一起，构成 PRINCE2 7 所称的项目日志，问题实践涵盖任何可能影响项目的事项。"
+],
+[
+"Scrum",
+"Scrum 指南中没有 RAID 日志；障碍在每日站会上浮现，由 Scrum Master 促成其排除，团队通常会在看板上保留一份障碍清单或一个风险列。"
+],
+[
+"SAFe（ROAM）",
+"在 PI 规划中提出的风险被归类为已解决、已认领、已接受或已缓解，由发布火车工程师维护 ART 风险，并在执行期间评审 ROAM 看板。"
+],
+[
+"看板",
+"阻塞项显示在看板上，依赖则通过标记或关联的卡片变得可见；没有规定的日志，所以团队在需要时会增加一份轻量的风险清单。"
+],
+[
+"瀑布式",
+"日志是核心的控制文件：在启动阶段建立，在每次状态会议和阶段关口时评审，并在收尾时连同经验教训一起归档。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "关于登记册的指导材料有充分的依据：GovS 002 和 Teal Book（英国政府）、APM 资料、PMI 术语库、Scrum 指南和 SAFe 页面对风险、问题项、假设、升级上报和评审的描述是一致的。而合并形式的 RAID 日志本身标准化程度很低：我们在 APM 资料以及许多厂商和地方政府的指南中找到了这一缩写，但没有找到定义它或其变体的标准，其中“决策”这一变体来自厂商和从业者的指南。关于维护 RAID 日志能改善成果的实证证据很少；下面列出的论文研究的是风险管理实践、风险登记册、假设、依赖和学习，而不是 RAID 日志本身，并且有几项样本较小或受特定情境限制（例如十位英国项目经理，或以色列的软件公司）。我们无法打开或完整阅读几个页面：Sage 期刊页面（Thamhain 2013、Taylor 2006）、雷丁大学知识库、夏威夷大学 ScholarSpace 页面、ISO 31000 和 Atlassian 页面正文，以及 NAO 和 APM 的 PDF；对这些内容，我们依据的是搜索结果列表，因此细节仅限于标题、作者、年份、出版载体和所述的那一个要点。PRINCE2 7 的登记册具体结构取自二手的学习指南以及 PeopleCert 的公开新闻页面，所以请核对官方手册。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Government Functional Standard GovS 002: Project delivery",
+"英国政府标准：责任人、按影响、可能性和临近度进行评估、容差与升级上报、计划中的假设和依赖（第 7.1、7.2.4、7.6 节）。",
+"https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/"
+],
+[
+"Teal Book, Chapter 20: Risk management",
+"英国政府项目交付指南：风险登记册内容、作为风险处理的假设、容差与升级上报、保留在登记册中的已关闭风险。",
+"https://projectdelivery.gov.uk/teal-book/home/part-e-planning-and-control/chapter-20-risk-management/"
+],
+[
+"PRINCE2 7 Issues: not every issue equals a change",
+"PeopleCert（PRINCE2 的所有者）关于 PRINCE2 7 问题实践的新闻页面。",
+"https://www.peoplecert.org/news-and-announcements/prince2-7-issues"
+],
+[
+"PMI Lexicon of Project Management Terms",
+"PMI 对问题日志和假设日志的定义。",
+"https://www.pmi.org/-/media/pmi/documents/registered/pdf/pmbok-standards/pmi-lexicon-pm-terms.pdf?rev=447328d841c249af985d14177ddd5f95"
+],
+[
+"APM glossary of project management terms",
+"英国项目管理协会（Association for Project Management）对风险登记册、依赖和相互依赖的定义。",
+"https://www.apm.org.uk/resources/glossary/"
+],
+[
+"APM Assurance assessment toolkit (white paper, 2012)",
+"APM 白皮书，把持续维护的 RAID（风险、假设、问题项、依赖）日志列为标准的保证项。",
+"https://www.apm.org.uk/media/qejjzb50/assurance-assessment-toolkit.pdf"
+],
+[
+"Framework to review programmes",
+"英国国家审计署关于风险责任、升级上报标准和经验教训的审计问题。",
+"https://www.nao.org.uk/wp-content/uploads/2017/09/Framework-to-review-programme.pdf"
+],
+[
+"ISO 31000:2018 Risk management: Guidelines",
+"国际标准（是指南，而非要求），涵盖风险的识别、分析、评价、应对、监控和沟通。",
+"https://www.iso.org/standard/31000"
+],
+[
+"The Scrum Guide",
+"Schwaber 和 Sutherland，scrumguides.org：每日站会识别障碍，Scrum Master 促成其排除（2020 年版）。",
+"https://scrumguides.org/scrum-guide.html"
+],
+[
+"SAFe PI Planning",
+"Scaled Agile Framework 关于 PI 规划的页面，其中用 ROAM 逐项处理 ART 风险。",
+"https://framework.scaledagile.com/pi-planning"
+],
+[
+"RAID Log Explained: How to Keep Projects on Track (vendor)",
+"Atlassian，一家工具厂商：RAID 日志指南（厂商材料；我们无法阅读页面正文，因此仅作为工具参考列出）。",
+"https://www.atlassian.com/agile/project-management/raid-log"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"The Effectiveness of Risk Management: An Analysis of Project Risk Planning Across Industries and Countries",
+"Zwikael 和 Ahn（2011）。Risk Analysis，31(1)，25-37。对新西兰、以色列和日本 701 名项目经理的调查发现，风险管理能减轻风险对项目成功的损害，而且即使是适度的风险规划也能抵消其中的大部分；数据为自我报告的调查数据。",
+"https://doi.org/10.1111/j.1539-6924.2010.01470.x"
+],
+[
+"Use and benefits of tools for project risk management",
+"Raz 和 Michael（2001）。International Journal of Project Management，19(1)，9-17。对软件和高科技项目经理的问卷调查，涉及使用了哪些风险工具以及这些工具与更好的项目管理之间的关联；我们只看到了摘要，且样本仅来自一个国家的一个行业。",
+"https://iaorifors.com/paper/32773"
+],
+[
+"The use of risk registers by project managers",
+"Saffin 和 Laryea（2012）。第 4 届西非建筑环境研究（WABER）会议，阿布贾。对十位英国项目经理的访谈发现，大多数人认为风险登记册对其风险管理必不可少；这是一篇小型的定性会议论文。",
+""
+],
+[
+"Managing Risks in Complex Projects",
+"Thamhain（2013）。Project Management Journal，44(2)。对 17 家高科技公司 35 个大型产品开发项目的实地研究发现，近一半的意外情况在影响绩效之前没有被发现，而且除了简单的工具之外，管理层干预也很重要；细节仅来自搜索列表。",
+"https://journals.sagepub.com/doi/10.1002/pmj.21325"
+],
+[
+"Risk Management and Problem Resolution Strategies for IT Projects: Prescription and Practice",
+"Taylor（2006）。Project Management Journal，37(5)。对 25 位经验丰富的香港项目经理的探索性研究发现，实践是务实的，且与正式的规定不同；样本量小，且为供应商一方的 IT 项目。",
+"https://journals.sagepub.com/doi/10.1177/875697280603700506"
+],
+[
+"Assumption surfacing and monitoring as a tool in project risk management",
+"Olsson 和 Spjelkavik（2014）。International Journal of Project Organisation and Management，6(1/2)，179-196。两个案例研究（一个铁路项目和一个医院项目）认为假设应当成为风险管理的基线；仅有两个案例。",
+"https://ideas.repec.org/a/ids/ijpoma/v6y2014i1-2p179-196.html"
+],
+[
+"Dependency Management in Large-Scale Agile: A Case Study of DevOps Teams",
+"Stray、Moe 和 Aasheim（2019）。第 52 届夏威夷系统科学国际会议（HICSS）。观察了 38 次会议，并访谈了五个 DevOps 团队和两个支持团队的成员，识别出 20 种处理依赖的协调机制；仅为单一案例。",
+"https://scholarspace.manoa.hawaii.edu/handle/10125/60137"
+],
+[
+"Organizational learning practices in the project management environment",
+"Kotnour（2000）。International Journal of Quality & Reliability Management，17(4/5)，393-406。对项目经理的调查支持了从学习实践到项目知识再到项目绩效的关联；与从已关闭的日志条目中汲取经验教训相关。",
+"https://doi.org/10.1108/02656710010298418"
+],
+[
+"Managing Dependencies in Large-Scale Agile",
+"Vedal、Stray、Berntzen 和 Moe（2021）。Lecture Notes in Business Information Processing（XP 2021 研讨会）。对一个远程的大规模敏捷项目进行访谈和观察的案例研究，识别出 22 种处理依赖的协调机制；这是新冠疫情期间远程环境下的单一案例，因此推广性有限。",
+"https://doi.org/10.1007/978-3-030-88583-0_6"
+],
+[
+"Coordination Strategies: Managing Inter-team Coordination Challenges in Large-Scale Agile",
+"Berntzen、Stray 和 Moe（2021）。Lecture Notes in Business Information Processing（XP 2021）。对一个 16 个团队的项目集进行的案例研究，提出组合的协调机制可形成应对依赖等跨团队问题的策略；仅基于一个项目集，且我们只阅读了搜索结果摘要。",
+"https://doi.org/10.1007/978-3-030-78098-2_9"
+],
+[
+"The performance effects of optimistic and pessimistic project status reporting behavior",
+"Kaufmann 和 Kock（2023）。International Journal of Project Management。考察乐观与悲观的状态报告行为与项目绩效之间的关系，与风险和问题日志如何向上汇报相关；我们只看到了搜索摘要和引文元数据，没有看到全文。",
+"https://doi.org/10.1016/j.ijproman.2023.102514"
+],
+[
+"Civil works megaprojects: Cognitive biases and lessons for effective risk mitigation",
+"Dulin、Bredikhin、Bridges、Williams、Keisler、Russo 和 Linkov（2025）。Project Leadership and Society。对超大型项目风险登记册的分析，报告称过于乐观的可能性估计会降低缓解措施的有效性；仅限于美国的土木工程超大型项目，且数字仅来自搜索摘要。",
+"https://doi.org/10.1016/j.plas.2025.100198"
+],
+[
+"Assumptions and their management in software development: A systematic mapping study",
+"Yang、Liang 和 Avgeriou（2018）。Information and Software Technology。梳理了关于假设及其管理的研究，包括益处和挑战；范围限于软件开发而非一般项目，且我们没有打开这篇论文。",
+"https://doi.org/10.1016/j.infsof.2017.10.003"
+],
+[
+"Projects' issue management",
+"Mossalam（2018）。HBRC Journal。提出了一个带状态标签的问题处理流程（识别、评估、排序、升级上报、关闭）；面向建筑行业，是单一作者的概念性论文，且我们只看到了搜索摘要和 Crossref 元数据。",
+"https://doi.org/10.1016/j.hbrcj.2017.12.001"
+]
+]
+}
+],
+"related": [
+"risk",
+"assumptions",
+"issues",
+"dependencies",
+"raid-map",
+"pmbok",
+"prince2",
+"scrum",
+"safe"
 ]
 }
 });
