@@ -97,34 +97,6 @@ sections:[
 ["Inside Day 1 (SHRM People Strategy Journal)","How Amazon uses agile team structures.","https://www.shrm.org/executive-network/insights/people-strategy/inside-day-1-how-amazon-uses-agile-team-structures-adaptive-practices-to-innovate-behalf-customers"]]}
 ],related:["rapid","scrum","business-justification"]},
 
-"bp-deloitte":{group:"bestpractices",title:"Deloitte",tagline:"Pick agile, traditional or hybrid by outcome, then assure and report on delivery.",
-bp:{hue:"#5B8C00",mark:"D",headline:"Match the method to the outcome",fw:{"Scrum / Agile":1,"SAFe / scaling":1,"Stage-gate / predictive":1,"Hybrid":2}},
-sections:[
-{t:"p",x:"Deloitte’s public guidance does not promote a single method. It supports agile, traditional and hybrid programmes and says the approach should be chosen from the outcomes and benefits sought. Its material covers programme management, a PMO approach, assurance of agile programmes, and agile transformation at scale."},
-{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Deloitte describes it","Evidence"],rows:[
-["Hybrid","Choose agile, waterfall or a mix based on desired outcomes and benefits.","Deloitte UK guidance on assuring agile programmes"],
-["Traditional / predictive","Status reporting such as red-amber-green is the main way to show control.","Deloitte US paper on agile and portfolio management"],
-["Agile","Results management still checks intended outcomes; assurance is adapted to agile cadences.","Deloitte US and UK papers"],
-["Scaled agile","Agile and DevOps transformation services, including large and complex change.","Deloitte service pages"],
-["PMO","Programme managers and a PMO approach support whichever method is chosen.","Deloitte Netherlands programme delivery page"]]},
-{t:"list",h:"Project management practices",i:[
-["Outcome-led method choice","State the benefits first, then choose how to deliver."],
-["Results management","Check benefits and outcomes regularly, whatever the method."],
-["Independent assurance","Review business case, plans, risks and readiness, adapted for agile work."],
-["PMO as support","Provide planning discipline and reporting without needless paperwork."],
-["Simple status","Use plain signals backed by evidence."]]},
-{t:"steps",h:"What a project manager can copy",i:[
-["Write the benefits","Name the outcomes and how they will be measured."],
-["Assess uncertainty","Stable scope favours predictive; changing scope favours agile."],
-["Combine as needed","Use different methods for different parts of the work."],
-["Plan assurance","Schedule checks on delivery and benefits at intervals."]]},
-{t:"note",h:"How this was built",x:"We found no single named Deloitte method, so this page summarizes themes from several public papers and service pages. It is not a framework to certify against."},
-{t:"links",h:"Sources",i:[
-["Assuring agile programmes and projects (UK)","Guidance on assurance when using agile.","https://www2.deloitte.com/content/dam/Deloitte/cz/Documents/risk/deloitte-uk-assuring-agile-programmes-and-projects.pdf"],
-["Agile and project portfolio management (US)","Reporting and results management.","https://www.deloitte.com/content/dam/Deloitte/us/Documents/technology/us-cons-agile-and-project-portfolio-management.pdf"],
-["Programme delivery (Netherlands)","Agile, traditional and hybrid programmes.","https://www2.deloitte.com/nl/nl/pages/human-capital/solutions/program-delivery.html"]]}
-],related:["pmbok","prince2","pmo-governance","business-justification"]},
-
 "bp-adobe":{group:"bestpractices",title:"Adobe",tagline:"Presents Scrum, SAFe and Kanban as options, supported by its Workfront tool.",
 bp:{logo:"adobe",hue:"#C4262E",mark:"Ad",headline:"Frameworks as options, one system of work",fw:{"Scrum / Agile":1,"SAFe / scaling":1,"Kanban / flow":1,"Hybrid":1}},
 sections:[
@@ -225,31 +197,7 @@ sections:[
 ["Agile in a Waterfall World (NASA, 2024)","Agile software within the life cycle.","https://ntrs.nasa.gov/api/citations/20240002144/downloads/Agile_in_a_Waterfall_World_v005_2024_02_22.pdf"],
 ["NASA Project Management Handbook","Guidance on project management.","https://ntrs.nasa.gov/api/citations/20220009501/downloads/PM%20Handbook_June%202024.pdf"],
 ["Lessons Learned Information System","Public lessons database.","https://llis.nasa.gov/"]]}
-],related:["prince2","pmbok","risk","pmo-governance"]},
-
-"bp-capgemini":{group:"bestpractices",title:"Capgemini",tagline:"Align stakeholders in workshops, then deliver in agile product-aligned pods.",
-bp:{hue:"#0A8FB5",mark:"Cg",headline:"Align first, then deliver in pods",fw:{"Scrum / Agile":2,"DevOps / SRE":2}},
-sections:[
-{t:"p",x:"Capgemini describes two complementary offerings. The Accelerated Solutions Environment (ASE) is a facilitation practice that aligns stakeholders through events such as the DesignShop. The Accelerated Delivery Center (ADC) is its agile delivery model, with cross-functional product-aligned teams (PODs) and CI/CD tooling. We found no source tying either to a named framework such as SAFe."},
-{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Capgemini uses it","Evidence"],rows:[
-["Agile","Product-aligned cross-functional PODs deliver in the Accelerated Delivery Center.","Capgemini expert perspective"],
-["DevOps","A shared team supplies project management and CI/CD platform support to the PODs.","Capgemini expert perspective"],
-["Stakeholder alignment","DesignShops and Discovery Days align stakeholders before and during delivery.","Capgemini ASE pages"]]},
-{t:"list",h:"Project management practices",i:[
-["DesignShop","A multi-day facilitated event to align large groups on direction."],
-["Discovery Day","A short session for a small decision-making group."],
-["Product-aligned PODs","Teams organized around a product rather than a project."],
-["Shared horizontal team","Project management and platform support shared across PODs."],
-["Delivery measures","Case studies cite shorter time to market and fewer defects; these are self-reported."]]},
-{t:"steps",h:"What a project manager can copy",i:[
-["Align before building","Hold a workshop with deciders and affected people."],
-["Form product teams","Group people by product, not by function."],
-["Share the platform work","One small team handles tooling and coordination."]]},
-{t:"note",h:"Caution",x:"Sources are Capgemini web pages and client case summaries, so figures are self-reported and unverified."},
-{t:"links",h:"Sources",i:[
-["Accelerated Solutions Environment","DesignShops and Discovery Days.","https://www.capgemini.com/in-en/solutions/accelerated-solution-environment/"],
-["Increasing velocity with the Accelerated Delivery Center","Delivery model.","https://www.capgemini.com/ca-en/insights/expert-perspectives/increasing-velocity-with-the-accelerated-delivery-center/"]]}
-],related:["scrum","safe","strategic-cascade"]}
+],related:["prince2","pmbok","risk","pmo-governance"]}
 });
 
 /* ---------- Added organizations ---------- */
@@ -362,9 +310,6 @@ const BP_EXTRA={
 "bp-amazon":{strat:[["Organize by ownership, not by project","Small teams own a service over time."],["Start from the customer announcement","Working backwards before building."],["Match decision depth to reversibility","Fast for reversible, careful for irreversible."],["Build it, run it","Teams operate what they launch."]],
  dos:[["Name a single owner","One leader whose focus is the goal."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
  donts:[["Copy the model wholesale","AWS says it may not suit every unit."],["Build before the announcement reads well","The idea may not be ready."],["Rush irreversible decisions","Slow down when you can’t undo."],["Assume Amazon uses PMBOK or Scrum","No public evidence either way."]]},
-"bp-deloitte":{strat:[["Choose the method by outcome","Benefits first, method second."],["Assure, not only report","Independent checks on plans, risks and readiness."],["Let the PMO support","Planning discipline without paperwork."],["Mix methods where parts differ","Hybrid is a deliberate choice."]],
- dos:[["State the benefits first","Write how they will be measured."],["Adapt assurance for agile work","Check outcomes, not just documents."],["Check outcomes regularly","Whatever the method."],["Combine methods where work differs","Predictive for stable parts, agile for uncertain ones."]],
- donts:[["Pick agile or waterfall by preference","Let the outcome decide."],["Rely on status colours without evidence","Back them with data."],["Let the PMO become paperwork","It should support delivery."],["Treat this as a certifiable framework","It is a set of themes."]]},
 "bp-adobe":{strat:[["Let teams choose the method","Standardize reporting, not practice."],["Scale only when needed","Add program layers late."],["One system of work","Capture intake, resourcing and tracking together."]],
  dos:[["Separate method from reporting","Common measures over diverse methods."],["Add scaling layers late","When coordination is the bottleneck."],["Capture all work in one intake","Avoid hidden demand."],["Show capacity next to demand","Spot overload early."]],
  donts:[["Adopt SAFe because it’s popular","Adobe says smaller teams may prefer lighter options."],["Force one method on every team","Teams differ."],["Trust vendor figures unchecked","They come from marketing."],["Assume Adobe’s internal practice from product pages","It isn’t documented."]]},
@@ -376,13 +321,145 @@ const BP_EXTRA={
  donts:[["Plan features without the user outcome","You risk building the wrong thing."],["Present slides instead of working software","Show real use."],["Assume IBM’s internal PMO practice","Not documented in our sources."],["Adopt SAFe tooling before the need","Keep it light."]]},
 "bp-nasa":{strat:[["Gate the life cycle","Key Decision Points with decision authorities."],["Tailor with approval","Requirements flex formally, not informally."],["Allow agile inside the gates","Software teams still produce required outputs."],["Manage risk continuously","Not only at the start."]],
  dos:[["Define decision criteria in advance","Reviews then decide on evidence."],["Tailor formally and get approval","Document what changed."],["Produce required outputs even when using agile","Reviews depend on them."],["Capture lessons learned","Publish them for reuse."]],
- donts:[["Skip reviews without approval","Only the decision authority can approve it."],["Treat risk as a one-off exercise","It needs continuous attention."],["Assume a PMBOK mapping","No source confirms it."],["Rely on an expired directive","Check the current revision."]]},
-"bp-capgemini":{strat:[["Align stakeholders first","DesignShops and Discovery Days."],["Product-aligned pods","Teams around a product, not a function."],["A shared platform team","Tooling and coordination shared across pods."]],
- dos:[["Invite the decision makers","Include those affected too."],["Group people by product","Cross-functional pods."],["Share tooling in a small team","Avoid duplication."],["Leave workshops with owners and dates","Turn alignment into action."]],
- donts:[["Treat workshop output as a plan without owners","Alignment isn’t delivery."],["Organize pods by function","It recreates handoffs."],["Quote self-reported metrics as proof","They are unverified."],["Confuse ASE with the delivery model","ASE aligns; ADC delivers."]]}
+ donts:[["Skip reviews without approval","Only the decision authority can approve it."],["Treat risk as a one-off exercise","It needs continuous attention."],["Assume a PMBOK mapping","No source confirms it."],["Rely on an expired directive","Check the current revision."]]}
 };
 Object.entries(BP_EXTRA).forEach(([id,x])=>{
   const secs=TOPICS[id].sections;const at=secs.findIndex(s=>s.t==="steps");
   secs.splice(at,0,{t:"list",h:"Adoption strategy",i:x.strat},{t:"dd",h:"Dos and don’ts",dos:x.dos,donts:x.donts});
 });
 
+/* ---------- Chinese technology companies ---------- */
+Object.assign(TOPICS, {
+
+"bp-tencent":{group:"bestpractices",title:"Tencent",tagline:"Agile tooling built from its own teams, lean flow and internal “horse racing” between teams.",
+bp:{hue:"#1B7FD6",mark:"Tc",headline:"Let teams compete, then scale what wins",fw:{"Scrum / Agile":2,"Kanban / flow":1,"OKRs":1,"DevOps / SRE":2}},
+sections:[
+{t:"p",x:"Tencent’s public material is thinner than that of most Western companies, and much of it is secondary. Three themes recur. Its TAPD platform (Tencent Agile Product Development) packages agile practices its own teams refined. Teams such as WeChat Pay are described as using lean, value-stream and kanban practices with a connected DevOps toolchain. And the “horse racing” mechanism lets several teams pursue the same direction while the market decides which survives."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework or mechanism","How Tencent uses it","Evidence"],rows:[
+["Agile","TAPD is described as an agile R&D platform built from practices Tencent teams refined, covering idea intake to cross-department delivery.","Tencent Cloud material summarized by BestHub (secondary)"],
+["Lean and Kanban","WeChat Pay is reported to use value-stream management, kanban, small batches, automation and transparent metrics.","BestHub summary of a Tencent Cloud Developer article (secondary)"],
+["DevOps","A loosely coupled toolchain links code management and requirement planning; merges can be blocked if a change has no linked requirement.","BestHub summary (secondary)"],
+["OKRs","Reported to be gradually replacing heavy reliance on short-term revenue KPIs in performance management.","Academic paper on Tencent’s reform (secondary)"],
+["Horse racing","Several teams work on the same direction at once; leadership backs the ones the market favours. WeChat grew out of this.","Business press and a London Business School case"]]},
+{t:"list",h:"Project management practices",i:[
+["Internal competition","Parallel teams compete on the same problem, and leaders allocate resources to the winner."],
+["Small, fast iterations","WeChat is described as built by iterating on a solid foundation and adding features progressively."],
+["Requirements linked to code","A change should trace back to an agreed requirement before it merges."],
+["Visible metrics","Teams are reported to share dashboards of OKRs, incidents, capacity and delivery flow."],
+["Value-stream view","Work is managed as a flow from idea to production, with small batches."]]},
+{t:"list",h:"Adoption strategy",i:[
+["Productize the practices","Turn what works inside the company into a shared platform others can use."],
+["Create competition, then consolidate","Let several teams try, then concentrate resources behind the winner."],
+["Automate the guardrails","Use the toolchain to enforce traceability instead of manual checks."],
+["Revisit the model as scale changes","Tencent executives have said silo culture has to change as it moves into AI and big data, and competition is reported to be reduced in places."]]},
+{t:"dd",h:"Dos and don’ts",dos:[
+["Link every change to a requirement","Automated checks make traceability cheap."],
+["Work in small batches","Smaller changes ship and fail faster."],
+["Use competition deliberately","Set clear criteria for what ‘winning’ means before teams start."],
+["Share metrics openly","One dashboard for goals, incidents and flow."]],
+donts:[
+["Run parallel teams without a decision rule","Duplicated effort needs an end point and an arbiter."],
+["Keep silos once teams must collaborate","Tencent reports silo culture is a problem for cross-business work such as AI."],
+["Treat press accounts as Tencent policy","Most sources here are secondary commentary."],
+["Copy horse racing without the resources","It is expensive, and it only suits some contexts."]]},
+{t:"steps",h:"What a project manager can copy",i:[
+["Trace work to requirements","Require a requirement ID on every change."],
+["Show the flow","Put work on a board with limits and a visible value stream."],
+["Run a bounded trial","Where the best approach is unclear, run two small experiments with a stated end date."]]},
+{t:"note",h:"Source quality",x:"We found no official Tencent document describing its project management method. Most evidence is from BestHub summaries of Tencent Cloud articles, news and one case study. Treat it as indicative."},
+{t:"links",h:"Sources",i:[
+["Innovation and agility at Tencent’s WeChat (London Business School)","Case study.","https://www.london.edu/faculty-and-research/academic-research/i/innovation-and-agility-at-tencents-wechat"],
+["WeChat Pay’s lean development practices","Summary of a Tencent Cloud Developer article.","https://besthub.dev/articles/wechat-pay-s-lean-development-practices-achieving-efficiency-through-value-driven-delivery-040847a187a4"],
+["Tencent’s R&D toolchain and DevOps practices","Summary of TAPD and the toolchain.","https://www.besthub.dev/articles/tencent-s-r-d-toolchain-and-devops-practices-boosting-development-efficiency-2ea3e41cd92c"],
+["Tencent seeks to kill silo culture (SCMP)","On changing the culture that produced WeChat.","https://www.scmp.com/print/tech/apps-social/article/2172967/tencent-seeks-kill-silo-culture-gave-it-wechat-it-expands-ai-big"],
+["Tencent’s AI horse race (TMTPost, 2026)","Recent account of internal competition.","https://en.tmtpost.com/post/7860552"]]}
+],related:["kanban","scrum","okr"]},
+
+"bp-alibaba":{group:"bestpractices",title:"Alibaba",tagline:"A published DevOps practice guide: agile teams, feature-based delivery and controlled releases.",
+bp:{hue:"#E8590C",mark:"Ab",headline:"Start small, then replicate what works",fw:{"Scrum / Agile":1,"DevOps / SRE":2}},
+sections:[
+{t:"p",x:"Alibaba’s clearest public material is the Alibaba DevOps Practice Guide, written by the Alibaba Cloud Yunxiao team and based on the group’s engineering practice. It frames large-scale DevOps as a change to technology, process and organization, and pairs agile practices with DevOps. We found no first-party source on Alibaba’s use of OKRs, two-pizza teams or a “middle platform”, so those are not covered here."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Alibaba describes it","Evidence"],rows:[
+["DevOps","Collaboration modes map to agile organizations; engineering technologies map to agile development. Feature-centred continuous delivery and test automation are core.","Alibaba DevOps Practice Guide (Alibaba Cloud Yunxiao team)"],
+["Agile / Scrum","Agile practices are implemented together with DevOps. Its Yunxiao product offers a Scrum workspace with product requirements, technical requirements and R&D tasks.","Alibaba Cloud blog and product documentation (vendor)"],
+["Release management","Deployment is separated from release, so releases can happen on demand; strategies include downtime, canary and phased releases, ideally combined with feature switches.","Alibaba DevOps Practice Guide, release strategy"],
+["Scaling approach","Start with a relatively independent unit, keep it as simple as possible, then replicate the successful experience.","Alibaba DevOps Practice Guide"]]},
+{t:"list",h:"Project management practices",i:[
+["Feature-centred delivery","Organize work and delivery around features rather than large releases."],
+["Separate deploy and release","Ship code to production without exposing it, then release by switch."],
+["Phased releases","Roll out gradually so a bad version can be rolled back quickly."],
+["Automated testing","Treated as the foundation for fast, safe delivery."],
+["Change in three dimensions","Technology, process and organization change together."]]},
+{t:"list",h:"Adoption strategy",i:[
+["Pilot with an independent unit","Choose a team that can move without many dependencies."],
+["Keep it simple","The guide argues against adding complexity for its own sake."],
+["Replicate and scale","Spread what worked, rather than imposing a design up front."],
+["Measure capability","The guide includes a DevOps capability improvement model."]]},
+{t:"dd",h:"Dos and don’ts",dos:[
+["Pilot in a relatively independent team","Fewer dependencies mean faster learning."],
+["Decouple deployment from release","Release on demand with feature switches."],
+["Use phased or canary releases","Limit the blast radius of a fault."],
+["Invest in test automation","It underpins fast delivery."]],
+donts:[
+["Add complexity for its own sake","The guide warns against it."],
+["Rely on release policy alone","The guide notes policy cannot prevent all faults."],
+["Treat the guide as Alibaba’s whole method","It is a DevOps guide, written by a cloud product team."],
+["Assume Alibaba-wide OKR or team-size rules","We found no first-party source."]]},
+{t:"steps",h:"What a project manager can copy",i:[
+["Pick a pilot team","Choose one with few outside dependencies."],
+["Add feature switches","Deploy early, release when ready."],
+["Roll out in phases","Start with a small share of users."],
+["Write down what worked","Replicate it in the next team."]]},
+{t:"note",h:"Source quality",x:"The guide is first-party but comes from Alibaba Cloud’s product team, so it mixes internal practice with product positioning."},
+{t:"links",h:"Sources",i:[
+["Alibaba DevOps Practice Guide: preface","Series overview.","https://alibabacloud.com/blog/alibaba-devops-practice-guide-preface_598551"],
+["Release strategy (Part 22)","Downtime, canary and phased releases.","https://www.alibabacloud.com/blog/release-strategy---alibaba-devops-practice-part-22_598650"],
+["Feature-centred continuous delivery (Part 8)","Delivery model.","https://www.alibabacloud.com/blog/feature-centered-continuous-delivery---alibaba-devops-practice-guide-part-8_598570"],
+["Implementation of agile practices with DevOps","Agile with DevOps.","https://www.alibabacloud.com/blog/implementation-of-agile-practices-with-devops_596564"],
+["Agile development (Alibaba Cloud Yunxiao)","Scrum workspace in the product.","https://help.aliyun.com/en/yunxiao/use-cases/agile-development/"]]}
+],related:["scrum","kanban","kpi"]},
+
+"bp-bytedance":{group:"bestpractices",title:"ByteDance",tagline:"“Context, not control”, OKRs made visible to everyone, and experimentation in the product cycle.",
+bp:{logo:"bytedance",hue:"#0E9AA7",mark:"Bd",headline:"Share context, test everything",fw:{"OKRs":2}},
+sections:[
+{t:"p",x:"ByteDance does not publicize a named delivery framework. Public commentary describes a management approach built on “context, not control”: share the information people need to decide, rather than add committees and approvals. OKRs are central, and A/B testing is described as a routine step in product development. ByteDance’s Lark collaboration product grew from internal tooling."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework or mechanism","How ByteDance uses it","Evidence"],rows:[
+["OKRs","Part of the working culture; Lark shows everyone’s OKRs on their profile to support transparency and cross-team collaboration.","CEIBS case study; Lark and Feishu pages (vendor)"],
+["Context, not control","Share full context and documents so people can decide for themselves, with fewer top-down approvals. A control mode is used for urgent projects or critical decisions.","Commentary on Zhang Yiming’s talk; Lark blog (secondary)"],
+["Experimentation","A/B testing is described as a mandatory step across the development chain, and test results are combined with human judgement.","BestHub summaries and 36Kr (secondary; figures vary)"],
+["Scrum, SAFe, PMBOK","No public evidence of a company-wide adoption.","Not documented"]]},
+{t:"list",h:"Project management practices",i:[
+["Open goals","OKRs are visible across the company, so teams can see what others are working on."],
+["Context over control","Leaders explain the situation and let teams decide."],
+["Documented meetings","Meeting notes and documents are shared so people outside the room share the same context."],
+["Test in production","Ideas are put in front of a share of users to see what works."],
+["Judgement still counts","The Douyin name ranked second in a test but was chosen for brand fit."]]},
+{t:"list",h:"Adoption strategy",i:[
+["Make information the default","Publish goals, decisions and documents widely."],
+["Reserve control for exceptions","Use tighter control only for urgent or critical work."],
+["Let data inform, not decide","Combine experiment results with judgement."],
+["Build the tool you use","Lark was originally an internal tool."]]},
+{t:"dd",h:"Dos and don’ts",dos:[
+["Share context before asking for decisions","Goals, constraints and data."],
+["Make OKRs visible to everyone","Transparency lets teams align themselves."],
+["Test ideas with small groups of users","Use the results as one input."],
+["Switch to a control mode when stakes are high","Be explicit about when."]],
+donts:[
+["Replace judgement with test results","The Douyin naming case shows data is not the whole answer."],
+["Assume context-sharing means no governance","Control mode still exists for urgent and critical decisions."],
+["Copy it without a strong information culture","Open context only works if people read and use it."],
+["Quote experiment counts as fact","Published figures vary widely between sources."]]},
+{t:"steps",h:"What a project manager can copy",i:[
+["Publish the objectives","Make OKRs visible to every team."],
+["Write decision memos","Share the context before the meeting."],
+["Run a small test","Try an idea with a limited group and record the result."],
+["Name your control triggers","State when you will take tighter control."]]},
+{t:"note",h:"Source quality",x:"Most sources are commentary, one business school case and vendor pages for Lark. There is no primary ByteDance document on its project management method."},
+{t:"links",h:"Sources",i:[
+["ByteDance work tips (Lark blog)","Practices drawn from ByteDance, from Lark’s own blog.","https://www.larksuite.com/blog/bytedance-work-tips"],
+["Case study on Lark and ByteDance (CEIBS)","On OKRs and ByteDance’s management approach.","https://repository.ceibs.edu/en/publications/%E9%A3%9E%E4%B9%A6%E4%BB%8E%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8%E8%B5%B7%E9%A3%9E"],
+["Commentary on “Context, not Control” (Huxiu, 2020)","Chinese-language commentary on Zhang Yiming’s talk.","https://m.huxiu.com/article/399269.html"],
+["How ByteDance embeds A/B testing in product development","BestHub summary.","https://besthub.dev/articles/how-bytedance-embeds-a-b-testing-into-every-stage-of-product-development-3c2b3e1b0576"],
+["“Context, not Control” (36Kr, 2026)","Origin and limits of the principle.","https://eu.36kr.com/en/p/3875167002154249"]]}
+],related:["okr","kpi","rapid"]}
+});

@@ -108,13 +108,15 @@ test("cross-references are symmetric", async () => {
 test("best practices: ten organizations, filterable overview, sourced pages, TOGAF title", async () => {
   const { w, d, data, errors } = await loadApp("practices");
   const ids = Object.keys(data("TOPICS")).filter(k => data("TOPICS")[k].group === "bestpractices");
-  assert.equal(ids.length, 11);
+  assert.equal(ids.length, 12);
   assert.ok(!ids.includes("bp-pmalliance"));
-  assert.equal(d.querySelectorAll(".bp-card").length, 11);
+  assert.equal(d.querySelectorAll(".bp-card").length, 12);
   assert.ok(d.querySelectorAll(".bp-card .org-mark svg").length >= 9, "logos shown");
+  for (const gone of ["bp-deloitte", "bp-capgemini"]) assert.ok(!ids.includes(gone));
+  for (const added of ["bp-tencent", "bp-alibaba", "bp-bytedance"]) assert.ok(ids.includes(added));
   d.querySelector('.theme[data-theme="SAFe / scaling"]').click();
   const n = d.querySelectorAll(".bp-card").length;
-  assert.ok(n > 0 && n < 11);
+  assert.ok(n > 0 && n < 12);
   for (const id of ids) {
     await go(w, id);
     const t = data("TOPICS")[id];
