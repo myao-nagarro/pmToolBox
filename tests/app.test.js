@@ -143,7 +143,7 @@ test("landing page is a compact hub; topic sections are collapsible; compare has
   const { w, d, errors } = await loadApp();
   assert.ok(d.querySelectorAll(".index .card").length >= 5);
   assert.ok(d.querySelectorAll(".tiles a").length >= 30, "topic links on the hub");
-  assert.ok(d.querySelector(".hero-search") && d.querySelector(".quick a"));
+  assert.ok(!d.querySelector(".hero, .quick"), "no hero or duplicated quick links");
   assert.ok(!d.querySelector("main table"), "no tables on the landing page");
   assert.ok(d.querySelector("main").textContent.length < 3000, "landing page text is short");
   await go(w, "compare");

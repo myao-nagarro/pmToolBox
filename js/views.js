@@ -3,21 +3,12 @@
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
 const GTAG={frameworks:"Principles, roles and artefacts",people:"Who does what and who decides",raid:"Risks, assumptions, issues, dependencies",concepts:"Strategy, value and architecture",bestpractices:"How leading organizations work"};
-const QUICK=[["#map","Mind map","M12 2a3 3 0 0 0-3 3c0 .5.13.97.35 1.38L7.4 8.5A3 3 0 0 0 5 8a3 3 0 1 0 2.4 4.8l2.35 1.6A3 3 0 1 0 15 14.5l2.35-1.6A3 3 0 1 0 17 8.5l-2-1.1A3 3 0 0 0 12 2z"],["#practices","Best practices",GICON.bestpractices],["#compare","Compare frameworks","M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"],["#role-map","Roles map",GICON.people],["#raid-map","RAID map",GICON.raid],["#glossary","Glossary","M4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm16-4H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"]];
 function renderHome(){
   main.innerHTML = `<div class="wrap home">
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Find a framework, role, control or practice.</h1>
-      <button class="hero-search" type="button" data-act="focus-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Search ${nTopics()} topics and ${nTerms()} glossary terms</span><kbd>/</kbd></button>
-      <nav class="quick" aria-label="Quick links">${QUICK.map(([h,l,p])=>`<a href="${h}"${h==="#map"?' data-mm="root"':""}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</a>`).join("")}</nav>
-    </div>
-  </section>
   <div class="index">${GROUPS.map(g=>{const ids=Object.keys(TOPICS).filter(k=>TOPICS[k].group===g.id);return `<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${ids.length}</b></h2><div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div></section>`;}).join("")}</div>
   <p class="foot">PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.</p>
   </div>`;
 }
-document.addEventListener("click",e=>{if(e.target.closest('[data-act="focus-search"]')){e.preventDefault();qIn.focus();}});
 
 function renderCompare(){
   main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${icon("frameworks")}Compare</span><h1>Frameworks side by side</h1><p class="tagline">A quick way to choose, or to combine them in a hybrid approach.</p></header>
