@@ -112,3 +112,10 @@ function suggest(q){
   qIn.addEventListener("blur",()=>setTimeout(close,120));
   qIn.addEventListener("focus",()=>{if(qIn.value.trim())open(qIn.value.trim());});
 })();
+
+/* ----- Home cards with an overview page: clicking the card (not a topic chip) opens it ----- */
+document.addEventListener("click",e=>{
+  const card=e.target.closest(".card[data-href]");
+  if(!card||e.target.closest("a,button"))return;
+  location.hash=card.dataset.href;
+});

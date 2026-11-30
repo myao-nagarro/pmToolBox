@@ -19,10 +19,12 @@ const GICON={
   bestpractices:"M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
 };
 const icon=(g,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${GICON[g]||GICON.frameworks}"/></svg>`;
+/** Groups that have an overview page: clicking the group opens it. */
+const GROUP_VIEW={bestpractices:"practices"};
 function sideGroup(g){
   const own=Object.entries(TOPICS).filter(([,t])=>t.group===g.id).map(([id,t])=>`<li><a href="#${id}" data-nav="${id}">${esc(t.title)}</a></li>`).join("");
   const subs=GROUPS.filter(x=>x.parent===g.id).map(s=>`<li class="sub">${sideGroup(s)}</li>`).join("");
-  return `<section class="grp${g.parent?" sub":""}" style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
+  return `<section class="grp${g.parent?" sub":""}"${GROUP_VIEW[g.id]?` data-view="${GROUP_VIEW[g.id]}"`:""} style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
 }
 function buildSide(){
   side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#paths" data-nav="paths">${tr("Learning paths")}<small>${tr("Where to start for your role")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mind map")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
@@ -32,7 +34,9 @@ buildSide();
 function openGroup(sec){
   side.querySelectorAll(".grp").forEach(g=>{const o=!!sec&&(g===sec||g.contains(sec));g.querySelector(":scope > h2 > .grp-btn").setAttribute("aria-expanded",String(o));g.querySelector(":scope > ul").hidden=!o;});
 }
-side.addEventListener("click",e=>{const b=e.target.closest(".grp-btn");if(!b)return;const sec=b.closest(".grp");openGroup(b.getAttribute("aria-expanded")==="true"?sec.parentElement.closest(".grp"):sec);});
+side.addEventListener("click",e=>{const b=e.target.closest(".grp-btn");if(!b)return;const sec=b.closest(".grp");
+  const view=sec.dataset.view;
+  if(view&&location.hash!=="#"+view){openGroup(sec);location.hash=view;return;}openGroup(b.getAttribute("aria-expanded")==="true"?sec.parentElement.closest(".grp"):sec);});
 function markActive(h){document.querySelectorAll("[data-nav]").forEach(a=>{if(a.dataset.nav===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   const cur=side.querySelector('.grp a[aria-current="page"]');if(cur)openGroup(cur.closest(".grp"));}
 /** Collapse the whole sidebar on wide screens to give the content more room. */

@@ -433,15 +433,41 @@ test("RAID log page: why, what and how, with sources and scholarly references, f
   assert.deepEqual(errors, []);
 });
 
-test("an updated date is shown next to the title, in both languages", async () => {
+test("the updated date is in the footer and on pages, not next to the title", async () => {
   const en = await loadApp();
-  assert.match(en.d.querySelector("#brandDate").textContent, /^Updated \d{1,2} \w{3} \d{4}$/);
+  assert.equal(en.d.querySelector("#brandDate"), null, "no date next to the title");
+  assert.ok(!en.d.querySelector(".brand + .brand-date"));
+  assert.match(en.d.querySelector("#siteFoot .foot-date").textContent, /^Updated \d{1,2} \w{3} \d{4}$/);
   assert.match(en.data("APP_UPDATED"), /^\d{4}-\d{2}-\d{2}$/);
-  assert.ok(en.d.querySelector("#brandDate").previousElementSibling.classList.contains("brand"), "date sits right after the title");
   const zh = await loadApp("", "zh-CN");
-  assert.match(zh.d.querySelector("#brandDate").textContent, /^更新于 \d{4}年\d{1,2}月\d{1,2}日$/);
+  assert.match(zh.d.querySelector("#siteFoot .foot-date").textContent, /^更新于 \d{4}年\d{1,2}月\d{1,2}日$/);
 });
 
+test("Best practices: the sidebar group and the home card open the overview page; organization chips still open their pages", async () => {
+  const { w, d } = await loadApp();
+  const wait = () => new Promise(r => setTimeout(r, 30));
+  /* sidebar group */
+  const sec = d.querySelector('#side .grp[data-view="practices"]');
+  assert.ok(sec, "group knows its overview page");
+  sec.querySelector(".grp-btn").click(); await wait();
+  assert.equal(w.location.hash, "#practices");
+  assert.ok(d.querySelector(".bp-grid"), "overview page shown");
+  assert.equal(sec.querySelector(".grp-btn").getAttribute("aria-expanded"), "true", "group opened");
+  /* the other groups still just expand */
+  d.querySelector('#side .grp:not([data-view]) .grp-btn').click(); await wait();
+  assert.equal(w.location.hash, "#practices");
+  /* home card */
+  w.location.hash = "home"; await wait();
+  const card = d.querySelector('.index .card[data-href="#practices"]');
+  assert.ok(card && card.querySelector("a.card-title[href='#practices']"), "card title is a real link");
+  card.querySelector("h2 small").click(); await wait();
+  assert.equal(w.location.hash, "#practices");
+  w.location.hash = "home"; await wait();
+  d.querySelector('.index .card[data-href="#practices"] .tiles a[href="#bp-adobe"]').click(); await wait();
+  assert.equal(w.location.hash, "#bp-adobe", "an organization chip opens its own page");
+  w.location.hash = "home"; await wait();
+  assert.ok(!d.querySelector('.index .card:not([data-href]) .card-title'), "other cards are unchanged");
+});
 test("Chinese: Meta is listed as plain Meta", async () => {
   const { data } = await loadApp("", "zh-CN");
   assert.equal(data("TOPICS")["bp-meta"].title, "Meta");

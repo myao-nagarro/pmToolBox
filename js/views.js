@@ -8,7 +8,9 @@ const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(T
 function homeCard(g){
   const own=topicIds(g.id),subs=GROUPS.filter(x=>x.parent===g.id);
   const total=own.length+subs.reduce((n,s)=>n+topicIds(s.id).length,0);
-  return `<section class="card" style="--gc:var(--c-${g.id})"><h2>${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${total}</b></h2>${own.length?homeTiles(own):""}${subs.map(s=>`<div class="subcard" style="--gc:var(--c-${s.id})"><p class="sub-h">${icon(s.id)}${esc(s.name)}<small>${esc(GTAG[s.id]||"")}</small></p>${homeTiles(topicIds(s.id))}</div>`).join("")}</section>`;
+  const view=GROUP_VIEW[g.id];
+  const head=`${icon(g.id,"big")}<span>${esc(g.name)}<small>${esc(GTAG[g.id]||"")}</small></span><b>${total}</b>`;
+  return `<section class="card${view?" card-link":""}"${view?` data-href="#${view}"`:""} style="--gc:var(--c-${g.id})"><h2>${view?`<a class="card-title" href="#${view}">${head}</a>`:head}</h2>${own.length?homeTiles(own):""}${subs.map(s=>`<div class="subcard" style="--gc:var(--c-${s.id})"><p class="sub-h">${icon(s.id)}${esc(s.name)}<small>${esc(GTAG[s.id]||"")}</small></p>${homeTiles(topicIds(s.id))}</div>`).join("")}</section>`;
 }
 function renderHome(){
   main.innerHTML = `<div class="wrap home">
