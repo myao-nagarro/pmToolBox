@@ -463,3 +463,95 @@ donts:[
 ["“Context, not Control” (36Kr, 2026)","Origin and limits of the principle.","https://eu.36kr.com/en/p/3875167002154249"]]}
 ],related:["okr","kpi","rapid"]}
 });
+
+/* ---------- Oracle and Meta ---------- */
+Object.assign(TOPICS, {
+
+"bp-oracle":{group:"bestpractices",title:"Oracle",tagline:"The Oracle Unified Method: a tailorable blend of iterative, agile and plan-driven practice.",
+bp:{logo:"oracle",hue:"#C74634",mark:"Or",headline:"Tailor a method to the project",fw:{"Scrum / Agile":1,"Stage-gate / predictive":1,"Hybrid":2}},
+sections:[
+{t:"p",x:"Oracle’s published project approach is the Oracle Unified Method (OUM), used to implement Oracle applications. It is built on the Unified Process, which is iterative and incremental, and it draws on both agile and plan-driven thinking. A key idea is to use only the tasks a project needs. It replaced the older Application Implementation Method (AIM), and a lightweight variant exists for Oracle cloud applications. The only first-party document we could verify is the ERP Cloud white paper; much of the detail on OUM comes from third-party copies and commentary."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Oracle uses it","Evidence"],rows:[
+["Hybrid","OUM combines agile and plan-driven practice, citing the Agile Manifesto and work on balancing agility and discipline.","Oracle OUM white paper (third-party copies)"],
+["Iterative and incremental","Built on the Unified Process; work is planned in iterations and delivered in increments to reduce risk.","PMI article; OUM white paper"],
+["Agile / Scrum","Guidance for applying agile techniques; one OUM view covers Scrum.","Wikipedia summary; third-party copies of OUM material"],
+["Phased, plan-driven","Phases group tasks chronologically, with a work breakdown structure to plan and track.","Oracle ERP Cloud white paper"],
+["Cloud implementation","A lightweight OUM approach for Oracle cloud applications, with method guidance, a work breakdown structure and templates.","Oracle ERP Cloud implementation leading practices white paper"]]},
+{t:"list",h:"Project management practices",i:[
+["Tailor to the project","Pick the minimum set of tasks the project needs instead of running the whole method."],
+["Layered planning","A coarse-grained implementation plan with iteration plans beneath it; keep the implementation plan and the current and next iteration plans active."],
+["Iterate to reduce risk","Early iterations test the riskiest requirements and design choices."],
+["Views of the method","Guidance is organized into views, including management views, each with a tailored work breakdown structure."],
+["Add tasks as risk appears","Tasks are added when scope and risk are identified."]]},
+{t:"list",h:"Adoption strategy",i:[
+["Start from a common method","Give delivery teams one shared method and vocabulary."],
+["Right-size per engagement","Use a lighter approach for cloud applications and a fuller one for complex implementations."],
+["Blend, don’t pick a side","Combine plan-driven structure with agile iteration."],
+["Move away from legacy methods","Oracle recommends OUM instead of AIM, though adoption has been described as slow."]]},
+{t:"dd",h:"Dos and don’ts",dos:[
+["Tailor the method","Select the tasks and deliverables that fit the project."],
+["Plan at two levels","A coarse overall plan and a detailed plan for the next iteration."],
+["Tackle high-risk items first","Use early iterations to reduce uncertainty."],
+["Keep the next two iteration plans current","Not more; detail decays quickly."]],
+donts:[
+["Run every task of the method","The method warns against unnecessary tasks."],
+["Plan every iteration in detail up front","Requirements will change."],
+["Treat OUM as certifiable","It is a vendor method, not an independent standard."],
+["Assume Primavera or other products are part of OUM","We could not confirm how they relate."]]},
+{t:"steps",h:"What a project manager can copy",i:[
+["Choose the minimum task set","List what this project must produce."],
+["Draft the coarse plan","Phases, milestones and a handful of iterations."],
+["Plan the next iteration in detail","Review it at the end of each iteration."],
+["Order by risk","Do the riskiest work in early iterations."]]},
+{t:"note",h:"Source quality",x:"OUM material is mostly distributed through Oracle partners and third-party uploads. Version numbers vary, so check Oracle’s current documentation. Oracle’s own cloud white paper is the most reliable reference found."},
+{t:"links",h:"Sources",i:[
+["An iterative and incremental approach to planning ERP projects (PMI)","Using OUM to plan an ERP project.","https://www.pmi.org/learning/library/erp-oracle-unified-method-approach-5990"],
+["Oracle ERP Cloud implementation leading practices (Oracle white paper)","OUM approach for Oracle cloud applications.","https://www.oracle.com/ar/a/ocom/docs/applications/erp/oracle-erp-cloud-implementation-leading-practices-wp.pdf"],
+["Oracle Unified Method (Wikipedia)","Overview of scope and history.","https://en.wikipedia.org/wiki/Oracle_unified_method"]]}
+],related:["pmbok","scrum","prince2"]},
+
+"bp-meta":{group:"bestpractices",title:"Meta Platforms",tagline:"No named framework: quasi-continuous release, staged rollout and feature gating.",
+bp:{logo:"meta",hue:"#0866FF",mark:"M",headline:"Release often, in small, reversible steps",fw:{"DevOps / SRE":2}},
+sections:[
+{t:"p",x:"Meta (formerly Facebook) does not publish a named project management framework. Its best-documented practice is how it ships: its engineering team has described a flexible approach that grew organically instead of following one rapid-iteration technique. Code goes to production in frequent batches, first to a small canary, with features switched on and off separately from the code. We found no first-party source for Meta’s use of Scrum, OKRs or another framework."},
+{t:"table",h:"Frameworks and how they are adopted",head:["Framework or practice","How Meta describes it","Evidence"],rows:[
+["Continuous release","Web code is released continuously. In the 2009 to 2017 accounts, tens to hundreds of commits were batched and pushed every few hours, not one by one.","Meta Engineering blog; InfoQ"],
+["Staged rollout","A push goes first to a canary of about 2% of production, is monitored, and reaches everyone only if healthy.","InfoQ summary of the Meta Engineering article"],
+["Feature gating","A gatekeeper separates deployment from release; a problem can be handled by switching a feature off instead of reverting.","Meta Engineering blog; InfoQ"],
+["Code review","Pre-push code review is described as fundamental to development and release.","Interview with Chuck Rossi (DZone)"],
+["Mobile releases","Mobile follows a slower cadence, weekly with cherry-picked changes; Android went from every 8 weeks to weekly over four years.","Rossi et al., FSE 2016"],
+["Scrum, SAFe, PMBOK, OKRs","No public first-party evidence of company-wide adoption.","Not documented"]]},
+{t:"list",h:"Project management practices",i:[
+["Small, frequent releases","More frequent deployment pushes teams to automate release steps, which reduces developer workload."],
+["Canary first","Expose a small share of traffic, watch, then widen."],
+["Separate deploy from release","Ship the code dark, then turn the feature on gradually."],
+["Review before push","Code review happens before a change reaches production."],
+["Monitor continuously","Health signals decide whether a rollout continues."],
+["Roll back at change level","Back out an individual change where possible, a whole release as a last resort."]]},
+{t:"list",h:"Adoption strategy",i:[
+["Grow the process organically","Add controls where the data shows they pay off, not up front."],
+["Invest in release automation","The 2016 study found deployment frequency did not hurt productivity or quality, partly because automation improved."],
+["Make release safe for non-specialists","A later Meta talk says release focus moved toward engineers who are not release specialists."],
+["Use different cadences for different platforms","Web releases more often than mobile."]]},
+{t:"dd",h:"Dos and don’ts",dos:[
+["Automate the release path","Frequent releases become cheap and routine."],
+["Roll out to a small canary first","Catch problems before everyone sees them."],
+["Use feature flags","Switch a feature off without a new deployment."],
+["Review code before it ships","Make it a standard step."]],
+donts:[
+["Call it textbook continuous deployment","Commentators note changes are batched, not each pushed immediately."],
+["Ignore backward compatibility","Gating means old and new behaviour must coexist."],
+["Assume the 2009–2017 process is current","Check Meta’s latest engineering posts."],
+["Copy the pace without the tooling","Speed depends on automation and monitoring."]]},
+{t:"steps",h:"What a project manager can copy",i:[
+["Cut release size","Ship smaller batches more often."],
+["Add a canary stage","Release to a small share first."],
+["Introduce feature flags","Separate deployment from release."],
+["Track rollback cost","If rollbacks are painful, release less risk at a time."]]},
+{t:"note",h:"Source quality",x:"The main sources are Meta’s engineering blog and a peer-reviewed study of its release engineering, but most describe 2009 to 2017. We found nothing recent and first-party on Meta’s planning or goal-setting method."},
+{t:"links",h:"Sources",i:[
+["Rapid release at massive scale (Meta Engineering)","Meta’s own description of the web release process.","https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/"],
+["Facebook release at scale (InfoQ)","Summary of the article, with canary and gatekeeper details.","https://www.infoq.com/news/2017/09/facebook-release-scale"],
+["Continuous deployment at Facebook and OANDA (Rossi et al., FSE 2016)","Study of release frequency, productivity and quality.","https://www.eecg.utoronto.ca/~stumm/Papers/Rossi-FSE-16.pdf"]]}
+],related:["kanban","kpi","risk"]}
+});
