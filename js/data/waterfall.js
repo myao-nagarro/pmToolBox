@@ -946,27 +946,6 @@ const WF_ORG = {
    "note": "硬件阶段关口的证据是二手媒体报道；Meta 自己关于打造混合现实头显的工程文章没有提到阶段或关口。"
   }
  },
- "bp-micron": {
-  "fw": 1,
-  "en": {
-   "row": [
-    "Waterfall model",
-    "No public source calls Micron’s process waterfall. Job postings describe sequential, phase-gated new product introduction (Plan, Learn, Setup, Pilot, Qualify) ending in hand-off at volume ramp, which is waterfall-like gated work.",
-    "Evidence: job postings (secondary), 2020s; no first-party process document"
-   ],
-   "sources": [],
-   "note": "The waterfall row is an inference from phase-gated job postings; Micron does not use the word waterfall in any source we saw."
-  },
-  "zh": {
-   "row": [
-    "瀑布模型",
-    "没有公开来源把美光科技的流程称为瀑布式。招聘信息描述了顺序式、分阶段关口的新产品导入（规划、学习、设置、试产、认证），在量产爬坡时移交，这属于类似瀑布式的关口式工作。",
-    "证据：招聘信息（二手来源），2020 年代；没有一手流程文件"
-   ],
-   "sources": [],
-   "note": "瀑布这一行是根据分阶段关口的招聘信息推断而来；我们所见的所有来源中，美光科技都没有使用瀑布一词。"
-  }
- },
  "bp-microsoft": {
   "fw": 1,
   "en": {

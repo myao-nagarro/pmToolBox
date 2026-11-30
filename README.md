@@ -10,7 +10,7 @@ No backend, no build step, no tracking. Everything runs in the browser.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** across all topics and glossary entries.
-- **Best practices**: 18 organizations (from Accenture to Toyota, including Anthropic, Samsung, Micron, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
+- **Best practices**: 17 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
 - **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Sans (loaded as Noto Sans SC from Google Fonts, same design).
 - **Offline**: installable as a PWA when served over HTTPS.
 
