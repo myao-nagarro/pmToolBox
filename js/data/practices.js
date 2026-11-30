@@ -4,7 +4,7 @@
    Paraphrased from public sources, listed on each page. Where an organization does not publish
    how it uses a framework, the page says so instead of guessing.
    bp.fw rates each framework: 2 = documented as used; 1 = supported, optional, tailored or only partly documented. */
-const BP_FW = ["Scrum / Agile","SAFe / scaling","Kanban / flow","Stage-gate / predictive","Hybrid","OKRs","DevOps / SRE"];
+const BP_FW = ["Waterfall","Scrum / Agile","SAFe / scaling","Kanban / flow","Stage-gate / predictive","Hybrid","OKRs","DevOps / SRE"];
 Object.assign(TOPICS, {
 
 "bp-microsoft":{group:"bestpractices",title:"Microsoft",tagline:"Scrum in 3-week sprints, a layered planning cadence and DevOps for services.",

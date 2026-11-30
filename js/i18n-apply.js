@@ -17,6 +17,7 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
       if (en && typeof en === "object") { Object.keys(en).forEach(k => { if (!KEEP_KEYS.has(k)) en[k] = merge(en[k], zh[k]); }); return en; }
       return en;
     }
+    applyWfPatch(ZH_TOPICS, ZH_COMPARE, 1, WF_ORG);
     merge(TOPICS, ZH_TOPICS);
     merge(COMPARE, ZH_COMPARE);
     GROUPS.forEach(g => { if (ZH_GROUPS[g.id]) g.name = ZH_GROUPS[g.id]; GN[g.id] = g.name; });

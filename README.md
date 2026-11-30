@@ -6,7 +6,7 @@ No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles covers RACI, RAPID, the power–interest matrix and a cross-framework role map. RAID covers risks, assumptions, issues and dependencies. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles covers RACI, RAPID, the power–interest matrix and a cross-framework role map. RAID covers risks, assumptions, issues and dependencies. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: radial, drill-down view of every topic, section and glossary term. Dashed links connect terms that share a name across frameworks, refer to each other in their definitions or examples, or relate to other topics. Each glossary term shows its source and a worked example.
 - **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** across all topics and glossary entries.
@@ -34,6 +34,7 @@ js/data/glossary.js        Framework glossaries: sources and [term, definition, 
 js/data/glossary-examples.js  Examples for framework glossary terms, keyed by term
 js/data/glossary-concepts.js  Glossaries for related concepts, with examples inline
 js/data/compare.js         "Frameworks side by side" table
+js/data/waterfall.js       Waterfall model page and glossary, its columns in the comparison tables and each organization's waterfall row (applied as a patch to the other data, in English and Chinese)
 js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)

@@ -133,7 +133,7 @@ test("RAID across frameworks: one row per RAID element, one cell per framework",
   const { d, data, errors } = await loadApp("raid-map");
   const rows = [...d.querySelectorAll("table.rolemap tbody tr")];
   assert.deepEqual(rows.map(r => r.querySelector("th").childNodes[0].textContent), ["Risks", "Assumptions", "Issues", "Dependencies"]);
-  rows.forEach(r => assert.equal(r.querySelectorAll("td").length, 6));
+  rows.forEach(r => assert.equal(r.querySelectorAll("td").length, 7));
   assert.match(d.querySelector("table.rolemap thead th").textContent, /RAID element/);
   assert.equal(data("TOPICS")["raid-map"].group, "raid");
   assert.deepEqual(errors, []);
@@ -274,4 +274,52 @@ test("best practices: every organization lists scholarly references (or says non
   }
   await go(w, "bp-ibm");
   assert.ok([...d.querySelectorAll("details.fold summary")].some(s => /Scholarly references/.test(s.textContent)));
+});
+
+test("Waterfall model: page, glossary, comparison columns and every organization's row", async () => {
+  const { w, d, data, errors } = await loadApp("waterfall");
+  const T = data("TOPICS");
+  assert.equal(Object.keys(T).find(k => T[k].group === "frameworks"), "waterfall");
+  assert.equal(T.waterfall.title, "Waterfall model");
+  assert.ok(d.querySelectorAll("details.fold").length >= 10, "page sections");
+  assert.ok(T.waterfall.sections.some(s => s.t === "gloss"), "glossary section");
+  assert.ok(data("GLOSSARY").waterfall.terms.length >= 16);
+  assert.ok(data("GL_ORDER").includes("waterfall"));
+  assert.equal(data("COMPARE")[0][1], "waterfall");
+  for (const id of ["role-map", "raid-map"]) {
+    const rm = T[id].sections.find(s => s.t === "rolemap");
+    assert.equal(rm.cols[0], "Waterfall");
+    assert.equal(rm.cols.length, 7);
+    rm.rows.forEach(r => assert.equal(r.length, 2 + rm.cols.length, id + " row width"));
+  }
+  for (const id of ["raci", "rapid"]) assert.equal(T[id].sections.filter(s => s.t === "table").pop().rows[0][0], "Waterfall model");
+  for (const id of ["pmbok", "prince2", "scrum"]) assert.ok(T[id].related.includes("waterfall"), id + " links to waterfall");
+  const bp = Object.keys(T).filter(k => T[k].group === "bestpractices");
+  for (const id of bp) {
+    const rows = T[id].sections.find(s => s.t === "table").rows;
+    assert.ok(rows.some(r => r[0] === "Waterfall model"), `${id} lacks a waterfall row`);
+    const v = T[id].bp.fw.Waterfall;
+    assert.ok(v === undefined || v === 1 || v === 2, id);
+  }
+  await go(w, "practices");
+  assert.ok([...d.querySelectorAll(".matrix thead th")].some(th => /Waterfall/.test(th.textContent)), "matrix column");
+  d.querySelector('.theme[data-theme="Waterfall"]').click();
+  const n = d.querySelectorAll(".bp-card").length;
+  assert.ok(n >= 8 && n < 24, "waterfall filter " + n);
+  const nodes = data("NODES");
+  assert.ok(nodes.has("t:waterfall"));
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: Waterfall model is translated everywhere", async () => {
+  const { w, d, data } = await loadApp("waterfall", "zh-CN");
+  assert.match(d.querySelector("main h1").textContent, /瀑布模型/);
+  const T = data("TOPICS");
+  assert.equal(T["role-map"].sections.find(s => s.t === "rolemap").cols[0], "瀑布模型");
+  assert.match(T.raci.sections.filter(s => s.t === "table").pop().rows[0][1], /阶段/);
+  assert.match(data("COMPARE")[0][2], /需求/);
+  const g = data("GLOSSARY").waterfall.terms;
+  g.forEach(t => assert.ok(/[㐀-鿿]/.test(t[0] + t[1]), t[0]));
+  await go(w, "practices");
+  assert.ok([...d.querySelectorAll(".matrix thead th")].some(th => /瀑布式/.test(th.textContent)));
 });

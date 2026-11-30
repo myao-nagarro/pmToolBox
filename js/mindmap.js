@@ -2,6 +2,7 @@
 /* ---------- Mind map ---------- */
 const GDESC={frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",raid:"Controls for risks, assumptions, issues and dependencies.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
 const KW={
+  waterfall:["waterfall","v-model","sequential","big design up front","phase gate","requirements specification"],
   pmbok:["pmbok","pmi","sponsor","wbs","baseline","charter"],
   prince2:["prince2","project board","senior user","senior supplier","executive","stage boundary"],
   scrum:["scrum","sprint","product owner","backlog","definition of done"],
