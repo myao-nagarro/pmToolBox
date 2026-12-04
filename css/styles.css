@@ -491,3 +491,15 @@ details.fold .tbl-wrap{box-shadow:0 0 0 1px var(--line)}
 .card-title{display:flex;align-items:center;gap:10px;flex:1;color:inherit;text-decoration:none}
 .card h2 .card-title span{flex:1}
 .card.card-link h2:hover .card-title span{text-decoration:underline;text-underline-offset:3px}
+
+/* Contact */
+.contact{padding:14px 18px;border-radius:16px;background:var(--surface);box-shadow:var(--e1);max-width:560px}
+.contact-name{margin:0 0 6px;font-size:1.1rem;font-weight:600}
+.contact ul{list-style:none;margin:0;padding:0}
+.contact li{display:flex;gap:12px;padding:5px 0;border-top:1px solid var(--line)}
+.contact li:first-child{border-top:0}
+.contact li span{flex:0 0 76px;color:var(--muted);font-size:.88rem}
+.contact a{color:var(--primary);font-weight:500;overflow-wrap:anywhere}
+.foot-contact{margin:0 0 10px;color:var(--ink)}
+.foot-contact span{color:var(--muted)}
+.foot-contact a{color:var(--ink);font-weight:500;text-underline-offset:3px}

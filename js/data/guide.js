@@ -118,5 +118,6 @@ const ABOUT = {
       p: [["Found an error, a broken link or a missing source? Open an issue on GitHub and say which page it is on.", "发现错误、失效链接或缺失的来源？请在 GitHub 上提交 issue，并说明是哪个页面。"]] }
   ]
 };
+const CONTACT = { name: "Monan Yao", linkedin: "https://www.linkedin.com/in/monanyao/", email: "monan.yao01@nagarro.com" };
 const ISSUES_URL = "https://github.com/myao-nagarro/pmToolBox/issues";
 const REPO_URL = "https://github.com/myao-nagarro/pmToolBox";

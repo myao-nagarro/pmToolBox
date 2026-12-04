@@ -10,7 +10,7 @@ Object.assign(ZH_UI, {
   "Collapse or expand the topic list":"展开或收起主题列表", "Toggle topic list":"切换主题列表", "Toggle theme":"切换主题", "Toggle dark theme":"切换深色主题",
   "Switch to light theme":"切换为浅色主题", "Switch to dark theme":"切换为深色主题",
   "PM Toolbox needs JavaScript to show its content.":"PM 工具箱需要启用 JavaScript 才能显示内容。",
-  "Language":"语言",
+  "Language":"语言", "Contact":"联系方式", "Email":"电子邮件",
   /* audit improvements */
   "Skip to content":"跳到正文", "Learn":"学习", "Learning paths":"学习路径", "About":"关于", "Where to start for your role":"按你的角色选择起点", "Method, sources and limits":"方法、来源与局限",
   "Back to top":"回到顶部", "Page":"页面", "Overview":"总览",

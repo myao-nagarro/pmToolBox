@@ -125,6 +125,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-theme]");i
 function renderAbout(){
   main.innerHTML=`<div class="wrap about"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${tr("About")}</span><h1>${esc(pick(ABOUT.title))}</h1><p class="tagline">${esc(pick(ABOUT.lead))}</p></header>
   ${ABOUT.sections.map(s=>`<section class="block"><h2>${esc(pick(s.h))}</h2>${s.p.map(p=>`<p class="prose">${esc(pick(p))}</p>`).join("")}${pick(s.h)===pick(ABOUT.sections[2].h)?evidenceLegend():""}</section>`).join("")}
+  <section class="block"><h2>${tr("Contact")}</h2><div class="contact"><p class="contact-name">${esc(CONTACT.name)}</p><ul><li><span>LinkedIn</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">linkedin.com/in/monanyao${NEWTAB}</a></li><li><span>${tr("Email")}</span><a href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a></li></ul></div></section>
   <p class="topic-actions"><a class="btn small tonal" href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a class="btn small outlined" href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a><a class="btn small outlined" href="#paths">${tr("Learning paths")}</a></p></div>`;
 }
 function evidenceLegend(){

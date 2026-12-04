@@ -7,6 +7,7 @@
   const u=updatedText();
   f.innerHTML=`<div class="foot-in"><div class="foot-brand"><strong>${tr("PM Toolbox")}</strong><span>${tr("A research-backed reference to project management frameworks, tools and practice.")}</span>${u?`<span class="foot-date">${esc(tr("Updated {d}",{d:u}))}</span>`:""}</div>
   <nav class="foot-links" aria-label="${tr("Site information")}"><a href="#about">${tr("About and method")}</a><a href="#paths">${tr("Learning paths")}</a><a href="#practices">${tr("Best practices")}</a><a href="#glossary">${tr("Glossary")}</a><a href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a></nav>
+  <p class="foot-contact"><span>${tr("Contact")}:</span> <strong>${esc(CONTACT.name)}</strong> · <a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn${NEWTAB}</a> · <a href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a></p>
   <p class="foot-note">${tr("Summaries are paraphrased and are not endorsed by the organizations or standards bodies mentioned. PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners.")}</p></div>`;
 })();
 

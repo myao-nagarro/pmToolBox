@@ -540,3 +540,23 @@ test("Chinese: new pages and interface text are translated", async () => {
   assert.match(d.querySelector(".meta").textContent, /阅读约 \d+ 分钟/);
   assert.deepEqual(errors, []);
 });
+
+test("contact details are in the footer and on the About page", async () => {
+  const { w, d, data } = await loadApp();
+  const c = data("CONTACT");
+  assert.equal(c.name, "Monan Yao");
+  assert.equal(c.linkedin, "https://www.linkedin.com/in/monanyao/");
+  assert.equal(c.email, "monan.yao01@nagarro.com");
+  const foot = d.querySelector("#siteFoot .foot-contact");
+  assert.match(foot.textContent, /Monan Yao/);
+  assert.equal(foot.querySelector('a[href^="https://www.linkedin.com/in/monanyao"]').target, "_blank");
+  assert.equal(foot.querySelector('a[href^="mailto:"]').getAttribute("href"), "mailto:monan.yao01@nagarro.com");
+  await go(w, "about");
+  const box = d.querySelector(".about .contact");
+  assert.match(box.textContent, /Monan Yao/);
+  assert.ok(box.querySelector('a[href="https://www.linkedin.com/in/monanyao/"]'));
+  assert.ok(box.querySelector('a[href="mailto:monan.yao01@nagarro.com"]'));
+  const zh = await loadApp("about", "zh-CN");
+  assert.match(zh.d.querySelector(".about .contact").closest("section").querySelector("h2").textContent, /联系方式/);
+  assert.match(zh.d.querySelector("#siteFoot .foot-contact").textContent, /联系方式/);
+});

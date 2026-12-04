@@ -15,6 +15,10 @@ No backend, no build step, no tracking. Everything runs in the browser.
 - **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Sans (loaded as Noto Sans SC from Google Fonts, same design).
 - **Offline**: installable as a PWA when served over HTTPS.
 
+## Contact
+
+Monan Yao · [LinkedIn](https://www.linkedin.com/in/monanyao/) · monan.yao01@nagarro.com
+
 ## Run locally
 
 Open `index.html` in a browser; it works from the file system. To test the service worker, serve it over HTTP instead:
