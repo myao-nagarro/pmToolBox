@@ -6,13 +6,14 @@ No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log, the RACI, RAPID and power–interest matrices, and the stakeholder salience model. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log, the RACI, RAPID and power–interest matrices, and the stakeholder salience model with an interactive diagram. Each tool page has a hands-on lab: place stakeholders on the power–interest grid, build and check a RACI matrix (switchable between RACI, RASCI, RACI-VS, CAIRO, PARIS, DACI, DRACI and PRACI), edit a RAPID decision matrix (work areas, teams, live checks for one Decide and one Recommend per decision), and see a worked example and a rating grid for each RAID entry type (risks, assumptions, issues, dependencies). The RACI and RAPID pages and the RAID labs are labelled where an example or scale is our own teaching aid. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 285 terms across 13 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** with suggestions as you type (topics, glossary terms and pages; arrow keys and Enter) and full-text results on Enter.
 - **Orientation and trust**: role-based learning paths, an About and method page, key takeaways on the core pages, reading time, last-updated date and source counts on every page, evidence labels on every source link (a guide to the kind of source, not a quality score), copy-link and cite actions, a footer with feedback links, a skip link, 44px touch targets on touch screens and a print stylesheet. See `UX-AUDIT.md` for the audit behind these changes.
 - **Best practices**: 17 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
 - **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Sans (loaded as Noto Sans SC from Google Fonts, same design).
+- **Navigation on long pages**: a sticky “On this page” bar shows the section being read with a progress line and a jump menu; closed sections open by themselves, with a smooth animation, as the reader reaches them (nothing is closed for you, and reduced-motion settings are respected).
 - **Offline**: installable as a PWA when served over HTTPS.
 
 ## Contact
@@ -43,13 +44,17 @@ js/data/practices.js       Best-practices organizations: frameworks adopted, str
 js/data/logos.js           Organization logos (inline SVG wordmarks marked public domain on Wikimedia Commons)
 js/data/raid-log.js        RAID log page (PM Tools)
 js/data/power-interest.js  Expanded Power–interest matrix page (replaces the short entry in topics.js)
-js/data/salience.js        Stakeholder Salience Model page (PM Tools)
+js/data/salience.js        Stakeholder Salience Model page (PM Tools); its classes table is shown inside the interactive diagram section
+js/data/raci-rapid.js      Researched RACI matrix page (with variants) and RAPID matrix page; loads before waterfall.js
+js/data/tools-lab.js       Texts, examples and rating scales for the interactive labs ([English, Chinese] pairs)
 js/version.js              Date of the last update (the Pages workflow overwrites it with the build date)
 js/data/waterfall.js       Waterfall model page and glossary, its columns in the comparison tables and each organization's waterfall row (applied as a patch to the other data, in English and Chinese)
 js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
 js/data/guide.js           Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
+js/labs.js                 Interactive labs for the PM Tools pages (power–interest, RACI, RAPID, RAID log); texts in js/data/tools-lab.js
+js/diagram.js              Interactive salience diagram (Venn of power, legitimacy, urgency; definitions on hover, click and keyboard)
 js/ui-extras.js            Search suggestions, footer, skip link, copy and cite, back to top, print
 js/core.js                 Utilities, sidebar, evidence labels, section renderer
 js/glossary.js             Merges glossary data, glossary tables and the Glossary page

@@ -57,6 +57,7 @@ function renderTopic(id){
     <nav class="pager" aria-label="${tr("More in {g}",{g:esc(GN[t.group])})}">${prev?`<a href="#${prev}"><small>${tr("Previous")}</small>${esc(TOPICS[prev].title)}</a>`:"<span></span>"}${next?`<a class="next" href="#${next}"><small>${tr("Next")}</small>${esc(TOPICS[next].title)}</a>`:"<span></span>"}</nav>
   </article>`;
   collapsify();
+  if(typeof labsInit==="function")labsInit(main);
   buildToc();
 }
 /** Turn each content block into a collapsible section: the first two open, the rest closed, with expand/collapse all. */
@@ -69,17 +70,70 @@ function collapsify(){
     d.append(sm,...sec.childNodes);sec.replaceWith(d);
   });
 }
-/** "On this page" chips: jump to a section and highlight the one being read. */
+/** Open or close a section with a smooth height animation (instant when the reader prefers reduced motion or the browser cannot animate). */
+function foldAnim(d,open){
+  if(!d)return;
+  const busy=!!d.__a,cur=busy?d.getBoundingClientRect().height:null;
+  if(!busy&&d.open===open)return;
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(busy){d.__a.cancel();d.__a=null;d.style.overflow="";d.style.boxSizing="";}
+  if(reduce||!d.animate){d.open=open;return;}
+  let from=cur!==null?cur:d.offsetHeight,to;
+  if(open){d.open=true;to=d.offsetHeight;}
+  else{d.open=false;to=d.offsetHeight;d.open=true;}
+  if(from===to){d.open=open;return;}
+  d.__goal=open;d.dataset.goal=open?"open":"close";
+  d.style.overflow="hidden";d.style.boxSizing="border-box";
+  const a=d.__a=d.animate([{height:from+"px"},{height:to+"px"}],{duration:260,easing:"cubic-bezier(.2,0,0,1)"});
+  const end=()=>{d.style.overflow="";d.style.boxSizing="";delete d.dataset.goal;};
+  a.onfinish=()=>{if(d.__a!==a)return;d.__a=null;end();d.open=open;};
+  a.oncancel=()=>{if(d.__a===a){d.__a=null;end();}};
+}
+document.addEventListener("click",e=>{
+  const sm=e.target.closest&&e.target.closest("details.fold > summary");
+  if(!sm)return;
+  e.preventDefault();
+  const d=sm.parentElement;
+  foldAnim(d,!(d.__a?d.__goal:d.open));
+});
+/** "On this page": one compact bar showing the section being read, with a menu to jump. Sections open by themselves as you reach them. */
 function buildToc(){
   const toc=main.querySelector(".toc"),hs=[...main.querySelectorAll(".fold > summary")];
   if(!toc)return;
   if(hs.length<3){toc.remove();return;}
-    toc.innerHTML=hs.map((h,i)=>`<a href="#sec-${i}" data-sec="sec-${i}">${esc(h.textContent)}</a>`).join("")+`<button class="toc-all" type="button" data-act="fold-all">${tr("Expand all")}</button>`;
-  toc.addEventListener("click",e=>{const a=e.target.closest("a[data-sec]");if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.sec);el.open=true;el.scrollIntoView({behavior:(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});
-  toc.addEventListener("click",e=>{const b=e.target.closest('[data-act="fold-all"]');if(!b)return;const open=b.textContent===tr("Expand all");main.querySelectorAll(".fold").forEach(d=>{d.open=open;});b.textContent=tr(open?"Collapse all":"Expand all");});
+  const secs=hs.map(h=>h.parentElement),reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  toc.innerHTML=`<button class="toc-cur" type="button" aria-expanded="false" aria-controls="toc-menu" aria-haspopup="true"><span class="toc-lbl">${tr("On this page")}</span><span class="toc-now"></span><span class="toc-n"></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><span class="toc-bar" aria-hidden="true"><i></i></span><ol class="toc-menu" id="toc-menu" hidden>${hs.map((h,i)=>`<li><a href="#sec-${i}" data-sec="sec-${i}">${esc(h.textContent)}</a></li>`).join("")}</ol>`;
+  const btn=toc.querySelector(".toc-cur"),menu=toc.querySelector(".toc-menu");
+  let cur=-1;
+  const setCur=i=>{
+    if(i===cur)return;cur=i;
+    toc.querySelector(".toc-now").textContent=hs[i].textContent;
+    toc.querySelector(".toc-n").textContent=(i+1)+" / "+hs.length;
+    toc.querySelector(".toc-bar i").style.width=((i+1)/hs.length*100)+"%";
+    menu.querySelectorAll("a").forEach((l,k)=>{if(k===i)l.setAttribute("aria-current","true");else l.removeAttribute("aria-current");});
+  };
+  const close=()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false");};
+  btn.addEventListener("click",()=>{const open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",String(open));if(open){const c=menu.querySelector('[aria-current="true"]');if(c&&c.scrollIntoView)c.scrollIntoView({block:"nearest"});}});
+  menu.addEventListener("click",e=>{
+    const a=e.target.closest("a[data-sec]");if(!a)return;
+    e.preventDefault();close();
+    const el=document.getElementById(a.dataset.sec);foldAnim(el,true);setCur(secs.indexOf(el));
+    if(el.scrollIntoView)el.scrollIntoView({behavior:reduce?"auto":"smooth"});
+  });
+  toc.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){close();btn.focus();}});
+  document.addEventListener("click",e=>{if(!toc.isConnected)return;if(!menu.hidden&&!toc.contains(e.target))close();});
+  setCur(0);
   if("IntersectionObserver" in window){
-    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){toc.querySelectorAll("a").forEach(l=>l.removeAttribute("aria-current"));const l=toc.querySelector(`[data-sec="${en.target.id}"]`);if(l)l.setAttribute("aria-current","true");}}),{rootMargin:"-20% 0px -70% 0px"});
-    hs.forEach(h=>io.observe(h.parentElement));
+    /* the section that reaches the upper part of the screen becomes current and opens if it was closed (nothing is ever closed for you) */
+    const io=new IntersectionObserver(es=>{
+      const hit=es.filter(en=>en.isIntersecting).map(en=>secs.indexOf(en.target)).sort((a,b)=>a-b);
+      if(!hit.length)return;
+      const i=hit[hit.length-1];setCur(i);
+      hit.forEach(k=>{if(!secs[k].open&&!secs[k].__a&&secs[k].dataset.keepShut!=="1")foldAnim(secs[k],true);});
+    },{rootMargin:"-8% 0px -50% 0px"});
+    secs.forEach(d=>io.observe(d));
+    /* a section the reader closes on purpose stays closed while it is still on screen */
+    secs.forEach(d=>d.addEventListener("toggle",()=>{if(!d.open)d.dataset.keepShut="1";else delete d.dataset.keepShut;}));
   }
 }
 

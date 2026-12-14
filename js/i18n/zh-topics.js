@@ -1169,89 +1169,857 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "raci": {
-"group": "people",
-"title": "RACI 矩阵",
+"group": "tools",
+"title": "RACI matrix",
 "tagline": "谁做什么：用一张矩阵厘清每项活动的归属。",
 "sections": [
 {
 "t": "p",
-"x": "RACI 矩阵把活动或可交付成果列在行，把角色列在列。每个单元格说明该角色如何参与。它能避免交付中最常见的两种失误：没人负责的工作，以及人人都以为自己负责的工作。"
+"x": "RACI 矩阵，也称责任分配矩阵或线性责任图，以行列出活动或可交付成果，以列列出角色，每个单元格说明该角色如何参与。《PMBOK 指南》术语表将 RACI 图定义为责任分配矩阵的一种常见类型，PMI、APM、高校以及英国政府的 Teal Book 都有介绍。我们查阅的资料对其确切起源说法不一或没有记载，因此我们不作断言。四个字母分别是：执行（R，做事的人）、负责（A，对结果负责）、咨询（C，双向输入）和知会（I，单向通报）。团队用它来避免无人负责的工作和人人都以为归自己的工作，并在交付开始前就角色达成一致。"
+},
+{
+"t": "raci-lab",
+"h": "字母与变体",
+"variants": [
+{
+"id": "raci",
+"name": "RACI",
+"letters": [
+[
+"R",
+"执行（Responsible）",
+"承担任务或可交付成果；可以有多人，但建议控制人数。"
+],
+[
+"A",
+"负责（Accountable）",
+"对结果负责并签字确认；每项活动有且仅有一人。"
+],
+[
+"C",
+"咨询（Consulted）",
+"在活动完成或决策作出前提供意见（双向沟通）。"
+],
+[
+"I",
+"知会（Informed）",
+"获得进展通报，通常在事后（单向沟通）。"
+]
+],
+"rule": "每项活动有且仅有一个 A，至少有一个 R；仅在确有需要时才添加 C 和 I。",
+"changes": "",
+"useWhen": "我们的建议：大多数项目和流程的默认选择，尤其是当核心问题是谁做事、谁负责时。",
+"sources": [
+[
+"Cornell IT: RACI and RASCI definitions",
+"https://it.cornell.edu/index.php/it-service-management/raci-and-rasci-definitions"
+],
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+],
+[
+"Stakeholder Map: RACI chart (cites Smith and Erwin, Role & Responsibility Charting)",
+"https://www.stakeholdermap.com/business/raci-chart.html"
+]
+],
+"caveat": "各来源的措辞略有差异（例如 R 和 A 能否由同一人担任；康奈尔大学允许）。维基百科没有给出单一起源；Smith 和 Erwin（一篇 PMI 分会论文）是我们见到的被引用最多的实践者定义，但我们只看到二手引用。",
+"example": [
+[
+"A",
+"R",
+"C",
+"",
+"I"
+],
+[
+"I",
+"C",
+"A",
+"R",
+"C"
+],
+[
+"",
+"A",
+"C",
+"R",
+"I"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"C"
+],
+[
+"",
+"C",
+"",
+"R",
+"A"
+],
+[
+"A",
+"R",
+"C",
+"C",
+"C"
+],
+[
+"I",
+"C",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"id": "rasci",
+"name": "RASCI（也称 RACIS、RASIC）",
+"letters": [
+[
+"R",
+"执行（Responsible）",
+"执行工作，也可以提出建议。"
+],
+[
+"A",
+"负责（Accountable）",
+"对结果负责；每项一人。"
+],
+[
+"S",
+"支持（Support；苏格兰医疗改进署和康奈尔大学用 Support，滑铁卢大学用 Supportive）",
+"为执行者提供实际协助或资源，但不对结果负责。"
+],
+[
+"C",
+"咨询（Consulted）",
+"在工作完成或决策作出前提供意见。"
+],
+[
+"I",
+"知会（Informed）",
+"接收进展通报。"
+]
+],
+"rule": "仍然只有一个 A；尽量保持一个明确的 R，并用 S 表示协助者。",
+"changes": "增加第五种角色 S，使协助者既区别于顾问（C），也区别于实际做事的人（R）。",
+"useWhen": "苏格兰医疗改进署建议将其用于涉及多项服务或外部合作方的大型或复杂项目。我们的建议：当有多人切实协助 R、否则会让 R 或 C 负担过重时使用。",
+"sources": [
+[
+"Healthcare Improvement Scotland: RASCI matrix",
+"https://www.healthcareimprovementscotland.scot/improving-care/scottish-approach-to-change/tools-and-resources/tools-and-resources-library/rasci-matrix/"
+],
+[
+"Cornell IT: RACI and RASCI definitions",
+"https://it.cornell.edu/index.php/it-service-management/raci-and-rasci-definitions"
+],
+[
+"Umbrex: RASCI / RASCI-VS variants",
+"https://umbrex.com/resources/frameworks/organization-frameworks/rasci-rasci-vs-variants/"
+],
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+]
+],
+"caveat": "S 的拼写因来源而异，可能是 Support、Supportive 或 Supporting。维基百科将 RACIS、RASCI、RASIC 和 RASI 列为字母顺序不同的同一思路（引用 Hightower 2008 和 Baker 2009，我们未查阅）。",
+"example": [
+[
+"A",
+"R",
+"C",
+"",
+"I"
+],
+[
+"I",
+"S",
+"A",
+"R",
+"C"
+],
+[
+"",
+"A",
+"C",
+"R",
+"S"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"S"
+],
+[
+"",
+"S",
+"",
+"R",
+"A"
+],
+[
+"A",
+"R",
+"C",
+"S",
+"C"
+],
+[
+"I",
+"S",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"id": "raci-vs",
+"name": "RACI-VS（也称 RASCI-VS、RACI-VSL）",
+"letters": [
+[
+"R",
+"执行（Responsible）",
+"同 RACI。"
+],
+[
+"A",
+"负责（Accountable）",
+"同 RACI。"
+],
+[
+"C",
+"咨询（Consulted）",
+"同 RACI。"
+],
+[
+"I",
+"知会（Informed）",
+"同 RACI。"
+],
+[
+"V",
+"核实 / 核实者（Verify / Verifier）",
+"对照既定标准或要求独立检查产出；Umbrex 称其确认的是符合性，而非商业价值。"
+],
+[
+"S",
+"签批 / 签批人（Sign-off / Signatory）",
+"给予正式授权（Umbrex：在法规或合同要求时）；Designing Buildings 称签批人是对核实者的决定签字确认。"
+]
+],
+"rule": "仍然只有一个 A；V 和 S 是额外的检查点，不能替代 A。",
+"changes": "在工作完成后增加独立核实步骤和正式签批步骤。",
+"useWhen": "Umbrex 给出的典型场景是受监管、安全或高风险的环境（例如 GMP 放行、数据保护影响评估、安全论证）。我们的建议：仅在规则或合同要求独立检查时使用，否则只会增加文书工作。",
+"sources": [
+[
+"Umbrex: RASCI / RASCI-VS variants",
+"https://umbrex.com/resources/frameworks/organization-frameworks/rasci-rasci-vs-variants/"
+],
+[
+"Designing Buildings: RACI matrix",
+"https://www.designingbuildings.co.uk/wiki/RACI_matrix"
+],
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+]
+],
+"caveat": "各来源对字母的说法不一。Umbrex 基于 RASCI（所以 S 既可能指 Support 也可能指 Sign-off，Umbrex 自己也指出了这一冲突）；Designing Buildings 将 RACI-VS 定义为 RACI 加 V 和 S（Signatory）；维基百科只列出 RACI-VSL（Verifier 和 Signatory），且未解释 L。这些变体都没有正式标准。",
+"example": [
+[
+"A",
+"R",
+"V",
+"",
+"I"
+],
+[
+"I",
+"C",
+"A",
+"R",
+"V"
+],
+[
+"",
+"A",
+"V",
+"R",
+"I"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"V"
+],
+[
+"",
+"V",
+"",
+"R",
+"A"
+],
+[
+"A",
+"R",
+"V",
+"C",
+"S"
+],
+[
+"S",
+"C",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"id": "cairo",
+"name": "CAIRO / RACIO",
+"letters": [
+[
+"C",
+"咨询（Consulted）",
+"同 RACI。"
+],
+[
+"A",
+"负责（Accountable）",
+"同 RACI。"
+],
+[
+"I",
+"知会（Informed）",
+"同 RACI。"
+],
+[
+"R",
+"执行（Responsible）",
+"同 RACI。"
+],
+[
+"O",
+"置身事外（Out of the loop；维基百科还称 Omitted）",
+"被有意排除在流程之外的人。"
+]
+],
+"rule": "与 RACI 一样，只设一个 A。",
+"changes": "增加明确的 O，记录谁被有意排除在某项活动及其沟通之外。",
+"useWhen": "我们的建议：在干系人众多的清单中，当你想表明把某人排除在外是有意为之而非疏漏时，这很有用。其使用证据不多。",
+"sources": [
+[
+"Designing Buildings: RACI matrix",
+"https://www.designingbuildings.co.uk/wiki/RACI_matrix"
+],
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+]
+],
+"caveat": "只有维基百科（引用 Bolman 2008 和 Dickstein 2008，我们未查阅）和一个维基类页面介绍过它。维基百科称其为 Omitted 或 Out-of-the-loop；Designing Buildings 称其为 Out of the loop，并提到 CAIROS（CAIRO 加 Support）。",
+"example": [
+[
+"A",
+"R",
+"C",
+"O",
+"I"
+],
+[
+"I",
+"C",
+"A",
+"R",
+"C"
+],
+[
+"O",
+"A",
+"C",
+"R",
+"I"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"C"
+],
+[
+"O",
+"C",
+"O",
+"R",
+"A"
+],
+[
+"A",
+"R",
+"C",
+"C",
+"C"
+],
+[
+"I",
+"C",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"id": "paris",
+"name": "PARIS",
+"letters": [
+[
+"P",
+"参与者（Participant）",
+"参与完成工作。"
+],
+[
+"A",
+"负责（Accountable）",
+"对结果负责。"
+],
+[
+"R",
+"需要评审（Review required）",
+"必须评审工作成果。"
+],
+[
+"I",
+"需要输入（Input required）",
+"必须征询其意见。"
+],
+[
+"S",
+"需要签批（Sign-off required）",
+"必须签字批准。"
+]
+],
+"rule": "我们查阅的资料中未说明。",
+"changes": "用参与、评审、输入和签批角色取代 R/C/I 的划分，使审批步骤更加明确。",
+"useWhen": "我们的建议：仅具历史参考价值，是一种早期变体；如今我们会使用 RACI 或 RACI-VS。",
+"sources": [
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+]
+],
+"caveat": "证据薄弱：维基百科是我们查阅过的唯一来源。它将 PARIS 归于 PMBOK Guide（2000）第 111 页，我们无法核实。我们没有找到权威的原始定义。",
+"example": [
+[
+"A",
+"P",
+"I",
+"",
+"R"
+],
+[
+"R",
+"I",
+"A",
+"P",
+"I"
+],
+[
+"",
+"A",
+"I",
+"P",
+"R"
+],
+[
+"R",
+"A",
+"I",
+"P",
+"I"
+],
+[
+"",
+"I",
+"",
+"P",
+"A"
+],
+[
+"S",
+"A",
+"I",
+"I",
+"R"
+],
+[
+"R",
+"I",
+"R",
+"P",
+"A"
+]
+]
+},
+{
+"id": "daci",
+"name": "DACI",
+"letters": [
+[
+"D",
+"驱动者（Driver）",
+"主导决策过程：让干系人了解情况，收集信息，推动问题得到解答、行动得到落实。"
+],
+[
+"A",
+"批准者（Approver）",
+"对决策拥有最终决定权的唯一一人。"
+],
+[
+"C",
+"贡献者（Contributors）",
+"掌握有助于决策的知识的人。"
+],
+[
+"I",
+"知会（Informed）",
+"受决策影响、决策作出后会被告知的人。"
+]
+],
+"rule": "每项决策只设一名批准者。",
+"changes": "将角色分配给决策而非项目活动，并以驱动者和批准者取代 R/A。",
+"useWhen": "Atlassian 将其用于团队决策。我们的建议：用于一次性选择（工具选型、范围取舍），交付工作仍使用 RACI。",
+"sources": [
+[
+"Atlassian Team Playbook: DACI",
+"https://www.atlassian.com/team-playbook/plays/daci"
+],
+[
+"Wikipedia: Responsibility assignment matrix",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+]
+],
+"caveat": "维基百科将 DACI 归于 Kendrick（2006），我们未查阅。Atlassian 的 playbook 引用了麦肯锡关于 DACI 成功率的数字，但我们无法追溯到相应研究，因此不采用。注意冲突：滑铁卢大学的 DRACI 中 D 表示 Decision，而不是 Driver。",
+"example": [
+[
+"A",
+"D",
+"C",
+"",
+"I"
+],
+[
+"I",
+"C",
+"A",
+"D",
+"C"
+],
+[
+"",
+"A",
+"C",
+"D",
+"I"
+],
+[
+"I",
+"A",
+"C",
+"D",
+"C"
+],
+[
+"",
+"C",
+"",
+"D",
+"A"
+],
+[
+"A",
+"D",
+"C",
+"C",
+"C"
+],
+[
+"I",
+"C",
+"I",
+"D",
+"A"
+]
+]
+},
+{
+"id": "draci",
+"name": "DRACI（及 DRASCI）",
+"letters": [
+[
+"D",
+"决定者（Decision）",
+"作出决定并使组织承诺采取行动。"
+],
+[
+"R",
+"执行（Responsible）",
+"拥有该问题或项目，并协调或完成工作。"
+],
+[
+"A",
+"负责（Accountable）",
+"R 所汇报的人；对工作签字确认。"
+],
+[
+"S",
+"支持（Supportive，可选）",
+"提供资源或支持实施；加入后即为 DRASCI。"
+],
+[
+"C",
+"咨询（Consulted）",
+"拥有所需信息或能力，在活动开始前被咨询。"
+],
+[
+"I",
+"知会（Informed）",
+"必须被告知结果，但不被咨询。"
+]
+],
+"rule": "每个流程有且仅有一个 A；通过拆分流程解决重叠，通过明确由哪个角色负责来解决空白。",
+"changes": "在 RACI 之前增加决定（Decision）角色。",
+"useWhen": "我们的建议：当决策本身需要一个与交付工作者分开的明确负责人时使用。",
+"sources": [
+[
+"University of Waterloo IST PMO: Identifying roles and responsibilities",
+"https://uwaterloo.ca/ist-project-management-office/tools-and-templates/tools/identifying-roles-and-responsibilities"
+]
+],
+"caveat": "在我们的来源中只有滑铁卢大学的指南介绍过它。其 D 表示 Decision，而 DACI 的 D 表示 Driver。",
+"example": [
+[
+"D",
+"C",
+"A",
+"R",
+"I"
+],
+[
+"D",
+"C",
+"A",
+"R",
+"C"
+],
+[
+"",
+"A",
+"C",
+"R",
+"S"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"S"
+],
+[
+"",
+"S",
+"",
+"R",
+"A"
+],
+[
+"D",
+"A",
+"C",
+"R",
+"C"
+],
+[
+"I",
+"C",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"id": "praci",
+"name": "PRACI",
+"letters": [
+[
+"P",
+"参与（Participate）",
+"需要参与任务的准备工作（根据文章措辞推断；文章并未逐一说明各字母）。"
+],
+[
+"R",
+"执行（Responsible）",
+"完成任务。"
+],
+[
+"A",
+"负责（Accountable）",
+"对任务负责；每项任务有且仅有一人。"
+],
+[
+"C",
+"咨询（Consulted）",
+"征求其意见。"
+],
+[
+"I",
+"知会（Informed）",
+"持续获得通报。"
+]
+],
+"rule": "每项任务需要一个 A 和一个 R；A 绝不超过一个。",
+"changes": "增加 P，表示必须参与准备工作但不是 R 的人。",
+"useWhen": "我们的建议：与 RASCI 的 S 思路相近；二选一，不要同时使用。",
+"sources": [
+[
+"APM: The PRACI matrix (Robert Chapman, 1 May 2024)",
+"https://www.apm.org.uk/blog/the-praci-matrix-your-blueprint-for-realisation-of-a-project-s-objectives/"
+]
+],
+"caveat": "仅有一篇 APM 博客文章；其中没有正式定义各字母，因此 P 的含义是我们的解读。我们没有找到第二个来源。",
+"example": [
+[
+"A",
+"R",
+"C",
+"P",
+"I"
+],
+[
+"I",
+"C",
+"A",
+"R",
+"P"
+],
+[
+"",
+"A",
+"C",
+"R",
+"P"
+],
+[
+"I",
+"A",
+"C",
+"R",
+"P"
+],
+[
+"",
+"P",
+"",
+"R",
+"A"
+],
+[
+"A",
+"R",
+"C",
+"P",
+"C"
+],
+[
+"I",
+"P",
+"I",
+"R",
+"A"
+]
+]
+}
+]
 },
 {
 "t": "list",
-"h": "四个字母",
+"h": "为什么使用",
 "i": [
 [
-"R – 执行（Responsible）",
-"负责做事。可以是多人。"
+"归属清晰",
+"为每项活动指定唯一的负责（A）人，既消除了任务无人负责的空白，也消除了两个人都以为自己说了算的重叠；滑铁卢大学和苏格兰医疗改进署（Healthcare Improvement Scotland）的指南都把这一点作为首要规则。"
 ],
 [
-"A – 负责（Accountable）",
-"对结果负责，批准并承担责任。每项活动有且只有一人。"
+"空白与重叠一目了然",
+"滑铁卢大学建议检查矩阵中的空白（没有 A）和重叠（多个 A）并加以解决，例如把一个流程拆分为若干子流程。"
 ],
 [
-"C – 咨询（Consulted）",
-"在工作前或工作中提供意见；双向沟通。"
+"角色模糊是已知的代价",
+"Tubré 和 Collins（2000）的元分析发现，角色模糊与工作绩效呈负相关（rho = −.21），因此明确角色可以应对一个有据可查的问题；该研究针对的是工作岗位，而非 RACI。"
 ],
 [
-"I – 知会（Informed）",
-"随时了解进展或决定；单向沟通。"
+"减少无谓的会议",
+"苏格兰医疗改进署指出，明确谁是咨询对象、谁只需知会，有助于避免瓶颈和不必要的会议。"
+],
+[
+"检查产能与干系人",
+"同一份指南建议扫描承担大量任务的人员以发现超负荷，并借助矩阵确保合适的人参与进来。"
+],
+[
+"治理的共同参照",
+"英国 Teal Book 建议在治理框架中使用 RACI，说明决策中谁执行、谁负责、谁被咨询、谁被知会。PMBOK 将责任分配矩阵列为标准的资源规划工具。"
 ]
 ]
 },
 {
 "t": "steps",
-"h": "建立 RACI",
+"h": "如何使用",
 "i": [
 [
-"列出活动",
-"使用可交付成果或决策，而不是“测试”这类模糊的领域。"
+"列出活动和可交付成果",
+"写具体的产出和决策，例如“编制解决方案设计”，而不是“测试”这类含糊的领域；按发生顺序列出，以减少后期才发现遗漏工作的可能。"
 ],
 [
-"列出角色",
-"使用角色而不是姓名，这样人员变动后矩阵依然有效。"
+"列角色，而不是姓名",
+"把角色放在顶部，这样人员变动后矩阵依然有效；姓名另列一张清单。"
 ],
 [
 "先分配 A",
-"每一行只有一个负责人。"
+"每一行只指定一个负责角色；如果两个角色似乎都要负责，就把该行拆成更小的活动，正如滑铁卢大学的指南所建议的。"
 ],
 [
-"再分配 R，然后是 C 和 I",
-"C 和 I 要精简；每多一个 C 都会拖慢进度。"
+"再分配 R",
+"至少指定一个做事的角色；工作量小时，A 和 R 可以是同一个角色。"
 ],
 [
-"验证",
-"与被点名的人逐项过一遍并调整。"
+"谨慎添加 C 和 I",
+"只有其意见会改变结果的角色才列为咨询，只有需要结果的角色才列为知会；每多一个 C 就多一份等待时间。"
+],
+[
+"运行检查",
+"检查是否有没有 A、有多个 A 或没有 R 的行，是否有全是 A 的列、没有任何字母的列，以及有很多 C 的行（见“需要运行的检查”）。"
+],
+[
+"与相关人员确认",
+"一起过一遍矩阵，确认每个人都接受自己的角色；APM 的指南提醒，要警惕未经确认的角色以及过晚咨询相关人员。"
 ],
 [
 "发布并定期回顾",
-"在阶段边界或团队变动时复查。"
-]
-]
-},
-{
-"t": "list",
-"h": "需要做的检查",
-"i": [
-[
-"没有 A 或有多个 A",
-"归属不清；开工前先修正。"
-],
-[
-"没有 R",
-"没人会做这项工作。"
-],
-[
-"C 太多",
-"决策会变慢；只保留真正有价值的人。"
-],
-[
-"一列全是 A",
-"该角色成为瓶颈；请授权下放。"
-],
-[
-"一列没有任何字母",
-"这个项目真的需要该角色吗？"
+"与团队和干系人共享，把它当作动态文档，并在阶段关口、范围变更或团队变动时复审。"
 ]
 ]
 },
@@ -1268,7 +2036,7 @@ Object.assign(ZH_TOPICS,{
 ],
 "rows": [
 [
-"批准商业论证",
+"批准迁移商业论证",
 "A",
 "R",
 "C",
@@ -1276,7 +2044,7 @@ Object.assign(ZH_TOPICS,{
 "I"
 ],
 [
-"制定解决方案设计",
+"编制目标服务台设计",
 "I",
 "C",
 "A",
@@ -1284,12 +2052,28 @@ Object.assign(ZH_TOPICS,{
 "C"
 ],
 [
-"构建与测试",
+"配置并迁移平台",
 "",
 "A",
 "C",
 "R",
 "I"
+],
+[
+"在一个支持小组试点",
+"I",
+"A",
+"C",
+"R",
+"C"
+],
+[
+"培训服务台坐席",
+"",
+"C",
+"",
+"R",
+"A"
 ],
 [
 "上线决策",
@@ -1298,12 +2082,94 @@ Object.assign(ZH_TOPICS,{
 "C",
 "C",
 "C"
+],
+[
+"移交运维",
+"I",
+"C",
+"I",
+"R",
+"A"
+]
+]
+},
+{
+"t": "list",
+"h": "需要运行的检查",
+"i": [
+[
+"没有 A 或有多个 A",
+"归属不清；在工作开始前修正，或拆分活动，使每一部分都有唯一的负责人。"
+],
+[
+"没有 R",
+"没人会做这项工作；补上真正会做的角色。"
+],
+[
+"C 过多",
+"决策会变慢；精简为其意见确实会改变结果的角色。"
+],
+[
+"整列都是 A",
+"该角色是瓶颈；请授权或拆分活动。"
+],
+[
+"整列没有任何字母",
+"这个项目真的需要该角色吗，还是在某些行里被遗忘了？"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"每一行只设一个 A",
+"滑铁卢大学、苏格兰医疗改进署、牛津大学和 PMI 风格的指南都把唯一负责人视为核心规则。"
+],
+[
+"与相关人员一起制定",
+"APM 建议协作完成矩阵，并确认每个人都接受自己的角色，这样可以避免日后出现不愉快的意外。"
+],
+[
+"让它保持为动态文档",
+"苏格兰医疗改进署建议随人员变化更新；在阶段关口复审。"
+],
+[
+"用在归属确实不清的地方",
+"大型、跨团队或多供应商的工作受益最大；在混合式项目中，治理和交接采用轻量 RACI，敏捷团队内部则沿用各自的职责，并说明两者的衔接，例如产品负责人是待办列表内容的 A。"
+],
+[
+"与决策关联起来",
+"对少数跨团队的决策，配合 RAPID 或授权方案使用。"
+]
+],
+"donts": [
+[
+"不要做一次就归档",
+"APM 把将矩阵视为一次性工作列为常见错误；它很快就会过时。"
+],
+[
+"不要填满每个单元格",
+"过多的 C 和 I 会拖慢决策，并让人被通报淹没。"
+],
+[
+"不要列人名代替角色",
+"与姓名绑定的矩阵在有人离开时就会失效。"
+],
+[
+"不要强加给小型、成熟的 Scrum 团队",
+"实践者的资料认为固定的矩阵有悖于自我管理；这只是观点，并非经过检验的证据。"
+],
+[
+"不要假设它能改善结果",
+"我们没有找到任何研究表明使用 RACI 本身能改善项目结果；它是帮助厘清的工具，而不是绩效的证明。"
 ]
 ]
 },
 {
 "t": "table",
-"h": "各项目管理框架如何看待 RACI",
+"h": "项目管理框架如何对待 RACI",
 "head": [
 "框架",
 "如何分配角色和职责",
@@ -1312,58 +2178,164 @@ Object.assign(ZH_TOPICS,{
 "rows": [
 [
 "PMI / PMBOK",
-"责任分配矩阵是资源规划中的一种正式工具。RACI 是最知名的格式，此外还有层级式和文本式图表。",
+"责任分配矩阵是资源规划中的一种命名工具。RACI 是最知名的格式，此外还有层级型和文本型图表。",
 "直接：RACI 是责任分配矩阵的标准示例。"
 ],
 [
 "PRINCE2",
 "角色和职责以角色描述的形式写在项目管理团队结构中。执行人是唯一的问责点。",
-"兼容：PRINCE2 并不规定使用矩阵，但团队常为阶段级工作补充 RACI。"
+"兼容：PRINCE2 不规定矩阵，但团队常为阶段层面的工作增加 RACI。"
 ],
 [
 "Scrum",
-"三种问责角色：产品负责人、Scrum Master 和开发者。开发者自行规划并决定如何完成工作，因此不需要矩阵。",
-"弱：这些问责角色取代了 RACI。每个领域只有一个负责人，例如产品负责人负责产品待办列表。"
+"三种职责：产品负责人、Scrum Master 和开发者。开发者自行规划并决定工作如何完成，因此不需要矩阵。",
+"弱：这些职责取代了 RACI。每个领域有一个负责人，例如产品负责人负责产品待办列表。"
 ],
 [
 "SAFe",
 "角色按层级定义：团队、ART、解决方案和组合。其原则之一是分散决策。",
-"部分：适用于跨 ART 工作和治理，但不是 SAFe 的工件。"
+"部分：适用于跨 ART 的工作和治理，但不是 SAFe 的工件。"
 ],
 [
 "看板",
 "角色是可选的。看板上的明确策略规定了每个阶段谁可以做什么。",
-"弱：策略起到了矩阵的作用；RACI 可用于记录团队之间的交接。"
+"弱：策略发挥了矩阵的作用；RACI 可用于记录团队之间的交接。"
 ],
 [
 "ITIL",
-"各实践描述所涉及的角色，组织通常会为变更和事件管理等流程角色补充 RACI 矩阵。",
-"常见：分配流程角色的典型做法，但 ITIL 并未强制要求。"
+"各项实践描述所涉及的角色，组织通常会为变更和事件管理等流程角色增加 RACI 矩阵。",
+"常见：分配流程角色的典型方式，但 ITIL 并未强制要求。"
 ]
 ]
 },
 {
 "t": "note",
-"h": "混合式提示",
-"x": "在混合式项目中，为治理和团队之间的交接保留一份轻量 RACI，让敏捷团队在内部使用自己的问责角色。要明确说明两者的衔接点，例如产品负责人是待办列表内容的 A。"
+"h": "来源质量",
+"x": "这些操作要点（只设一个 A、至少一个 R、列角色而非姓名、复审矩阵）在 PMI、APM、英国政府、苏格兰国民医疗服务体系（NHS Scotland）和高校的指南中是一致的，因此作为实践有充分依据。但 RACI 能改善项目结果的证据很薄弱：我们没有找到关于 RACI 使用的实证研究，所列学术文献涉及的是角色模糊、角色清晰度以及一般意义上的职责。我们无法核实该技术的起源（各来源说法不一），也无法打开 PMI 博客文章、康奈尔大学页面和 SAGE 文章页面；对这些内容我们依据的是搜索结果文本，引用前请自行核对。Atlassian 的 DACI 页面属于厂商材料，其效益说法未经验证。对于这些变体，目前没有正式标准。RACI、RASCI、DACI、DRACI 和 PRACI 各至少有一个我们打开过的页面介绍；RACI-VS、CAIRO 和 PARIS 仅依据 Umbrex、Designing Buildings 或维基百科，而且各来源的字母含义不同，请确认你所在的组织使用哪种含义。我们没有收录 RACI+F、RAVCI、RAEW 和 RACIQ，因为找不到足够的依据。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Identifying roles and responsibilities (DRACI)",
+"滑铁卢大学 IST 项目管理办公室。每项活动一个 A，空白与重叠，可选的支持和决定角色。",
+"https://uwaterloo.ca/ist-project-management-office/tools-and-templates/tools/identifying-roles-and-responsibilities"
+],
+[
+"The PRACI matrix: your blueprint for realisation of a project’s objectives",
+"Robert Chapman，APM（2024）。构建 RACI 的步骤和常见错误。",
+"https://www.apm.org.uk/blog/the-praci-matrix-your-blueprint-for-realisation-of-a-project-s-objectives/"
+],
+[
+"RASCI matrix",
+"苏格兰医疗改进署。工具页面：动态文档、唯一负责人，最适合大型或多方合作的项目。",
+"https://www.healthcareimprovementscotland.scot/improving-care/scottish-approach-to-change/tools-and-resources/tools-and-resources-library/rasci-matrix/"
+],
+[
+"Teal Book, chapter 4: governance and management",
+"英国政府项目交付指南。建议在治理框架中使用 RACI，并阐明 SRO 的责任和决策权。",
+"https://projectdelivery.gov.uk/teal-book/home/part-a-project-delivery-in-government/chapter-4-governance-and-management/"
+],
+[
+"Responsibility assignment matrix",
+"维基百科（二手来源）。各字母的定义及变体列表；未给出起源。",
+"https://en.wikipedia.org/wiki/RACI_matrix"
+],
+[
+"RACI and RASCI definitions",
+"康奈尔大学 IT 服务管理（仅通过搜索结果阅读）。RASCI 增加了“支持”字母。",
+"https://it.cornell.edu/index.php/it-service-management/raci-and-rasci-definitions"
+],
+[
+"Stakeholder management and RACI",
+"PMI 博客（2026 年 7 月；页面返回 403，仅有搜索结果文本）。每项任务四种角色，只有一个负责人。",
+"https://www.pmi.org/blog/stakeholder-management-raci"
+],
+[
+"DACI decision-making framework",
+"Atlassian Team Playbook（厂商）。驱动者、批准者、贡献者、知情者。",
+"https://www.atlassian.com/team-playbook/plays/daci"
+],
+[
+"Umbrex: RASCI / RASCI-VS variants",
+"定义 RASCI 和 RASCI-VS（Verify、Sign-off）并给出适用场景；未署名作者，并称起源不明。",
+"https://umbrex.com/resources/frameworks/organization-frameworks/rasci-rasci-vs-variants/"
+],
+[
+"Designing Buildings: RACI matrix",
+"定义 RASCI、CAIRO、CAIROS、RACI-VS（Verifier、Signatory）和 DACI；这些变体均未注明来源。",
+"https://www.designingbuildings.co.uk/wiki/RACI_matrix"
+],
+[
+"Stakeholder Map: RACI chart",
+"二手摘要，介绍 Smith 和 Erwin 的 Role & Responsibility Charting 对咨询和知会的定义。",
+"https://www.stakeholdermap.com/business/raci-chart.html"
+]
+]
+},
+{
+"t": "links",
+"h": "学术文献",
+"i": [
+[
+"Jackson and Schuler (1985) Revisited: A Meta-Analysis of the Relationships Between Role Ambiguity, Role Conflict, and Job Performance",
+"Tubré 和 Collins（2000）。Journal of Management 26(1)，155–169。发现角色模糊与工作绩效呈负相关（rho = −.21）；研究的是一般工作岗位，而非 RACI。",
+"https://journals.sagepub.com/doi/10.1177/014920630002600104"
+],
+[
+"A meta-analysis of work demand stressors and job performance: examining main and moderating effects",
+"Gilboa、Shirom、Fried 和 Cooper（2008）。Personnel Psychology。汇总多个样本，发现角色模糊和角色冲突与绩效呈负相关；大量差异仍无法解释。",
+"https://eprints.lancs.ac.uk/id/eprint/45119"
+],
+[
+"Role Conflict and Ambiguity in Complex Organizations",
+"Rizzo、House 和 Lirtzman（1970）。Administrative Science Quarterly 15(2)，150–163。后续研究所用角色模糊和角色冲突量表的经典来源；未检验 RACI。",
+"https://doi.org/10.2307/2391486"
+],
+[
+"Betwixt and between: Role conflict, role ambiguity and role definition in project-based dual-leadership structures",
+"Ebbers 和 Wijnberg（2017）。Human Relations。对电影行业项目角色的研究；表明模糊也能让人塑造自己的角色，因此清晰并不总是有益。",
+"https://journals.sagepub.com/doi/10.1177/0018726717692852"
+],
+[
+"Roles and Responsibilities in Project Steering Committees",
+"Stoppels、Bosch-Rekveldt、Mooi 和 Bakker（2026）。开放获取期刊文章（SAGE；代尔夫特理工大学知识库）。访谈发现指导委员会中的个人职责往往模糊且未明确化；仅为定性证据。",
+"https://repository.tudelft.nl/record/uuid:f9bd8f16-04d1-4fcb-8a8c-b4c47f24bb5f"
+],
+[
+"The centrality of communication norm alignment, role clarity, and trust in global project teams",
+"将角色清晰度与全球项目团队的团队成果联系起来（搜索摘要称涉及 33 个团队的 218 名员工）；我们未阅读全文，且其并未评估 RACI。Henderson、Stackman 和 Lindekilde（2016），International Journal of Project Management 34，1717–1730。",
+"https://doi.org/10.1016/j.ijproman.2016.09.012"
+],
+[
+"Design and Validation of a RACI Matrix for Responsibility Management in Matrix Project Organisations",
+"设计科学研究，在一家国际交付机构的三个项目组合中实施 RACI 矩阵（2023-2024）；我们只看到摘要，因此结论与局限未经核实，且仅限于一家机构，难以推广。Michałek（2026），Proceedings of the 34th International Conference on Information Systems Development。",
+"https://doi.org/10.62036/isd.2026.118"
+]
+]
 }
 ],
 "related": [
 "rapid",
 "power-interest",
+"raid-log",
+"stakeholder-salience",
+"role-map",
+"pmbok",
 "prince2",
 "scrum",
 "safe"
 ]
 },
 "rapid": {
-"group": "people",
-"title": "RAPID 矩阵",
+"group": "tools",
+"title": "RAPID matrix",
 "tagline": "决策如何做出：谁建议、谁同意、谁决定。",
 "sections": [
 {
 "t": "p",
-"x": "RAPID 由贝恩公司（Bain & Company）提出，用于厘清决策角色。RACI 关注如何做事，RAPID 关注如何做出某个具体决策。这些字母并不按流程顺序排列：先在各方输入下形成建议，再经同意、决定，最后执行。"
+"x": "RAPID 是贝恩公司（Bain & Company）的决策角色工具，由 Paul Rogers 和 Marcia Blenko 在《Who Has the D? How Clear Decision Roles Enhance Organizational Performance》（《哈佛商业评论》，2006 年 1 月）一文中提出，并在贝恩的著作《Decide & Deliver》（2010）中进一步发展；RAPID 是贝恩的注册商标。RACI 关注的是谁来做事，RAPID 关注的是某一项具体决策。五个角色是建议（Recommend）、同意（Agree）、执行（Perform）、输入（Input）和决定（Decide），这些字母并不按时间先后排列：贝恩表示，为了让缩写便于记忆，它在顺序上做了变通。按贝恩的指引来理解，一项决策从建议开始，经由输入完善，再经过所需的同意签字，到达唯一的决定者，然后交给执行者；贝恩并未公布固定的编号顺序。"
 },
 {
 "t": "list",
@@ -1371,49 +2343,145 @@ Object.assign(ZH_TOPICS,{
 "i": [
 [
 "R – 建议（Recommend）",
-"收集数据和意见，提出行动方案。通常承担大部分工作。"
+"主导整个流程：收集事实和输入，并为决定者形成建议。贝恩建议每项决策只指定一名建议者。"
 ],
 [
 "A – 同意（Agree）",
-"必须正式同意；拥有否决权。应谨慎使用，通常用于法律、监管或合规签批。"
+"建议在推进之前必须经其签字同意，通常出于法律、监管或合规要求。应谨慎使用；如果建议者与同意者无法达成一致，由决定者裁定。"
 ],
 [
 "P – 执行（Perform）",
-"决策做出后负责落实。"
+"决策做出后负责落实。贝恩建议尽快指定执行者，以免延误执行。"
 ],
 [
 "I – 输入（Input）",
-"向建议者提供事实和观点。不具约束力。"
+"提供专业知识、事实和观点，包括受决策影响或参与执行的人员。可以影响建议，但没有否决权。"
 ],
 [
 "D – 决定（Decide）",
-"做出最终决定并代表组织承诺。有且只有一人。"
+"做出最终决断，并使组织承诺付诸行动。贝恩强调每项决策只应有一名决定者。"
+]
+]
+},
+{
+"t": "list",
+"h": "为什么使用",
+"i": [
+[
+"决策归属不清会让组织停滞",
+"Rogers 和 Blenko（2006）认为，对谁来负责哪些决策含糊不清，是决策陷入停滞的常见原因；他们以一家汽车制造商为例，营销部门和产品开发部门都以为自己拥有功能和颜色的选择权。"
+],
+[
+"唯一的决定者意味着单点问责",
+"贝恩认为，只有一个 D，既能避免两个人都以为自己有最终决定权而互相拉扯，也能避免无人拍板而陷入停滞。"
+],
+[
+"它把意见和否决权区分开",
+"输入会被听取但没有约束力，同意仅限于真正的要求，因此可以让更多人参与而不至于演变成求同一致。"
+],
+[
+"它加快执行",
+"贝恩建议在决策后立即指定执行角色，使决策到行动的衔接不会拖延。"
+],
+[
+"它针对的是真正重要的决策",
+"贝恩建议从高价值或高频率的决策入手，不必把每个选择都形式化。"
+],
+[
+"贝恩称其与绩效相关（厂商数据）",
+"贝恩称，决策效能高的公司在五年内的收入、利润和股东回报上表现更优，而且很少有受访者认为自己的决策角色是清晰的；其比较方法并未公布，因此应视为厂商提供的证据。"
 ]
 ]
 },
 {
 "t": "steps",
-"h": "使用 RAPID",
+"h": "如何使用",
 "i": [
 [
-"选出关键决策",
-"聚焦反复出现或影响重大的决策，而不是每一个选择。"
+"选出重要的决策",
+"选择重复出现或影响重大的决策，例如供应商选择、范围变更或上线；跳过日常选择。"
 ],
 [
-"每个决策指定一个 D",
-"如果两个人都能决定，那就没有人在决定。"
+"每项决策指定一名决定者",
+"将单一角色写明为决定者；如果必须由一个群体来决定，应事先约定如何化解分歧，例如多数表决或主席的决定性一票。"
 ],
 [
-"只在确有否决权时才设 A",
-"每多一个 A 都会增加延误和冲突的风险。"
+"指定一名建议者",
+"选择决定者信任、并能迅速与干系人沟通的人；贝恩提醒，即使两名建议者也太多。"
 ],
 [
-"约定分歧如何升级上报",
-"如果 A 阻止决策，会发生什么，要在何时之前解决？"
+"尽早对齐建议者与决定者",
+"正如贝恩所述，在形成建议之前，先就背景、标准、时间安排和所需输入达成一致。"
 ],
 [
-"沟通并坚持执行",
-"公布这些角色；出现糟糕决策后重新审视。"
+"将同意限定为真正的否决",
+"只为法律或安全等强制性要求设置同意角色，并缩小其范围；贝恩指出，许多决策根本不需要同意角色。"
+],
+[
+"审慎选择输入者",
+"纳入了解事实或将受影响的人，并保持名单简短；贝恩提醒，数十名不必要的人员会堵塞流程。"
+],
+[
+"确定顺序与升级上报",
+"同意应发生在决策之前而不是之后；说明同意者的阻止如何升级上报，以及时限。"
+],
+[
+"决定、沟通、执行",
+"决定者宣布决策及其理由，及时指定执行角色，并在出现糟糕决策后重新审视各角色。"
+]
+]
+},
+{
+"t": "table",
+"h": "示例",
+"head": [
+"决策",
+"建议（R）",
+"同意（A）",
+"输入（I）",
+"决定（D）",
+"执行（P）"
+],
+"rows": [
+[
+"选择工单平台供应商",
+"架构师",
+"安全",
+"服务台经理、法务",
+"发起人",
+"项目经理"
+],
+[
+"批准历史工单的迁移方式",
+"架构师",
+"法务",
+"服务台经理",
+"项目经理",
+"供应商"
+],
+[
+"确定切换日期",
+"项目经理",
+"–",
+"服务台经理、供应商",
+"发起人",
+"服务台经理"
+],
+[
+"接受增加聊天渠道的范围变更",
+"项目经理",
+"安全",
+"架构师、供应商",
+"发起人",
+"供应商"
+],
+[
+"上线决策",
+"项目经理",
+"安全",
+"服务台经理、架构师",
+"发起人",
+"服务台经理"
 ]
 ]
 },
@@ -1423,25 +2491,77 @@ Object.assign(ZH_TOPICS,{
 "i": [
 [
 "使用 RACI",
-"针对活动和可交付成果：谁做哪项工作。"
+"用于活动和可交付成果：谁做什么，每一行只有一个负责（A）。"
 ],
 [
 "使用 RAPID",
-"针对决策：范围变更、上线、供应商选择、预算释放。"
+"用于决策：范围变更、上线、供应商选择、预算释放。一个 D 取代了可能让决策被拉扯开的多种声音。"
 ],
 [
 "两者并用",
-"在治理要求高的项目中；把每个 RAPID 决策关联到 RACI 中的一个 A。"
+"在治理要求较高的项目中：把每项 RAPID 决策与 RACI 中的 A 关联起来，如果该决策反复出现，则把它作为一项活动加入 RACI。"
+],
+[
+"团队决策可尝试更轻量的方案",
+"DACI（驱动者、批准者、贡献者、知情者）是 Atlassian 面向团队级决策的替代方案；它属于厂商资料，其效益说法未经验证。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"要为每项决策指定一个 D",
+"贝恩的核心规则：单点问责可以防止拉扯和停滞。"
+],
+[
+"要让同意角色少而窄",
+"贝恩指出，许多决策不需要 A，而且迟到的否决会削弱决定者的权威。"
+],
+[
+"要在工作开始前对齐建议者和决定者",
+"贝恩指出，尽早就参数达成一致可以减少日后的返工。"
+],
+[
+"要尽早指定执行者，并听取执行者的输入",
+"贝恩的英特尔（Intel）案例表明，遗漏了关键人员的决策无法落地。"
+],
+[
+"要从少数高价值决策开始",
+"贝恩建议聚焦在明确性回报最大的地方，然后复用这些角色。"
+]
+],
+"donts": [
+[
+"不要指定两个建议者或两个决定者",
+"贝恩指出，即使两个 R 也太多，多个 D 会让决策变成拉扯。"
+],
+[
+"不要把输入当作求同一致",
+"贝恩指出，输入可以提供信息但不能否决；邀请所有人只会拖慢决策而不能提高质量。"
+],
+[
+"不要让同意在决策之后才出现",
+"贝恩指出，同意应当发生在决策之前。"
+],
+[
+"不要以为这个工具会让人变得果断",
+"贝恩自己也说，优柔寡断的决策者会毁掉任何好的体系。"
+],
+[
+"不要把每项决策都形式化",
+"贝恩建议，除非决策的价值值得，否则不要分配 RAPID 角色。"
 ]
 ]
 },
 {
 "t": "table",
-"h": "各项目管理框架如何看待决策",
+"h": "项目管理框架如何处理决策",
 "head": [
 "框架",
 "决策如何做出",
-"与 RAPID 最接近的关系"
+"与 RAPID 最接近的对应"
 ],
 "rows": [
 [
@@ -1451,23 +2571,23 @@ Object.assign(ZH_TOPICS,{
 ],
 [
 "PRINCE2",
-"项目委员会在阶段边界做决策。例外管理在容差范围内下放决策，变更授权人可以持有被授权的变更决策。",
-"执行人 = D；高级用户和高级供应商负责批准，接近 A；项目经理 = R；团队经理 = P。"
+"项目委员会在阶段边界做出决策。例外管理在容差范围内下放决策，变更授权人可以持有被授权的变更决策。",
+"执行人 = D；高级用户和高级供应商批准，接近 A；项目经理 = R；团队经理 = P。"
 ],
 [
 "Scrum",
-"决策权已内置其中。产品负责人决定产品待办列表并可取消冲刺，开发者决定如何构建以及冲刺中容纳什么。",
-"每个领域一个 D：产品负责人决定做什么和为什么，开发者决定怎么做。Scrum Master 对内容没有决定权。"
+"决策权已内置其中。产品负责人决定产品待办列表并可取消冲刺，开发者决定如何构建以及冲刺中能容纳什么。",
+"每个领域一个 D：产品负责人负责做什么和为什么，开发者负责怎么做。Scrum Master 对内容没有决定权。"
 ],
 [
 "SAFe",
-"大多数决策分散进行；具有战略性、不常发生、影响长久或需要规模经济的决策则集中处理。史诗由精益组合管理批准；特性由产品管理负责。",
-"D 因层级而异：史诗由 LPM，特性由产品管理，用户故事由团队。"
+"大多数决策下放；战略性的、不频繁的、影响持久的或需要规模经济的决策则集中。史诗由精益组合管理批准；特性由产品管理负责。",
+"D 因层级而异：史诗为精益组合管理（LPM），特性为产品管理，用户故事为团队。"
 ],
 [
 "看板",
-"决策权在工作现场的团队手中，并遵循明确的策略。补充会议决定哪些工作进入工作流。",
-"补充会议的决策者 = D，决定拉取什么；其余由策略预先约定。"
+"决策在工作发生之处由团队在明确的策略范围内做出。补充会议决定什么进入工作流。",
+"补充会议的决定者 = 拉取什么的 D；其余由策略预先约定。"
 ],
 [
 "ITIL",
@@ -1478,14 +2598,98 @@ Object.assign(ZH_TOPICS,{
 },
 {
 "t": "note",
-"h": "RAPID 的价值所在",
-"x": "Scrum 和看板已经把决策权放在角色和策略中。RAPID 在决策跨团队或跨层级时最有用，例如 PRINCE2 或 SAFe 项目集中的范围变更、供应商选择或上线决策。"
+"h": "来源质量",
+"x": "RAPID 是什么以及每个角色如何运作，都有充分的文献记录，但几乎全部出自贝恩自己（其 RAPID 页面、Decision Insights 系列文章、HBR 摘要和《Decide & Deliver》）。我们能够阅读贝恩的在线页面；HBR 全文需要订阅，我们无法阅读，也无法打开该书的正文。贝恩的绩效说法来自其自有的调查数据和客户工作，没有公布方法，我们也没有找到对 RAPID 本身的独立同行评审评估，或任何独立的批评。学术文献表明决策权在项目中很重要（例如 Tiwana 2009），但并不证明 RAPID 有效。Scrum 和看板已经把决策权放进了角色和策略中，因此 RAPID 在决策跨团队或跨层级时增益最大。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"RAPID Decision Making Framework",
+"Bain & Company。对五个角色、唯一建议者、唯一决定者以及适用场景的官方说明。",
+"https://www.bain.com/insights/rapid-decision-making/"
+],
+[
+"Who has the D? How clear decision roles enhance organizational performance",
+"Bain & Company 对 Rogers 和 Blenko 2006 年《哈佛商业评论》文章的摘要；全文需订阅。",
+"https://www.bain.com/insights/who-has-d-how-clear-decision-roles-enhance-organizational-performance/"
+],
+[
+"Decision Insights 10: Great decisions are not a solo performance",
+"Bain & Company。建议者、输入者、同意者和决定者过多的问题；同意应在决策之前。",
+"https://www.bain.com/insights/decision-insights-10-great-decisions-not-a-solo-performance/"
+],
+[
+"Decision Insights 3: Make decisions work",
+"Bain & Company。角色说明、关于缩写顺序的说明，以及英特尔（Intel）和 Hospira 的案例。",
+"https://www.bain.com/insights/decision-insights-3-make-decisions-work"
+],
+[
+"Decision effectiveness",
+"Bain & Company（厂商）。其关于高决策效能公司财务表现优异的说法；方法未公布。",
+"https://www.bain.com/consulting-services/organization/decision-effectiveness"
+],
+[
+"Decide & Deliver",
+"Bain & Company 图书页面：Blenko、Mankins 和 Rogers（2010），Harvard Business Review Press。",
+"https://www.bain.com/it/insights/books/decide-and-deliver/"
+],
+[
+"Teal Book, chapter 4: governance and management",
+"英国政府。决策权限遵循交付层级和授权限额；区分了批准、授权和同意。",
+"https://projectdelivery.gov.uk/teal-book/home/part-a-project-delivery-in-government/chapter-4-governance-and-management/"
+],
+[
+"DACI decision-making framework",
+"Atlassian Team Playbook（厂商）。驱动者、批准者、贡献者、知情者。",
+"https://www.atlassian.com/team-playbook/plays/daci"
+]
+]
+},
+{
+"t": "links",
+"h": "学术文献",
+"i": [
+[
+"Who Has the D? How Clear Decision Roles Enhance Organizational Performance",
+"Rogers 和 Blenko（2006）。《哈佛商业评论》，2006 年 1 月。提出 RAPID；由贝恩合伙人撰写的实务文章，不是实证检验。已附贝恩摘要页面链接。",
+"https://www.bain.com/insights/who-has-d-how-clear-decision-roles-enhance-organizational-performance/"
+],
+[
+"Decide and Deliver: 5 Steps to Breakthrough Performance in Your Organization",
+"Blenko、Mankins 和 Rogers（2010）。Harvard Business Review Press。贝恩对 RAPID 的专著式阐述；由贝恩顾问撰写。",
+"https://www.bain.com/it/insights/books/decide-and-deliver/"
+],
+[
+"Governance-Knowledge Fit in Systems Development Projects",
+"Tiwana（2009）。Information Systems Research 20(2)，180–197。对 89 个项目的研究，区分了决策控制权与决策管理权；表明决策权会影响项目绩效，但并未检验 RAPID。",
+"https://ideas.repec.org/a/inm/orisre/v20y2009i2p180-197.html"
+],
+[
+"Decision-making over the project life cycle: an analytical hierarchy approach",
+"Mian 和 Dai（1999）。Project Management Journal 30(1)，40–52。将层次分析法应用于项目生命周期决策；讨论的是决策技术，而非决策角色。",
+"https://www.pmi.org/learning/library/project-lifecycle-decision-making-2029"
+],
+[
+"Contract amendments: for better or for worse?",
+"Malatesta 和 Smith（2019）。International Journal of Public Sector Management。考察 258 份政府与企业之间的合同，研究把决策权交给具备相关专长的一方是否有助于日后的变更；研究背景是合同而非项目。",
+"https://doi.org/10.1108/IJPSM-06-2018-0141"
+],
+[
+"Roles and Responsibilities in Project Steering Committees",
+"Stoppels、Bosch-Rekveldt、Mooi 和 Bakker（2026）。开放获取期刊文章（SAGE；代尔夫特理工大学知识库）。访谈发现指导委员会的职责常常含糊不清；仅为定性证据。",
+"https://repository.tudelft.nl/record/uuid:f9bd8f16-04d1-4fcb-8a8c-b4c47f24bb5f"
+]
+]
 }
 ],
 "related": [
 "raci",
 "pmo-governance",
 "power-interest",
+"stakeholder-salience",
+"role-map",
 "pmbok",
 "prince2",
 "scrum",

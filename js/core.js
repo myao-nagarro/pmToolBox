@@ -85,7 +85,7 @@ const QUADS_EN = [
 ];
 const QUADS = QUADS_EN.map(q=>({k:q.k,name:tr(q.name),desc:tr(q.desc)}));
 function piGrid(list){
-  return `<div class="pi" role="group" aria-label="${tr("Power–interest grid")}"><div class="ylab">${tr("Power: low to high")}</div>${
+  return `<div class="pi" role="group" aria-label="${tr("Power–interest matrix")}"><div class="ylab">${tr("Power: low to high")}</div>${
     QUADS.map(q=>{
       const people = list ? list.filter(s=>s.power+s.interest===q.k) : null;
       return `<div class="q${q.k==="HH"?" hot":""}"><h3>${q.name}</h3><p>${q.desc}</p>${people?`<div class="chips">${people.map(s=>`<span class="chip ${s.attitude==="Supporter"?"sup":s.attitude==="Resistor"?"res":""}">${esc(s.name)}</span>`).join("")||`<span class="chip" style="opacity:.6">${tr("None yet")}</span>`}</div>`:""}</div>`;
@@ -104,9 +104,15 @@ function sec(s){
     case "p": return `<p class="prose">${esc(s.x)}</p>`;
     case "list": return `<section class="block"><h2>${esc(s.h)}</h2><dl class="terms">${s.i.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>`;
     case "steps": return `<section class="block"><h2>${esc(s.h)}</h2><ol class="steps">${s.i.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></section>`;
-    case "table": return `<section class="block"><h2>${esc(s.h)}</h2><div class="tbl-wrap"><table><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td${lab(s.head[i])}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    case "table": if(s.merged)return "";
+      return `<section class="block"><h2>${esc(s.h)}</h2><div class="tbl-wrap"><table><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td${lab(s.head[i])}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
     case "dd": return `<section class="block"><h2>${esc(s.h)}</h2><div class="dd"><div class="dd-col do"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>${tr("Do")}</h3><ul>${s.dos.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div><div class="dd-col dont"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>${tr("Don’t")}</h3><ul>${s.donts.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ul></div></div><p class="dd-note">${tr("Lessons drawn from the practices above; they are our reading of public material, not official guidance.")}</p></section>`;
     case "links": return `<section class="block"><h2>${esc(s.h)}</h2><ul class="src-list">${s.i.map(([a,b,u])=>`<li>${u?evBadge(evidenceOf(u,/^(Scholarly references|学术参考文献)$/.test(s.h)?"research":null))+` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}${NEWTAB}<svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg></a>`:esc(a)}<span>${esc(b)}</span></li>`).join("")}</ul></section>`;
+    case "venn": return `<section class="block"><h2>${esc(vennData().title)}</h2>${vennHTML()}</section>`;
+    case "pi-lab": return piLabHTML(s);
+    case "raci-lab": return raciLabHTML(s);
+    case "rapid-lab": return rapidLabHTML(s);
+    case "raid-lab": return raidLabHTML(s);
     case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
     case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;
     case "gloss": return `<section class="block"><h2>${esc(tr(s.h))}</h2><p class="sec-sub">${tr("Key terms with their source. Definitions are paraphrased; follow the source for the official wording.")}</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">${tr("Sources")}</p>${glSources(s.fw)}</section>`;

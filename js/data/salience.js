@@ -106,7 +106,7 @@ const SALIENCE_TOPIC = {
      "The seven named classes let a team say, for instance, that a stakeholder is dangerous rather than difficult, and discuss the reasoning behind a rating."
     ],
     [
-     "It complements the power–interest grid",
+     "It complements the power–interest matrix",
      "PMI library material notes that most stakeholder tools are two-dimensional grids; adding legitimacy and urgency separates a claim that is merely loud from one that is both valid and time-critical."
     ]
    ]
@@ -221,11 +221,11 @@ const SALIENCE_TOPIC = {
   },
   {
    "t": "list",
-   "h": "Salience model or power–interest grid?",
+   "h": "Salience model or power–interest matrix?",
    "i": [
     [
      "Inputs",
-     "The power–interest grid asks for two ratings, power and interest; the salience model asks about power, legitimacy and urgency, so it adds whether the claim is accepted as proper and whether it is time-critical."
+     "The power–interest matrix asks for two ratings, power and interest; the salience model asks about power, legitimacy and urgency, so it adds whether the claim is accepted as proper and whether it is time-critical."
     ],
     [
      "Outputs",
@@ -314,7 +314,7 @@ const SALIENCE_TOPIC = {
     ],
     [
      "Stakeholder analysis: a pivotal practice for successful projects",
-     "PMI Learning Library article; a search-result excerpt names the salience model among alternatives to the power–interest grid (page not opened, HTTP 403).",
+     "PMI Learning Library article; a search-result excerpt names the salience model among alternatives to the power–interest matrix (page not opened, HTTP 403).",
      "https://www.pmi.org/learning/library/stakeholder-analysis-pivotal-practice-projects-8905"
     ],
     [
@@ -396,11 +396,23 @@ const SALIENCE_TOPIC = {
   "safe"
  ]
 };
+/* The interactive diagram section, placed right after the introduction ([English, Chinese]). */
+const SAL_VENN = [
+  { t: "venn", h: "Interactive diagram", non: ["Non-stakeholder", "A party with none of the three attributes is not a stakeholder, or only a potential one, so the project has no reason to give it priority."] },
+  { t: "venn", h: "交互式图示", non: ["非干系人", "三个属性都不具备的一方不是干系人（或只是潜在干系人），项目没有理由为其分配优先级。"] }
+];
+function applySalienceVenn(T, lang) {
+  const t = T["stakeholder-salience"];
+  if (t && !t.sections.some(s => s.t === "venn")) t.sections.splice(1, 0, SAL_VENN[lang]);
+  /* the diagram presents the classes table, so that table is not shown as a separate section */
+  if (t) { const c = t.sections.find(s => s.t === "table"); if (c) c.merged = true; }
+}
 /* Insert the page after the Power–interest matrix and link the two. */
 (function () {
   const rest = Object.entries(TOPICS);
   Object.keys(TOPICS).forEach(k => { delete TOPICS[k]; });
   rest.forEach(([k, v]) => { TOPICS[k] = v; if (k === "power-interest") TOPICS["stakeholder-salience"] = SALIENCE_TOPIC; });
+  applySalienceVenn(TOPICS, 0);
   const pi = TOPICS["power-interest"];
   if (!pi.related.includes("stakeholder-salience")) pi.related.push("stakeholder-salience");
   Object.values(TOPICS).forEach(t => { if (t.related) t.related = t.related.filter(r => TOPICS[r]); });

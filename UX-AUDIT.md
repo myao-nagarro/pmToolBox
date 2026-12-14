@@ -67,7 +67,7 @@ Scores before this pass, then after (judgement; see method note).
 
 ### Visual design
 - **Typography:** Source Sans (English) and Source Han Sans (Chinese) read well; scale is consistent (15px base, 1.5 line height). Keep.
-- **Layout and spacing:** a 4/8px rhythm is used consistently; recent changes made pages compact. Collapsible sections reduce scrolling but hide content; the “Expand all” control mitigates this.
+- **Layout and spacing:** a 4/8px rhythm is used consistently; recent changes made pages compact. Collapsible sections reduce scrolling but hide content; the sticky “On this page” bar (current section, progress and a jump menu) and automatic opening of each section as the reader reaches it mitigate this.
 - **Colour:** Material-style tonal system with per-category hues; contrast of body and muted text is adequate in light and dark themes. The lightest category tints behind small text should be checked with a scanner.
 - **Components:** cards, chips, tables (cards on narrow screens), accordions, and a new combobox are consistent. Evidence labels reuse the existing tonal chip language.
 - **Design system (current, recommended to keep):**
@@ -194,3 +194,9 @@ Tagline · 6 min read · Updated 30 Nov 2026 · 11 sources (8 scholarly)
 
 ## Final redesign vision
 PM Toolbox becomes the place a practitioner opens to answer three questions quickly: *what should I use, how do I do it, and how sure are we?* Orientation (paths, takeaways) answers the first, practical tools and templates the second, and visible evidence (labels, dates, scholarly references, honest limits) the third.
+
+## Update: interactive labs and navigation
+
+- **Interactive learning on the PM Tools pages (Done):** hover-and-select salience diagram merged with the seven classes; a power–interest placement lab; a RACI lab with a variant drop-down (RACI, RASCI, RACI-VS, CAIRO, PARIS, DACI, DRACI, PRACI), each with its own example and live checks; a RAPID decision matrix with a role key, flow panel and checks; and a RAID lab with a worked example and a rating grid for each entry type. Examples and scales that are our own teaching aids are labelled as such.
+- **Navigation (Done):** the row of section chips and “Expand all” were replaced by a compact sticky “On this page” bar (current section, progress, jump menu); sections open automatically with a smooth animation as the reader reaches them.
+- **Still to verify:** the labs and the animation were tested with jsdom only; layout at phone width and with a screen reader has not been checked in real browsers.

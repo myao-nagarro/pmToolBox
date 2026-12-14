@@ -18,6 +18,8 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
       return en;
     }
     applyWfPatch(ZH_TOPICS, ZH_COMPARE, 1, WF_ORG);
+    applySalienceVenn(ZH_TOPICS, 1);
+    applyToolsLab(ZH_TOPICS, 1);
     Object.values(ZH_TOPICS).forEach(t => { if (t.related) t.related = t.related.filter(r => TOPICS[r]); });
     merge(TOPICS, ZH_TOPICS);
     merge(COMPARE, ZH_COMPARE);

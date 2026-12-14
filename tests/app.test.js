@@ -203,8 +203,7 @@ test("landing page is a compact hub; topic sections are collapsible; compare has
   const folds = [...d.querySelectorAll("details.fold")];
   assert.ok(folds.length >= 3);
   assert.equal(folds.filter(f => f.open).length, 2);
-  d.querySelector('[data-act="fold-all"]').click();
-  assert.ok(folds.every(f => f.open));
+  assert.ok(!d.querySelector('[data-act="fold-all"]'), "no expand-all button; sections open as the reader navigates");
   assert.deepEqual(errors, []);
 });
 
@@ -274,7 +273,7 @@ test("Chinese: content is translated and keeps the English structure", async () 
     if (typeof v === "string") { if (v.length > 24 && / /.test(v) && !CJK.test(v) && !/^https?:/.test(v)) leaks.push(p + ": " + v.slice(0, 40)); }
     else if (Array.isArray(v)) v.forEach((x, i) => walk(x, p + "[" + i + "]"));
     else if (v && typeof v === "object" && v.t === "links") { walk(v.h, p + ".h"); v.i.forEach((r, n) => walk(r[1], p + ".i[" + n + "][1]")); }
-    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => { if (k !== "fw") walk(x, p + "." + k); });
+    else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => { if (k !== "fw" && k !== "sources") walk(x, p + "." + k); });
   };
   Object.entries(zh).forEach(([id, t]) => walk(t, id));
   assert.ok(leaks.length <= 12, "untranslated text: " + leaks.slice(0, 15).join(" | "));
@@ -593,4 +592,292 @@ test("Power–interest matrix: expanded page keeps the grid and adds why, how, e
   assert.ok(d.querySelector(".pi"), "grid rendered");
   assert.ok(d.querySelectorAll(".ev-research").length >= 5, "scholarly references labelled");
   assert.deepEqual(errors, []);
+});
+
+test("Stakeholder Salience: interactive diagram shows definitions on hover, click, keyboard and circle selection", async () => {
+  const { w, d, data, errors } = await loadApp("stakeholder-salience");
+  const venn = d.querySelector(".venn");
+  assert.ok(venn, "diagram rendered");
+  assert.equal(venn.querySelectorAll(".vn-r").length, 8, "eight regions");
+  assert.equal(venn.querySelectorAll(".vn-leg").length, 8, "eight legend buttons");
+  assert.equal(venn.querySelectorAll(".vn-attr").length, 3, "three attribute chips");
+  const t = data("TOPICS")["stakeholder-salience"];
+  const rows = t.sections.find(s => s.h === "The seven classes").rows;
+  const panel = venn.querySelector(".venn-panel");
+  assert.match(panel.textContent, /Hover over or select/);
+  const ev = (el, type) => el.dispatchEvent(new w.MouseEvent(type, { bubbles: true }));
+  /* hover previews, leaving restores */
+  const r7 = venn.querySelector('.vn-r[data-n="7"]');
+  ev(r7, "mouseover");
+  assert.match(panel.textContent, /Definitive/);
+  assert.ok(panel.textContent.includes(rows[6][2]) && panel.textContent.includes(rows[6][3]), "definition and response from the classes table");
+  assert.match(panel.textContent, /Salience: high/);
+  assert.equal(panel.querySelectorAll(".vn-b.on").length, 3, "all three attributes held");
+  ev(r7, "mouseout");
+  assert.match(panel.textContent, /Hover over or select/);
+  /* click selects and keeps the definition */
+  const r5 = venn.querySelector('.vn-r[data-n="5"]');
+  r5.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(panel.textContent, /Dangerous/);
+  assert.equal(r5.getAttribute("aria-pressed"), "true");
+  assert.ok(r5.classList.contains("on"));
+  assert.equal(panel.querySelectorAll(".vn-b.on").length, 2, "power and urgency");
+  assert.match(panel.textContent, /Salience: moderate/);
+  ev(venn.querySelector('.vn-r[data-n="2"]'), "mouseover");
+  assert.match(panel.textContent, /Discretionary/);
+  ev(venn.querySelector('.vn-r[data-n="2"]'), "mouseout");
+  assert.match(panel.textContent, /Dangerous/, "selection returns after the preview");
+  /* keyboard: Enter selects, Enter again clears */
+  const r1 = venn.querySelector('.vn-r[data-n="1"]');
+  r1.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  assert.match(panel.textContent, /Dormant/);
+  assert.match(panel.textContent, /Salience: low/);
+  r1.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  assert.match(panel.textContent, /Hover over or select/);
+  /* the non-stakeholder region and the legend */
+  venn.querySelector('.vn-leg[data-n="8"]').click();
+  assert.match(panel.textContent, /Non-stakeholder/);
+  assert.match(panel.textContent, /Salience: none/);
+  /* a circle (attribute) shows its definition and highlights the circle */
+  const attrs = t.sections.find(s => s.t === "list").i;
+  venn.querySelector('.vn-attr[data-attr="U"]').click();
+  assert.match(panel.textContent, new RegExp(attrs[2][0]));
+  assert.ok(panel.textContent.includes(attrs[2][1]));
+  assert.equal(venn.dataset.attrOn, "U");
+  /* every region has an accessible name */
+  venn.querySelectorAll(".vn-r").forEach(g => assert.ok(g.getAttribute("aria-label").length > 6 && g.getAttribute("role") === "button" && g.getAttribute("tabindex") === "0"));
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: the salience diagram uses the Chinese class names and definitions", async () => {
+  const { w, d } = await loadApp("stakeholder-salience", "zh-CN");
+  const venn = d.querySelector(".venn");
+  assert.ok(venn);
+  assert.match(venn.querySelector('.vn-leg[data-n="7"]').textContent, /确定型/);
+  assert.match(d.querySelector(".venn .venn-hint").textContent, /把鼠标移到/);
+  venn.querySelector('.vn-r[data-n="4"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(venn.querySelector(".venn-panel").textContent, /支配型/);
+  assert.match(venn.querySelector(".venn-panel").textContent, /显著性：中/);
+  venn.querySelector('.vn-leg[data-n="8"]').click();
+  assert.match(venn.querySelector(".venn-panel").textContent, /非干系人/);
+});
+
+test("salience diagram: set names are outside the circles in their own colours, every label sits inside its region", async () => {
+  const { d, data } = await loadApp("stakeholder-salience");
+  const C = data("VENN_C"), R = data("VENN_REGIONS");
+  const inside = (x, y, c) => Math.hypot(x - c.x, y - c.y) < c.r;
+  const key = (x, y) => (inside(x, y, C.P) ? "P" : "") + (inside(x, y, C.L) ? "L" : "") + (inside(x, y, C.U) ? "U" : "");
+  /* the label centre of every region lies in that region, with a margin to the circle borders */
+  for (const r of R.filter(r => r.n !== 8)) {
+    assert.equal(key(r.x, r.y), r.a, `label ${r.n} is in the right region`);
+    const margin = Math.min(...Object.values(C).map(c => Math.abs(Math.hypot(r.x - c.x, r.y - c.y) - c.r)));
+    assert.ok(margin >= 40, `label ${r.n} keeps ${margin.toFixed(0)}px from the borders`);
+  }
+  assert.equal(key(R[7].x, R[7].y), "", "non-stakeholder label is outside all circles");
+  /* set names: outside every circle (text box corners), and coloured like the set */
+  const svg = d.querySelector(".venn-svg");
+  for (const k of ["P", "L", "U"]) {
+    const t = svg.querySelector(`.vn-ct-${k}`);
+    assert.ok(t, k + " name");
+    const x = +t.getAttribute("x"), y = +t.getAttribute("y"), anchor = t.getAttribute("text-anchor");
+    const w = t.textContent.length * 9.6, x0 = anchor === "end" ? x - w : anchor === "middle" ? x - w / 2 : x, x1 = x0 + w;
+    for (const px of [x0, x1]) for (const py of [y - 14, y]) for (const c of Object.values(C)) assert.ok(!inside(px, py, c), `${k} name is outside the circles`);
+  }
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "css", "styles.css"), "utf8");
+  assert.match(css, /\.vn-ct-P\{fill:var\(--vn-pt\)\}/);
+  assert.match(css, /--vn-pt:#2E7D32/);
+});
+
+test("open sections keep padding at the bottom so content never touches the panel edge", () => {
+  const css = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "css", "styles.css"), "utf8");
+  assert.match(css, /details\.fold\[open\]\{padding-bottom:\d+px\}/, "padding stops the last child's margin collapsing out of the panel");
+  assert.match(css, /details\.fold>:last-child\{margin-bottom:0\}/);
+});
+
+test("Stakeholder Salience: the classes table is merged into the interactive diagram section", async () => {
+  const { d } = await loadApp("stakeholder-salience");
+  const heads = [...d.querySelectorAll(".topic summary")].map(s => s.textContent.trim());
+  assert.equal(heads.filter(h => h === "The seven classes").length, 1, "one section for the seven classes");
+  assert.ok(!heads.includes("Interactive diagram"), "no separate diagram section");
+  assert.equal(d.querySelectorAll(".topic table").length, 1, "only the worked example table remains (no duplicate classes table)");
+  assert.ok(d.querySelector(".topic details .venn"), "diagram is inside the classes section");
+});
+
+test("PM Tools labs: power-interest, RACI, RAPID and RAID log are interactive", async () => {
+  const click = (w, el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  /* power-interest */
+  let { w, d, errors } = await loadApp("power-interest");
+  const pil = d.querySelector(".pil");
+  assert.ok(pil, "power-interest lab");
+  click(w, pil.querySelector('.pil-dot[data-pil-dot="1"]'));
+  assert.match(pil.querySelector(".pil-panel").textContent, /Regulator/);
+  assert.match(pil.querySelector(".pil-panel").textContent, /Keep satisfied/);
+  const sl = pil.querySelector('[data-pil-sl="p"]'); sl.value = "2";
+  sl.dispatchEvent(new w.Event("input", { bubbles: true }));
+  const si = pil.querySelector('[data-pil-sl="i"]'); si.value = "9";
+  si.dispatchEvent(new w.Event("input", { bubbles: true }));
+  assert.match(pil.querySelector(".pil-panel").textContent, /Keep informed/);
+  assert.equal(errors.length, 0, errors.join("\n"));
+  /* RACI */
+  ({ w, d, errors } = await loadApp("raci"));
+  const lab = d.querySelector(".raci-lab");
+  assert.ok(lab, "RACI lab");
+  assert.match(lab.querySelector(".raci-checks").textContent, /checks pass/);
+  assert.ok(!lab.querySelector("[data-raci]"), "no reset / mistakes / clear buttons");
+  const cell = lab.querySelector('.rc[data-r="0"][data-c="1"]'), was = cell.textContent;
+  click(w, cell);
+  assert.notEqual(lab.querySelector('.rc[data-r="0"][data-c="1"]').textContent, was, "click cycles the letter");
+  assert.match(lab.querySelector(".raci-checks").textContent, /no Accountable/, "removing the only A is reported");
+  assert.equal(errors.length, 0, errors.join("\n"));
+  /* RAPID */
+  ({ w, d, errors } = await loadApp("rapid"));
+  const rx = d.querySelector(".rx");
+  assert.ok(rx, "RAPID lab");
+  assert.equal(rx.querySelectorAll(".rx-key li").length, 5, "five roles in the key");
+  assert.ok(rx.querySelectorAll("tr.rx-grp").length >= 3, "decisions are grouped by work area");
+  assert.match(rx.querySelector(".rx-checks").textContent, /All checks pass/);
+  assert.match(rx.querySelector(".rx-flow").textContent, /Set the cut-over date/);
+  click(w, rx.querySelector('[data-xrow="6"]'));
+  assert.match(rx.querySelector(".rx-flow").textContent, /Go-live decision/);
+  assert.match(rx.querySelector(".rx-flow").textContent, /Decide.*Sponsor/);
+  const dCell = [...rx.querySelectorAll(".rc[data-xr='6']")].find(c => c.textContent === "D");
+  click(w, dCell);
+  assert.match(rx.querySelector(".rx-checks").textContent, /no Decide/, "removing the only D is reported");
+  let dc = rx.querySelector(".rc[data-xr='6'][data-xc='1']");
+  for (let i = 0; i < 6 && dc.textContent !== "D"; i++) { click(w, dc); dc = rx.querySelector(".rc[data-xr='6'][data-xc='1']"); }
+  assert.equal(dc.textContent, "D");
+  assert.match(rx.querySelector(".rx-checks").textContent, /checks pass/, "moving the D to someone else is fine");
+  let sp = rx.querySelector(".rc[data-xr='6'][data-xc='0']");
+  for (let i = 0; i < 6 && sp.textContent !== "D"; i++) { click(w, sp); sp = rx.querySelector(".rc[data-xr='6'][data-xc='0']"); }
+  assert.match(rx.querySelector(".rx-checks").textContent, /2 Decide/, "two deciders are reported");
+  assert.equal(errors.length, 0, errors.join("\n"));
+  /* RAID log */
+  ({ w, d, errors } = await loadApp("raid-log"));
+  const rdl = d.querySelector(".rdl");
+  assert.ok(rdl, "RAID lab");
+  assert.equal(rdl.querySelectorAll(".rdl-tab").length, 4);
+  /* risks: the default tab shows the risk matrix and a risk example */
+  assert.match(rdl.querySelector(".rdl-ex").textContent, /R-07/);
+  click(w, rdl.querySelector('.rg[data-p="5"][data-i="4"]'));
+  assert.match(rdl.querySelector(".rg-out").textContent, /Score 20 \(Very high × High\): Critical/);
+  assert.match(rdl.querySelector(".rg-how-in").textContent, /A high score means/);
+  assert.match(rdl.querySelector(".rg-how-in").textContent, /A low score means/);
+  assert.equal(rdl.querySelectorAll(".rg-bands li").length, 4, "the four bands are explained");
+  /* assumptions: their own example and tool (priority rises as confidence falls) */
+  click(w, rdl.querySelector('[data-rdl-tab="1"]'));
+  assert.match(rdl.querySelector(".rdl-card").textContent, /We assume/);
+  assert.match(rdl.querySelector(".rdl-ex").textContent, /A-03/);
+  assert.match(rdl.querySelector(".rdl-rate").textContent, /Prioritize an assumption/);
+  assert.match(rdl.querySelector(".rdl-rate").textContent, /Confidence it is true/);
+  assert.match(rdl.querySelector(".rg-out").textContent, /Select a cell/, "result reset when switching type");
+  click(w, rdl.querySelector('.rg[data-p="1"][data-i="5"]'));
+  assert.match(rdl.querySelector(".rg-out").textContent, /Validate now/);
+  click(w, rdl.querySelector('.rg[data-p="5"][data-i="1"]'));
+  assert.match(rdl.querySelector(".rg-out").textContent, /Note/);
+  /* issues */
+  click(w, rdl.querySelector('[data-rdl-tab="2"]'));
+  assert.match(rdl.querySelector(".rdl-ex").textContent, /I-12/);
+  assert.match(rdl.querySelector(".rdl-rate").textContent, /Triage an issue/);
+  click(w, rdl.querySelector('.rg[data-p="5"][data-i="5"]'));
+  assert.match(rdl.querySelector(".rg-out").textContent, /Escalate now/);
+  /* dependencies */
+  click(w, rdl.querySelector('[data-rdl-tab="3"]'));
+  assert.match(rdl.querySelector(".rdl-ex").textContent, /D-05/);
+  assert.match(rdl.querySelector(".rdl-rate").textContent, /Check a dependency/);
+  assert.match(rdl.querySelector(".rg-how-in").textContent, /uncertainty of delivery × importance/i);
+  click(w, rdl.querySelector('.rg[data-p="1"][data-i="2"]'));
+  assert.match(rdl.querySelector(".rg-out").textContent, /Monitor/);
+  assert.equal(errors.length, 0, errors.join("\n"));
+});
+
+test("Chinese: the PM Tools labs are translated", async () => {
+  const click = (w, el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  let { w, d } = await loadApp("raci", "zh-CN");
+  assert.match(d.querySelector(".raci-checks").textContent, /检查均通过/);
+  assert.ok([...d.querySelectorAll(".topic summary")].some(s => /字母与变体/.test(s.textContent)));
+  ({ w, d } = await loadApp("raid-log", "zh-CN"));
+  click(w, d.querySelector('.rg[data-p="5"][data-i="5"]'));
+  assert.match(d.querySelector(".rg-out").textContent, /极高/);
+  click(w, d.querySelector('[data-rdl-tab="1"]'));
+  assert.match(d.querySelector(".rdl-ex").textContent, /假设/);
+  click(w, d.querySelector('.rg[data-p="1"][data-i="5"]'));
+  assert.match(d.querySelector(".rg-out").textContent, /立即验证/);
+  ({ w, d } = await loadApp("power-interest", "zh-CN"));
+  click(w, d.querySelector('.pil-dot[data-pil-dot="0"]'));
+  assert.match(d.querySelector(".pil-panel").textContent, /执行发起人/);
+  ({ w, d } = await loadApp("rapid", "zh-CN"));
+  assert.match(d.querySelector(".rx-checks").textContent, /所有检查通过/);
+  assert.match(d.querySelector(".rx-t").textContent, /确定切换日期/);
+  assert.match(d.querySelector(".rx-flow").textContent, /流程/);
+});
+
+test("RACI lab: variants are merged with the letters and can be switched", async () => {
+  const click = (w, el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  const { w, d, data, errors } = await loadApp("raci");
+  const t = data("TOPICS").raci;
+  assert.ok(!t.sections.some(s => s.h === "The four letters" || s.h === "Variants"), "old letter and variant sections merged away");
+  const sec = t.sections.find(s => s.t === "raci-lab");
+  const names = sec.variants.map(v => v.id).join();
+  assert.match(names, /^raci,rasci,raci-vs,cairo,paris,daci,draci,praci$/);
+  assert.ok(sec.variants.every(v => v.sources.length && v.letters.length >= 4), "every variant has sources and letters");
+  const lab = d.querySelector(".raci-lab");
+  const sel = lab.querySelector("select[data-raci-sel]");
+  assert.equal(sel.options.length, sec.variants.length, "variants are in a drop-down");
+  const pick = id => { sel.value = String(sec.variants.findIndex(v => v.id === id)); sel.dispatchEvent(new w.Event("change", { bubbles: true })); };
+  assert.equal(lab.querySelectorAll(".raci-letters li").length, 4, "RACI shows four letters");
+  const i = sec.variants.findIndex(v => v.id === "rasci");
+  pick("rasci");
+  assert.equal(lab.querySelectorAll(".raci-letters li").length, 5, "RASCI shows five letters");
+  assert.ok(lab.querySelector(".raci-vinfo a[href^=http]"), "variant sources are linked");
+  assert.ok([...lab.querySelectorAll(".raci-t .rc")].some(c => c.textContent === "S"), "the example now uses the S of RASCI");
+  assert.match(lab.querySelector(".raci-checks").textContent, /checks pass/, "the variant example passes its own checks");
+  for (const v of sec.variants) {
+    pick(v.id);
+    const used = new Set([...lab.querySelectorAll(".raci-t .rc")].map(c => c.textContent).filter(x => x !== "–"));
+    assert.ok([...used].every(k => v.letters.some(l => l[0] === k)), v.id + " example only uses its own letters");
+    assert.match(lab.querySelector(".raci-checks").textContent, /checks pass/, v.id + " example passes its checks");
+  }
+  pick("daci");
+  assert.match(lab.querySelector(".raci-vinfo").textContent, /Driver/);
+  assert.ok([...lab.querySelectorAll(".raci-t .rc")].some(c => c.textContent === "D"), "DACI example shows the Driver");
+  const links = t.sections.filter(s => s.t === "links").flatMap(s => s.i.map(x => x[2]));
+  assert.ok(links.some(u => /umbrex/.test(u)) && links.some(u => /designingbuildings/.test(u)), "variant sources added to the page lists");
+  assert.equal(errors.length, 0, errors.join("\n"));
+});
+
+test("On this page: a compact section menu replaces the row of chips, with no Expand all", async () => {
+  const { w, d, errors } = await loadApp("raci");
+  const toc = d.querySelector(".toc");
+  assert.ok(toc, "navigator present");
+  assert.ok(!toc.querySelector('[data-act="fold-all"]') && !/Expand all|Collapse all/.test(toc.textContent), "no expand-all button");
+  const folds = d.querySelectorAll(".topic details.fold");
+  const links = toc.querySelectorAll(".toc-menu a");
+  assert.equal(links.length, folds.length, "every section is in the menu");
+  const btn = toc.querySelector(".toc-cur"), menu = toc.querySelector(".toc-menu");
+  assert.equal(menu.hidden, true, "menu starts closed");
+  assert.equal(btn.getAttribute("aria-expanded"), "false");
+  btn.click();
+  assert.equal(menu.hidden, false);
+  assert.equal(btn.getAttribute("aria-expanded"), "true");
+  const last = links[links.length - 1], target = d.getElementById(last.dataset.sec);
+  assert.equal(target.open, false, "a late section starts closed");
+  last.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  assert.equal(target.open, true, "choosing it opens it");
+  assert.equal(menu.hidden, true, "menu closes after choosing");
+  assert.match(toc.querySelector(".toc-n").textContent, new RegExp("^" + folds.length + " / " + folds.length));
+  assert.equal(last.getAttribute("aria-current"), "true");
+  assert.equal(errors.length, 0, errors.join("\n"));
+});
+
+test("sections animate open and closed smoothly, and fall back to instant changes", async () => {
+  const { w, d, errors } = await loadApp("raci");
+  const det = [...d.querySelectorAll(".topic details.fold")].find(x => !x.open);
+  const calls = [];
+  det.animate = (kf, opt) => { const a = { cancel() {}, kf, opt }; calls.push(a); return a; };
+  det.querySelector("summary").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  /* jsdom has no layout, so heights are equal and the section simply opens */
+  assert.equal(det.open, true, "section opens on click");
+  det.querySelector("summary").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  assert.equal(det.open, false, "and closes on the next click");
+  assert.equal(errors.length, 0, errors.join("\n"));
 });

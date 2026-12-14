@@ -10,7 +10,8 @@ Object.assign(ZH_UI, {
   "Collapse or expand the topic list":"展开或收起主题列表", "Toggle topic list":"切换主题列表", "Toggle theme":"切换主题", "Toggle dark theme":"切换深色主题",
   "Switch to light theme":"切换为浅色主题", "Switch to dark theme":"切换为深色主题",
   "PM Toolbox needs JavaScript to show its content.":"PM 工具箱需要启用 JavaScript 才能显示内容。",
-  "Language":"语言", "Contact":"联系方式", "Email":"电子邮件",
+  "Language":"语言", "Salience: {l}":"显著性：{l}", "none":"无", "low":"低", "moderate":"中", "high":"高", "Attributes":"属性", "Stakeholder salience diagram":"干系人显著性图示", "What it means":"含义", "Typical response":"典型应对",
+  "Hover over or select a region of the diagram, a circle or a class to see its definition.":"把鼠标移到图中的区域、圆圈或类型上，或选择它，即可查看其定义。", "Contact":"联系方式", "Email":"电子邮件",
   /* audit improvements */
   "Skip to content":"跳到正文", "Learn":"学习", "Learning paths":"学习路径", "About":"关于", "Where to start for your role":"按你的角色选择起点", "Method, sources and limits":"方法、来源与局限",
   "Back to top":"回到顶部", "Page":"页面", "Overview":"总览",
@@ -47,7 +48,7 @@ Object.assign(ZH_UI, {
   "High power, high interest. Engage fully and often; involve in decisions.":"高权力、高关注。充分且频繁地沟通，让其参与决策。",
   "Low power, low interest. Minimal effort; watch for changes.":"低权力、低关注。投入最少精力，留意变化。",
   "Low power, high interest. Regular updates; useful allies and early warnings.":"低权力、高关注。定期通报；他们是有用的盟友，也是早期预警。",
-  "Power–interest grid":"权力—关注度矩阵", "Power: low to high":"权力：由低到高", "Interest: low to high":"关注度：由低到高", "None yet":"暂无",
+  "Power–interest matrix":"权力—关注度矩阵", "Power: low to high":"权力：由低到高", "Interest: low to high":"关注度：由低到高", "None yet":"暂无",
   /* glossary */
   "Reference":"参考", "Key terms of each framework, with the publication that defines them.":"各框架的关键术语及其出处刊物。",
   "About these definitions":"关于这些定义", "Filter terms":"筛选术语", "Filter terms, e.g. backlog, tolerance":"筛选术语，例如：待办列表、容差",

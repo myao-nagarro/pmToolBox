@@ -50,10 +50,12 @@ window.LANG=l==="zh"?"zh":"en";document.documentElement.lang=window.LANG==="zh"?
 <script src="js/data/compare.js"></script>
 <script src="js/data/practices.js"></script>
 <script src="js/data/logos.js"></script>
+<script src="js/data/raci-rapid.js"></script>
 <script src="js/data/waterfall.js"></script>
 <script src="js/data/raid-log.js"></script>
 <script src="js/data/power-interest.js"></script>
 <script src="js/data/salience.js"></script>
+<script src="js/data/tools-lab.js"></script>
 <script src="js/data/guide.js"></script>
 <!-- Language -->
 <script src="js/i18n.js"></script>
@@ -62,7 +64,7 @@ window.LANG=l==="zh"?"zh":"en";document.documentElement.lang=window.LANG==="zh"?
 (function(){
   var list=[];
   if(window.LANG==="zh")list.push("js/i18n/zh-ui.js","js/i18n/zh-topics.js","js/i18n/zh-glossary.js","js/i18n/zh-compare.js");
-  list.push("js/glossary-init.js","js/i18n-apply.js","js/core.js","js/glossary.js","js/views.js","js/mindmap.js","js/ui-extras.js","js/router.js");
+  list.push("js/glossary-init.js","js/i18n-apply.js","js/core.js","js/glossary.js","js/views.js","js/mindmap.js","js/ui-extras.js","js/diagram.js","js/labs.js","js/router.js");
   list.forEach(function(src){var s=document.createElement("script");s.src=src;s.async=false;document.body.appendChild(s);});
 })();
 </script>
