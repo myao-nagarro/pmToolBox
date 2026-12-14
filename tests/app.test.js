@@ -406,7 +406,7 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   assert.equal(T.raci.title, "RACI matrix");
   assert.equal(T.rapid.title, "RAPID matrix");
   assert.equal(T["power-interest"].title, "Power–interest matrix");
-  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience");
   assert.equal(data("GROUPS").map(x => x.id).join(), "frameworks,people,tools,concepts,bestpractices");
   assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
   for (const gone of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(!T[gone], gone + " removed");
@@ -414,9 +414,9 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   Object.entries(T).forEach(([id, x]) => (x.related || []).forEach(r => assert.ok(T[r], `${id} links to missing ${r}`)));
   const tools = d.querySelector("#grp-tools");
   assert.ok(!tools.querySelector("li.sub"), "no nested RAID group");
-  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "RAID log,RACI matrix,RAPID matrix,Power–interest matrix");
+  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "RAID log,RACI matrix,RAPID matrix,Power–interest matrix,Stakeholder Salience Model");
   const card = [...d.querySelectorAll(".index .card")].find(c => /PM Tools/.test(c.querySelector("h2").textContent));
-  assert.equal(card.querySelectorAll(".tiles a").length, 4);
+  assert.equal(card.querySelectorAll(".tiles a").length, 5);
   assert.ok(!card.querySelector(".subcard"));
 });
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
@@ -559,4 +559,38 @@ test("contact details are in the footer and on the About page", async () => {
   const zh = await loadApp("about", "zh-CN");
   assert.match(zh.d.querySelector(".about .contact").closest("section").querySelector("h2").textContent, /联系方式/);
   assert.match(zh.d.querySelector("#siteFoot .foot-contact").textContent, /联系方式/);
+});
+
+test("Stakeholder Salience Model: what, why, how, examples, dos and don'ts, with sources", async () => {
+  const { w, d, data, errors } = await loadApp("stakeholder-salience");
+  const T = data("TOPICS");
+  const t = T["stakeholder-salience"];
+  assert.equal(t.title, "Stakeholder Salience Model");
+  assert.equal(t.group, "tools");
+  const heads = t.sections.map(s => s.h).filter(Boolean);
+  for (const h of ["The three attributes", "The seven classes", "Why use it", "How to use it", "Worked example", "Dos and don’ts", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
+  const classes = t.sections.find(s => s.h === "The seven classes").rows.map(r => r[0]).join();
+  assert.equal(classes, "Dormant,Discretionary,Demanding,Dominant,Dangerous,Dependent,Definitive");
+  const dd = t.sections.find(s => s.t === "dd");
+  assert.ok(dd.dos.length >= 4 && dd.donts.length >= 4);
+  assert.ok(t.sections.find(s => s.h === "Worked example").rows.length >= 7);
+  assert.ok(t.sections.find(s => s.h === "Scholarly references").i.length >= 5);
+  assert.ok(d.querySelectorAll(".takeaways li").length === 3, "key takeaways");
+  assert.ok(T["power-interest"].related.includes("stakeholder-salience"), "linked from the power-interest page");
+  assert.ok(data("PATHS").find(p => p.id === "pm").steps.some(s => s[0] === "stakeholder-salience"), "in the project manager path");
+  assert.deepEqual(errors, []);
+});
+
+test("Power–interest matrix: expanded page keeps the grid and adds why, how, example and dos/don'ts", async () => {
+  const { d, data, errors } = await loadApp("power-interest");
+  const t = data("TOPICS")["power-interest"];
+  assert.ok(t.sections.some(s => s.t === "pi"), "grid kept");
+  const heads = t.sections.map(s => s.h).filter(Boolean);
+  for (const h of ["Why use it", "How to use it", "Worked example", "What to do in each quadrant", "Going further", "Dos and don’ts", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
+  assert.ok(t.sections.find(s => s.h === "How to use it").i.length >= 7);
+  const quads = new Set(t.sections.find(s => s.h === "Worked example").rows.map(r => r[3]));
+  assert.equal([...quads].sort().join(), "Keep informed,Keep satisfied,Manage closely,Monitor");
+  assert.ok(d.querySelector(".pi"), "grid rendered");
+  assert.ok(d.querySelectorAll(".ev-research").length >= 5, "scholarly references labelled");
+  assert.deepEqual(errors, []);
 });

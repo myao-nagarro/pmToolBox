@@ -13,6 +13,7 @@ const PATHS = [
       ["raid-log", ["Set up the one list that tracks risks, assumptions, issues and dependencies.", "建立一张跟踪风险、假设、问题项和依赖的清单。"]],
       ["raci", ["Make ownership of every activity and deliverable explicit.", "让每项活动和可交付成果的责任一目了然。"]],
       ["power-interest", ["Decide how much attention each stakeholder needs.", "判断每位干系人需要多少关注。"]],
+      ["stakeholder-salience", ["Rank stakeholders by power, legitimacy and urgency, and spot the dangerous and definitive ones.", "按权力、合法性和紧迫性为干系人排序，找出危险型和确定型干系人。"]],
       ["compare", ["Compare frameworks side by side before you choose or blend them.", "在选择或组合框架之前，先并排比较。"]]] },
   { id: "pmo", name: ["PMO and governance", "PMO 与治理"],
     blurb: ["Set up governance, reporting and benefits tracking across many projects.", "在众多项目之间建立治理、报告和效益跟踪。"],
@@ -93,6 +94,10 @@ const TAKEAWAYS = {
     ["Place each stakeholder by power and interest to decide how much effort their relationship needs.", "按权力和关注度为每位干系人定位，以决定投入多少精力。"],
     ["Add attitude: a powerful resistor needs a plan.", "再加上态度：有权力的反对者需要专门的对策。"],
     ["Review the positions regularly; they move at stage boundaries and during change.", "定期复核位置；在阶段边界和变更期间它们会变化。"]],
+  "stakeholder-salience": [
+    ["The model rates each stakeholder on three attributes: power, legitimacy and urgency (Mitchell, Agle and Wood, 1997).", "该模型从三个属性评估每位干系人：权力、合法性和紧迫性（Mitchell、Agle 和 Wood，1997）。"],
+    ["The attributes combine into seven classes: dormant, discretionary and demanding (one attribute), dominant, dangerous and dependent (two), and definitive (all three).", "这些属性组合成七种类型：休眠型、自主型、苛求型（一个属性），支配型、危险型、依赖型（两个属性），以及确定型（三个属性）。"],
+    ["Salience changes over time, so re-rate stakeholders when something changes, not just once.", "显著性会随时间变化，因此在情况变化时要重新评估干系人，而不是只评一次。"]],
   "raid-log": [
     ["A RAID log is one shared, owned and regularly reviewed list of risks, assumptions, issues and dependencies.", "RAID 日志是一张共享、有人负责并定期复核的风险、假设、问题项和依赖清单。"],
     ["Every entry needs an owner, a rating and a next action; connect the log to the plan and the status report.", "每一条都需要责任人、评级和下一步行动；并把日志与计划和状态报告联系起来。"],

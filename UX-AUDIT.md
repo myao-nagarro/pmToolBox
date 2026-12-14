@@ -38,7 +38,7 @@ Scores before this pass, then after (judgement; see method note).
 - **Priority:** purpose line + role chips (**Done**).
 
 ### Information architecture
-- Categories now: PM frameworks · People and roles · **PM Tools** (RAID log, RACI, RAPID and Power–interest matrices) · Related concepts · Best Practices.
+- Categories now: PM frameworks · People and roles · **PM Tools** (RAID log, RACI, RAPID, Power–interest and Stakeholder Salience) · Related concepts · Best Practices.
 - **Overlap and inconsistency still present:**
   - *Related concepts* mixes unlike things (ITIL, TOGAF, OKR, KPI, PMO governance, business justification, strategic cascade). ITIL and TOGAF are frameworks; OKR and KPI are measurement tools.
   - *People and roles* now holds one page (role map).
@@ -48,7 +48,7 @@ Scores before this pass, then after (judgement; see method note).
   1. **Frameworks and methods:** Waterfall, PMBOK, PRINCE2, Agile/Scrum, SAFe, Lean/Kanban, ITIL, TOGAF
   2. **Governance and value:** PMO governance, business justification, strategic cascade
   3. **Measurement:** OKR, KPI, DORA metrics (new)
-  4. **PM Tools:** RAID log, RACI, RAPID, Power–interest, templates (new)
+  4. **PM Tools:** RAID log, RACI, RAPID, Power–interest, Stakeholder Salience, templates (new)
   5. **Roles:** role map (and role descriptions, new)
   6. **Best practices:** organizations
 - **Recommended site map:** Home · Learn (paths) · Frameworks · Tools · Roles · Governance · Measurement · Best practices · Compare · Glossary · Mind map · About (method, evidence labels, feedback).
@@ -58,7 +58,7 @@ Scores before this pass, then after (judgement; see method note).
 | Issue | Severity | User impact | Recommendation | Status |
 | --- | --- | --- | --- | --- |
 | No statement of purpose or audience on the landing page | High | Visitors cannot tell what it is or where to start | One-line purpose + role entry points | **Done** |
-| No learning paths | High | New users face 40 pages with no order | Five role paths with ordered steps and a reason for each | **Done** |
+| No learning paths | High | New users face 36 pages with no order | Five role paths with ordered steps and a reason for each | **Done** |
 | Long pages have no summary | High | Readers must open sections to find the point | “Key takeaways” box on the core pages | **Done** for 12 core pages; extend to the rest |
 | Search shows nothing until a full results page | Medium | Hard to find a page or term quickly | Typeahead with topics, terms and pages | **Done** |
 | No reading time or recency on pages | Medium | Readers cannot judge effort or freshness | Meta line: minutes, updated date, source count | **Done** |

@@ -1493,66 +1493,361 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "power-interest": {
-"group": "people",
-"title": "权力–利益矩阵",
-"tagline": "根据干系人对项目的影响力和关注度，确定沟通参与的优先级。",
+"group": "tools",
+"title": "权力—关注度矩阵",
+"tagline": "根据每位干系人对项目的权力大小以及对项目的关注程度，确定干系人参与的优先级。",
 "sections": [
 {
 "t": "p",
-"x": "该矩阵基于门德洛（Mendelow）矩阵，按权力（影响项目的能力）和利益（项目对其影响的程度或其参与程度）来定位每位干系人。所处象限提示了应在每段关系上投入多少精力。"
+"x": "权力—关注度矩阵（也称权力—关注度网格或 Mendelow 矩阵）是一个二乘二的网格，按干系人影响项目的权力和对项目的关注度对其分类。英国开放大学（Open University）的课程材料将其归功于 Mendelow（1991）；APM 的一份指南称它源于 Mendelow 的一篇会议论文，后来经 Johnson 和 Scholes 的教科书 Exploring Corporate Strategy 而流行；Eden 和 Ackermann（1998）描述了一种与之密切相关的权力与关注度网格；PMI 的一篇文章称 PMBOK 指南包含权力/关注度网格。四个象限通常命名为重点管理（高权力、高关注度）、令其满意（高权力、低关注度）、保持知情（低权力、高关注度）和监控（低权力、低关注度），不过也有些资料使用其他标签。我们在项目早期使用它来决定有限的参与时间投向何处，之后随着各方立场的变化再回头复查。它是一种确定优先级的辅助工具，而不是度量：各干系人的位置都是主观判断，因此其价值在于讨论过程以及随后的行动。"
 },
 {
 "t": "pi"
 },
 {
-"t": "steps",
-"h": "开展分析",
+"t": "list",
+"h": "为什么使用它",
 "i": [
 [
-"识别干系人",
-"广泛头脑风暴：发起人、用户、供应商、监管机构、工会、其他项目。"
+"有限的时间需要优先级",
+"政府指南（英国 Analysis Function）用该网格来决定如何、何时以及多频繁地联系每位干系人，使投入的精力遵循这张图，而不是谁声音大就听谁的。"
 ],
 [
-"评估权力和利益",
-"与团队一起评估；个人的看法容易有偏差。"
+"它快速而直观",
+"Bryson（2004）描述了在规划团队会议中用挂图和便签标签构建该网格的做法，这使它易于开展和讨论。"
+],
+[
+"它让团队共享各自的假设",
+"以小组方式为干系人定位会暴露不同的看法；Bryson 指出，对定位的讨论本身就是该技术的一部分。"
+],
+[
+"它把分析与行动联系起来",
+"每个象限对应一种默认的参与方式，随后写入参与计划和干系人登记册（英国 Teal Book 中关于干系人参与的章节）。"
+],
+[
+"它可以保护项目免受干系人反对的影响",
+"Olander 和 Landin（2005）在两个建设项目上使用了带有权力/关注度矩阵的干系人映射，并得出结论：评估干系人的诉求和影响力是必要的规划步骤，因为反对可能导致成本和进度超支。"
+],
+[
+"它得到广泛认可",
+"该网格出现在 PMI 的资料、APM 的指南和公共部门的工具包中，因此同事、发起人和审计人员通常无需解释就能理解。"
+]
+]
+},
+{
+"t": "steps",
+"h": "如何使用",
+"i": [
+[
+"广泛识别干系人",
+"与团队和发起人一起头脑风暴：列出决策、出资、使用、建设、监管、供应或受影响的个人和群体，包括那些可能不欢迎该项目的人。Bryson（2004）主张采用包含名义上没有权力者在内的宽广视角。"
+],
+[
+"约定在此处权力和关注度的含义",
+"将权力定义为改变项目方向、预算、时间表或验收结果的能力，将关注度定义为干系人对结果的积极关心程度；在评分之前约定一个简单的量表（例如 1 到 10，或高和低）。"
+],
+[
+"依据证据为每位干系人评分",
+"由小组而不是个人来评分，并记录每个评分的理由、评分人和日期。英国 Analysis Function 的指南建议由三人打分并取平均值，并警告说没有数据支撑的定位具有高度主观性（Weaver）。"
+],
+[
+"把干系人放到网格上",
+"按权力和关注度标出每一位，然后团队一起审视整幅图，并移动看起来不对的人。许多资料指出，权力是更难判断的一项（Open University）。"
 ],
 [
 "加入态度",
-"标出支持者、中立者和抵制者；有权势的抵制者需要一个应对计划。"
+"把每位干系人标记为支持者、中立者或反对者，因为同一象限中有权力的反对者与有权力的支持者需要不同的计划。这建立在 Murray-Webster 和 Simon 讨论的三维度思想（权力、关注度、态度）之上。"
 ],
 [
-"制定参与行动",
-"为每位干系人确定渠道、频率、责任人和信息。"
+"为每个象限选择参与方式并指定责任人",
+"为每位干系人写明沟通渠道、频率、信息和一位负责人，以象限为默认方式，并根据态度加以调整。"
 ],
 [
-"定期复查",
-"立场会变化，尤其是在阶段边界和变革期间。"
+"记录到干系人登记册和沟通计划中",
+"把理由、责任人和行动保存在登记册里；只以安全的形式分享网格本身（见“该做与不该做”）。"
+],
+[
+"在阶段关口以及发生变化时复查",
+"在每个阶段开始时，以及在重组、范围变更或出现意外反应之后，重新绘制。英国 Analysis Function 建议定期绘制，例如每季度、每半年或每年一次，开放大学的材料则提醒关注度会随时间变化。"
+]
+]
+},
+{
+"t": "table",
+"h": "示例",
+"head": [
+"干系人",
+"权力",
+"关注度",
+"象限",
+"态度",
+"参与方式"
+],
+"rows": [
+[
+"首席运营官（发起人）",
+"高",
+"高",
+"重点管理",
+"支持者",
+"每周与项目经理进行 30 分钟沟通；共同审阅决策和风险；负责人：项目经理。"
+],
+[
+"网点运营负责人",
+"高",
+"高",
+"重点管理",
+"反对者",
+"每两周一次一对一沟通，并就切换日程召开联合工作坊以减少对网点的干扰；顾虑予以记录并书面回复；负责人：项目集经理。"
+],
+[
+"首席信息安全官",
+"高",
+"低",
+"令其满意",
+"中立者",
+"每月一页纸的安全状态报告，并提前评审数据迁移设计；负责人：解决方案架构师。"
+],
+[
+"首席财务官",
+"高",
+"低",
+"令其满意",
+"中立者",
+"通过 PMO 提供每月预算摘要，若预测超出容差则提前预警；负责人：PMO 负责人。"
+],
+[
+"服务台坐席",
+"低",
+"高",
+"保持知情",
+"支持者",
+"每两周一次演示和公开问答，设立反馈渠道并开展培训；采纳他们对新工作流程的意见；负责人：变更经理。"
+],
+[
+"提交工单的网点员工",
+"低",
+"高",
+"保持知情",
+"中立者",
+"内网更新，并在每次发布前发送一封简短邮件，上线时提供速查指南；负责人：沟通负责人。"
+],
+[
+"设施管理部门",
+"低",
+"低",
+"监控",
+"中立者",
+"每个阶段检查一次是否需要调整工位或布线；负责人：项目协调员。"
+],
+[
+"企业市场部团队",
+"低",
+"低",
+"监控",
+"中立者",
+"纳入每季度的公司通讯；如果面向客户的信息发生变化则重新检查；负责人：沟通负责人。"
 ]
 ]
 },
 {
 "t": "list",
-"h": "进一步深入",
+"h": "每个象限该做什么",
 "i": [
 [
-"显著性模型",
-"针对复杂的干系人格局，在权力之外增加合法性和紧迫性。"
+"重点管理",
+"高权力、高关注度：积极且经常地与他们互动，并让他们参与规划和决策。英国 Analysis Function 举出联合规划和合作协议作为例子。我们的实用建议：召开定期的一对一沟通或小型决策论坛，指定一位具名的负责人（通常是发起人或项目经理）；对于反对者，先倾听，记录其顾虑，并约定什么能改变他们的看法。"
+],
+[
+"令其满意",
+"高权力、低关注度：让他们及时了解情况但不要让其不堪重负，并给予安抚（英国 Analysis Function）。我们的实用建议：发送聚焦于其决策领域的简短定期摘要，尽早请求签字确认，并留意关注度的上升，例如出现成本超支或监管问题时。"
+],
+[
+"保持知情",
+"低权力、高关注度：他们非常关心，所以要让他们知情，并把他们当作倾听意见的对象。我们的实用建议：使用演示、用户小组或问答会等双向渠道，收集并回应他们的反馈，并记住低权力干系人的群体可以联合成强大的力量（Open University），因此不要把他们当作不重要。"
+],
+[
+"监控",
+"低权力、低关注度：在合适时通过通讯或网站等低成本渠道告知他们（英国 Analysis Function）。我们的实用建议：把他们放入轻量的复查周期，例如每个阶段一次，这样无需投入实际精力就能发现其立场的变化。"
+]
+]
+},
+{
+"t": "list",
+"h": "进一步了解",
+"i": [
+[
+"干系人显著性模型",
+"Mitchell、Agle 和 Wood（1997）按权力、合法性和紧迫性对干系人评级；对于仅靠关注度不够用的复杂干系人环境，请参阅本站的“干系人显著性模型”页面。"
+],
+[
+"权力—影响力网格和影响—影响力网格",
+"同一思路的变体：英国 Teal Book 中关于干系人参与的章节使用权力—影响力矩阵，NHS 指南则为更大、更复杂的项目描述了影响力/影响网格。"
 ],
 [
 "参与度评估矩阵",
-"比较当前与期望的参与程度：不知晓、抵制、中立、支持、引领。"
+"比较每位干系人当前和期望的参与程度（不知晓、抵制、中立、支持、引领），以显示参与差距在哪里。"
 ],
 [
 "干系人登记册",
-"把分析结果与联系方式、利益诉求和参与计划放在一起保存。"
+"把分析内容、每项评分的理由、联系方式、关注点和参与计划保存在一个受控的地方。"
+],
+[
+"RACI 矩阵",
+"在明确了干系人之后，RACI 显示谁做什么、谁决策、谁被咨询或被知会。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"应先定义权力和关注度",
+"没有共同的定义和量表，定位就会反映每个人当时的心情；Weaver 指出，没有数据支撑的网格具有高度主观性。"
+],
+[
+"应与团队一起评分并记录理由",
+"英国 Analysis Function 的指南建议由多人打分，并为每个评分写明书面理由、姓名和日期，使决策可追溯。"
+],
+[
+"应加入态度，并看到正式权力之外",
+"APM（2020）警告说，权力和影响力可能属于各类干系人，而不仅是被视为有权力的人，因此要检查非正式影响力和社交媒体上的声音。"
+],
+[
+"应为每项参与行动指定责任人和节奏",
+"单靠象限标签不会改变任何事；计划和登记册才能把这张图转化为工作（英国 Teal Book）。"
+],
+[
+"应在阶段关口和变更之后复查这张图",
+"关注度和权力会随时间变化（Open University；英国 Analysis Function）。"
+]
+],
+"donts": [
+[
+"不要公开带有姓名和“反对者”等标签的网格",
+"记录可能被公开，例如依据信息自由请求，而且英国 Analysis Function 建议避免使用“不重要”或“无关”之类的词；请分享中性版本。"
+],
+[
+"不要把低权力干系人当作不重要",
+"APM（2020）指出，高关注度、低权力的群体可能有需要关注的特殊利益，开放大学则指出弱势群体可以联合成强大的力量。"
+],
+[
+"不要只绘制一次就置之不理",
+"过时的图会把精力投向错误的人；上述各来源都强调定期复查。"
+],
+[
+"不要依赖某一个人的意见",
+"个人观点有偏见，而且权力很难判断；请依靠团队、证据和你记录的理由。"
+],
+[
+"不要假设高位置就意味着支持",
+"位置表明应投入多少精力，而不是干系人倾向哪一边；请像示例中那样加入态度。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "有充分依据的部分：该工具及其在指南中的使用。我们在开放大学的课程材料、APM 的资料、英国政府指南、NHS 工具包以及一篇经同行评审的干系人分析方法综述中看到了对该网格的描述。出处归属只得到部分验证：开放大学和一份 APM 指南将其归功于 Mendelow，一条搜索结果给出的引用为 Mendelow（1991），Proceedings of the 2nd International Conference on Information Systems，但我们未能打开原始论文。Eden 和 Ackermann 的版本通过 Bryson（2004）得到确认，Bryson 引用了他们的书；而 PMBOK 的关联来自一篇 PMI 文章和 Patrick Weaver（一位实践者）的历史幻灯片，并非来自 PMBOK 指南本身。各来源之间的象限名称和坐标轴布局各不相同；英国 Analysis Function 甚至使用了含义不同的“Consult with”和“Keep informed”。证据薄弱之处：使用该网格能改善项目成果的证据。Olander 和 Landin（2005）是一项使用权力/关注度矩阵的双案例研究；其他大多数研究是案例研究、概念性论文或标准综述，而 Eskerod 和 Huemann（2013）发现 PMBOK、PRINCE2 和 ICB 对干系人问题的处理流于表面。我们未能打开若干出版商页面（SAGE、Emerald、PMI 和 ScienceDirect 在我们抓取时返回了错误），因此 PMI 文章的细节仅来自搜索结果，我们只描述该条目所陈述的内容。我们未能打开 Eden 和 Ackermann 的书以及 Mendelow 的论文。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Successful IT systems, section 4.4 (Open University OpenLearn)",
+"课程材料，将权力/关注度网格描述为有时被称为 Mendelow 矩阵，包含象限名称，以及关于关注度变化和权力难以把握的提醒。",
+"https://www.open.edu/openlearn/digital-computing/successful-it-systems/content-section-4.4"
+],
+[
+"Stakeholder mapping (Government Analysis Function)",
+"英国政府指南，包含分步方法、评分方式、各象限的参与方式，以及关于措辞和复查的注意事项。",
+"https://analysisfunction.civilservice.gov.uk/policy-store/stakeholder-mapping/"
+],
+[
+"Communication planning (APM People SIG, 2020)",
+"APM 的观点文章，给出了 Mendelow 以及 Johnson 和 Scholes 的出处，并警告传统矩阵的局限。",
+"https://www.apm.org.uk/media/e2qngv3u/apm-ppisig-comms-guide-2020-web.pdf"
+],
+[
+"Stakeholder engagement (APM)",
+"APM 资源，介绍按权力、关注度和可能的支持程度进行干系人分析。",
+"https://www.apm.org.uk/resources/find-a-resource/stakeholder-engagement/"
+],
+[
+"Chapter 26: Stakeholder engagement (The Teal Book, Government Project Delivery)",
+"英国政府项目交付指南，涉及干系人分析、映射、参与计划和持续复查。",
+"https://projectdelivery.gov.uk/teal-book/home/part-e-planning-and-control/chapter-26-stakeholder-engagement/"
+],
+[
+"Increase your influence and impact through “change intelligent” stakeholder engagement (PMI)",
+"PMI 学习库文章，讨论 PMBOK 指南中的权力/关注度网格及其参与建议（见于搜索结果；未打开该页面）。",
+"https://www.pmi.org/learning/library/change-intelligent-stakeholder-engagement-9892"
+],
+[
+"Seeing Who’s There: A Brief History of Stakeholder Mapping and Visualisation (Patrick Weaver, Mosaic Project Services)",
+"实践者的幻灯片，列出常见的 2x2 维度，指出 PMBOK 指南中的权力/关注度网格，以及主观 2x2 图的问题。",
+"https://mail.mosaicprojects.com.au/PDF_Papers/P073_Stakeholder_Mapping.pdf"
+],
+[
+"Module 3.10 Stakeholder analysis (Health Education England)",
+"NHS 培训模块，推荐使用权力与关注度网格，并为每个象限给出规则（见于搜索结果；未打开该页面）。",
+"https://heeoe.hee.nhs.uk/sites/default/files/module_3.10_-_stakeholder_analysis_0.pdf"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"What to do when stakeholders matter: A guide to stakeholder identification and analysis techniques",
+"Bryson（2004）。Public Management Review，6(1)，21–53。描述了源自 Eden 和 Ackermann 的权力与关注度网格，以及如何以小组方式构建它；这是一份技术指南，而不是对成果的检验。",
+"https://www.sog.unc.edu/sites/www.sog.unc.edu/files/course_materials/Bryson%20PMR%202004.pdf"
+],
+[
+"Making Strategy: The Journey of Strategic Management",
+"Eden 和 Ackermann（1998）。SAGE。Bryson 引用该书作为权力与关注度网格（参与者、主体、情境设定者、群众）的出处；我们只看到了后续版本的出版商页面和二手描述，没有看到书的正文。",
+"https://www.sagepub.com/shop/buy-a-book/making-strategy-2-234090"
+],
+[
+"Who’s in and why? A typology of stakeholder analysis methods for natural resource management",
+"Reed、Graves、Dandy、Posthumus、Hubacek、Morris、Prell、Quinn 和 Stringer（2009）。Journal of Environmental Management，90(5)，1933–1949。综述了识别、分类和关联干系人的方法，并指出最佳选择取决于目标和情境；来自自然资源管理领域，我们只阅读了摘要和概述。",
+"https://research.bangor.ac.uk/en/publications/whos-in-and-why-a-typology-of-stakeholder-analysis-methods-for-na/"
+],
+[
+"Toward a theory of stakeholder identification and salience: Defining the principle of who and what really counts",
+"Mitchell、Agle 和 Wood（1997）。Academy of Management Review，22(4)，853–886。提出权力、合法性和紧迫性是使干系人对管理者具有显著性的属性；这是一篇理论论文，而不是对项目管理工具的检验。",
+"https://doi.org/10.2307/259247"
+],
+[
+"Evaluation of stakeholder influence in the implementation of construction projects",
+"Olander 和 Landin（2005）。International Journal of Project Management，23(4)，321–328。两个瑞典建设项目案例研究，使用了带有权力/关注度矩阵的干系人映射，发现评估干系人的诉求和影响力是必要步骤；只有两个案例，因此普适性有限。",
+"https://lup.lub.lu.se/record/915551"
+],
+[
+"Project Stakeholder Mapping: Analyzing the Interests of Project Stakeholders",
+"Winch 和 Bonke（2002）。载于 Slevin、Cleland 和 Pinto（编），The Frontiers of Project Management Research，Project Management Institute。一种应用于丹麦 Storebælt 项目的映射方法，据二手描述还与权力/关注度矩阵相结合；我们未能打开该章节。",
+"https://orbit.dtu.dk/en/publications/project-stakeholder-mapping-analyzing-the-interests-of-project-st/"
+],
+[
+"Sustainable development and project stakeholder management: what standards say",
+"Eskerod 和 Huemann（2013）。International Journal of Managing Projects in Business，6(1)，36–50。对 ICB、PMBOK 和 PRINCE2 的文献分析，发现它们对干系人问题的处理流于表面；它分析的是标准，而不是现实中的实践。",
+"https://www.emerald.com/insight/content/doi/10.1108/17538371311291017/full/html"
 ]
 ]
 }
 ],
 "related": [
+"stakeholder-salience",
 "raci",
 "rapid",
-"okr"
+"okr",
+"pmbok",
+"prince2",
+"scrum",
+"safe"
 ]
 },
 "okr": {
@@ -6837,6 +7132,402 @@ Object.assign(ZH_TOPICS,{
 "issues",
 "dependencies",
 "raid-map",
+"pmbok",
+"prince2",
+"scrum",
+"safe"
+]
+},
+"stakeholder-salience": {
+"group": "tools",
+"title": "干系人显著性模型",
+"tagline": "按权力、合法性和紧迫性对干系人分类的方法，说明在项目当前时点谁真正重要，以及每个干系人应获得多少关注。",
+"sections": [
+{
+"t": "p",
+"x": "干系人显著性模型出自 Mitchell、Agle 和 Wood（1997）发表于 Academy of Management Review 的论文。该模型将显著性定义为管理者对相互竞争的干系人诉求给予优先处理的程度，并用三个属性来解释这种优先级：干系人影响组织的权力、其关系的合法性，以及其诉求的紧迫性。只具备一个属性的干系人是潜在干系人（休眠型、自主型或苛求型），具备两个属性的是预期干系人（支配型、依赖型或危险型），三个属性都具备的是确定型干系人；三个属性都不具备的一方是非干系人或潜在干系人。作者预测：具备一个属性时显著性低，两个属性时中等，三个属性时高；并且随着属性的变化，干系人会在不同类别之间移动。在项目管理中，PMI 图书馆的文章把显著性模型描述为展示各干系人权力、紧迫性和合法性的一种方式，与权力—利益矩阵等方格图并用；APM 的干系人参与资源则把 Mitchell 等人的分类列为相关模型。我们无法打开当前 PMBOK 指南的正文，因此在此不声称它对该技术的具体表述。"
+},
+{
+"t": "list",
+"h": "三个属性",
+"i": [
+[
+"权力",
+"依据 1997 年的论文，当一方能让另一方做其本来不会做的事时，权力就存在，其来源可以是强制或威胁（强制性）、物质奖励（功利性）或声望等象征（规范性）；例如，能叫停上线的监管机构，或控制着你数据访问权限的供应商。"
+],
+[
+"合法性",
+"论文采用 Suchman 的定义：在某个由社会建构的规范、价值观和信念体系中，人们普遍认为或假定某一实体的行为是可取的、正当的或适当的；例如，其客户将使用新系统的分支机构经理，对系统如何运作拥有被认可的诉求。"
+],
+[
+"紧迫性",
+"诉求要求立即关注的程度。作者认为这需要同时具备时间敏感性（干系人无法接受延迟）和关键性（该诉求对干系人非常重要）；例如，迫使在下一次发布前作出决定的合规截止日期。"
+]
+]
+},
+{
+"t": "table",
+"h": "七个类别",
+"head": [
+"类别",
+"具备的属性",
+"含义",
+"典型应对"
+],
+"rows": [
+[
+"休眠型",
+"权力",
+"能够把自己的意志强加于人，但没有合法的关系，也没有紧迫的诉求，因此权力处于闲置状态；作者指出，管理者应保持留意，因为它可能获得第二个属性。",
+"我们的解读：予以监测，记录可能引发变化的因素，以轻量、低成本的方式保持联系。"
+],
+[
+"自主型",
+"合法性",
+"诉求合法，但没有权力，也不紧迫，因此没有任何压力迫使管理者去接触；管理者可以自行选择是否参与。",
+"我们的解读：保持知会，在有余力时自主选择参与。"
+],
+[
+"苛求型",
+"紧迫性",
+"诉求紧迫，但既无权力也不合法；作者把它比作在管理者耳边嗡嗡作响的蚊子，令人烦躁但并不危险。",
+"我们的解读：予以回应，核实该诉求是否确实合法，避免让噪音挤占优先事项。"
+],
+[
+"支配型",
+"权力 + 合法性",
+"既有权力又合法，因此属于主导联盟的一部分；期望并且也确实得到管理层大量的关注。",
+"我们的解读：通过指导委员会、发起人评审和定期报告等正式渠道密切参与。"
+],
+[
+"危险型",
+"权力 + 紧迫性",
+"有权力且诉求紧迫，但缺乏合法性；作者指出，这类干系人可能具有强制性，甚至可能使用暴力，识别出他们才能实现缓解并做好准备。",
+"我们的解读：尽早识别，准备缓解措施，升级上报给风险和安全责任人，并研究该诉求如何能变得合法或得到疏导。"
+],
+[
+"依赖型",
+"合法性 + 紧迫性",
+"诉求紧迫且合法，但缺乏权力，因此要依赖他人的支持或管理层的价值观。",
+"我们的解读：保护并代表其诉求，找到有权力的支持者，并直接征询他们的意见。"
+],
+[
+"确定型",
+"权力 + 合法性 + 紧迫性",
+"三个属性都具备；管理者有明确而紧迫的授权，要优先处理这一诉求。",
+"我们的解读：率先行动，持续参与，并让他们看到决策和取舍。"
+]
+]
+},
+{
+"t": "list",
+"h": "为什么使用它",
+"i": [
+[
+"它回答谁真正重要",
+"1997 年的论文旨在解释管理者实际上关注的是谁、关注的是什么，比只问谁能影响项目提供了更有区分度的检验。"
+],
+[
+"它帮助你为有限的时间排定优先级",
+"由于显著性随所具备属性的数量而上升，当时间和精力稀缺时，属性数量可以给出有依据的关注顺序；论文指出，管理者甚至可能意识不到只具备一个属性的干系人。"
+],
+[
+"它提供早期预警",
+"作者坚持要识别危险型干系人，因为不这样做就意味着错失缓解的机会，准备也会不足；休眠型干系人同样值得关注，因为他们可能获得第二个属性。"
+],
+[
+"它是动态的",
+"每个属性都是变量，而非恒定状态，因此干系人可以在类别之间移动；核废料项目研究（Aaltonen 等，2015）就用显著性属性来追踪干系人的重要性和立场在前期阶段如何变化。"
+],
+[
+"它提供共同语言",
+"这七个有名称的类别让团队可以说某个干系人是危险型而不是难缠，并讨论评级背后的理由。"
+],
+[
+"它是权力—利益矩阵的补充",
+"PMI 图书馆的资料指出，大多数干系人工具是二维矩阵；加入合法性和紧迫性后，可以把仅仅声音大的诉求与既有效又时间紧迫的诉求区分开来。"
+]
+]
+},
+{
+"t": "steps",
+"h": "如何使用",
+"i": [
+[
+"列出干系人",
+"从宽泛处入手，本着论文所采用的 Freeman 定义的精神（任何能影响目标或受目标影响的人），这样就不会预先排除任何人；与发起人、团队和领域专家一起召开工作坊。"
+],
+[
+"评定权力、合法性和紧迫性",
+"对每个干系人判断每个属性是否存在，并写下依据（合同条款、法规、截止日期、某项声明）；把每项评级视为一种认知，而不是事实。"
+],
+[
+"归入七个类别",
+"将属性组合与类别对应：一个属性为潜在型，两个为预期型，三个为确定型，没有则为非干系人。"
+],
+[
+"按属性数量排序",
+"按每个干系人所具备的属性数量排列清单，然后在每一层级内运用判断，因为该模型给出的是粗略的顺序，而不是分数。"
+],
+[
+"选择参与方式",
+"为每个类别确定应对方式（我们的解读，见上表）：谁获得密切参与，谁只需监测，谁需要支持者，谁需要风险应对。"
+],
+[
+"记录下来",
+"把分类、依据和参与方式记入干系人登记册，并把行动纳入沟通计划；对于危险型干系人，还要纳入风险登记册。"
+],
+[
+"定期复查",
+"在阶段关口、范围发生重大变更、领导层变动、监管公告发布，或干系人的行为发生变化时，重新审视评级。"
+],
+[
+"关注属性变化",
+"思考干系人可能获得哪个缺失的属性（依赖型一方找到有权力的盟友，休眠型一方遭受损害），并预先决定一旦发生时你将怎么做。"
+]
+]
+},
+{
+"t": "table",
+"h": "示例",
+"head": [
+"干系人",
+"权力",
+"合法性",
+"紧迫性",
+"类别",
+"参与方式"
+],
+"rows": [
+[
+"峡湾金融监管局（监管机构）已发出关于外包风险的通知，并期望在季度末前收到计划",
+"✓",
+"✓",
+"✓",
+"确定型",
+"指定一名合规负责人，提前向监管机构通报迁移计划，并将其规定的日期视为固定约束。"
+],
+[
+"首席运营官（项目发起人）",
+"✓",
+"✓",
+"–",
+"支配型",
+"每月举行发起人评审，尽早升级上报决策；若出现预算压力，留意紧迫性的出现。"
+],
+[
+"分支机构经理，服务台宕机时其客户只能等待",
+"–",
+"✓",
+"✓",
+"依赖型",
+"通过用户小组征询意见，并请首席运营官代为转达他们的需求，因为他们无法强制执行这些需求。"
+],
+[
+"工会代表，因夜班调整威胁采取非正式行动",
+"✓",
+"–",
+"✓",
+"危险型",
+"提醒人力资源部和风险责任人，商定正式的协商渠道，并为服务连续性准备应急预案。"
+],
+[
+"现有的工单系统供应商，控制着数据导出",
+"✓",
+"–",
+"–",
+"休眠型",
+"让合同经理与其保持联系，尽早敲定导出条款，并在供应商的商业地位发生变化时复查。"
+],
+[
+"承包商，声称存在未支付的加班费和不安全的夜间作业",
+"–",
+"–",
+"✓",
+"苛求型",
+"通过举报政策转交合规部门；我们的解读是，随着事实浮现应重新核查合法性评级，并保护此人免遭报复。"
+],
+[
+"海港街居民协会，要求新服务中心设定安静时段",
+"–",
+"✓",
+"–",
+"自主型",
+"定期发送更新，在成本较低时满足合理的请求。"
+]
+]
+},
+{
+"t": "list",
+"h": "显著性模型还是权力—利益矩阵？",
+"i": [
+[
+"输入",
+"权力—利益矩阵需要两项评级，即权力和利益；显著性模型则询问权力、合法性和紧迫性，因此多出了诉求是否被认为正当、是否时间紧迫这两点。"
+],
+[
+"输出",
+"矩阵把干系人分为四种参与策略（APM 资源将其描述为权力对利益的四个象限），而显著性模型给出七个有名称的类别，并按属性数量排序。"
+],
+[
+"优势",
+"矩阵快速、直观且为人熟悉；显著性模型更擅长揭示危险型、依赖型和休眠型干系人，并能明确体现随时间的变化。"
+],
+[
+"何时用哪个",
+"我们的解读：对大型群体做快速的初步梳理和日常沟通时用矩阵；当少数干系人存在争议、受监管、处于弱势或不稳定时用显著性模型。"
+],
+[
+"如何结合使用",
+"我们的解读：先把所有人放到矩阵上，然后对右上象限的干系人以及任何行为出乎你意料的干系人运行显著性模型，并在登记册中记录两种视角。"
+]
+]
+},
+{
+"t": "dd",
+"h": "宜与不宜",
+"dos": [
+[
+"记录每项评级背后的依据",
+"论文指出这些属性是被感知的、由社会建构的，因此书面理由能让评级可讨论、可复查。"
+],
+[
+"属性变化时重新评估",
+"作者指出，干系人的显著性会变化，属性水平会因议题而异、随时间而变；静态的图只是一张快照。"
+],
+[
+"识别危险型干系人并做好准备",
+"作者认为，不识别他们就意味着错失缓解的机会，准备也会不足。"
+],
+[
+"寻找缺失的属性",
+"潜在型或预期型干系人只要再获得一个属性就可能成为确定型，正如论文中 Exxon Valdez 案例里的依赖型市民通过获得有权力的盟友所做到的那样。"
+],
+[
+"与他人交叉核对评级",
+"管理者自己的认知可能有误或有偏见；Tashman 和 Raelin（2013）主张同时考虑其他干系人的认知，并开展对话。"
+]
+],
+"donts": [
+[
+"不要把评级当作客观事实",
+"1997 年的论文指出这些属性取决于多重认知，因此两位评审者可能对同一干系人给出不同评级。"
+],
+[
+"不要永远忽略低显著性的干系人",
+"显著性被定义为管理者所关注的对象，而不是对谁值得倾听的裁决；自主型和依赖型干系人可能有正当的诉求。"
+],
+[
+"不要用标签来打发他人",
+"把某人称为苛求型或危险型可能变成自我实现的预言；作者本人也对赋予危险一方任何合法性的想法感到不安，并指出识别不等于承认。"
+],
+[
+"不要广泛传阅评级",
+"我们的解读：把具名个人或工会归为危险型这样的分类是敏感信息，应保存在受限的项目文档中，并以事实性的措辞表述。"
+],
+[
+"不要认为它能取代其他工具",
+"关于使用该模型能改善项目成果的证据很薄弱，因此应将其与登记册、RACI 和风险流程配合使用，而不是取而代之。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "该理论及其七个类别有充分的依据：我们阅读了 1997 年论文的全文（来自大学托管的 PDF 副本），并对照核对了属性定义、类别定义以及关于动态性的论述。实证检验确实存在，但结果不一：据报道，Agle、Mitchell 和 Sonnenfeld（1999）以及 Parent 和 Deephouse（2007）支持属性与感知显著性之间存在关联，不过我们只看到了这些论文的摘要和二手概述，而且 1999 年的研究没有发现显著性与财务绩效之间存在关联。Neville、Bell 和 Whitwell（2011）对该模型提出了批评（我们只在搜索结果中看到摘要层面的概述）。关于使用该模型能改善项目成果的证据很薄弱；以项目为重点的研究（Aaltonen 及其同事）属于案例研究。实践类资料在标签上各不相同：PMI 的一篇文章列出了八种类型，名称如核心型和潜在型，而原论文使用确定型和潜在型作为类别分组，因此我们遵循原论文。我们无法打开 PMI 的页面（HTTP 403），只能依靠搜索结果摘录；我们无法打开 Springer、Wiley、SAGE 或 ScienceDirect 的文章页面，也没有看到当前 PMBOK 指南的正文。Fjordbank 以及示例中的所有名称均为虚构，参与建议是我们的解读，而非作者的观点。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts (full text, university-hosted copy)",
+"Mitchell、Agle 和 Wood（1997）。我们阅读的主要来源，用于核对定义、七个类别和动态性论述。",
+"https://fenix.iseg.ulisboa.pt/downloadFile/563083097458401/Mitchell%20et%20al.%201997%20(AMR)%20Toward%20a%20theory%20of%20stakeholder%20identification%20and%20salience%20Defining%20the%20principle%20of%20who%20and%20what%20really%20counts.pdf"
+],
+[
+"Academy of Management Review, volume 22, issue 4 (contents)",
+"出版方的目录页，列有 1997 年的这篇文章（1997 年 10 月，第 853–886 页）。",
+"https://journals.aom.org/toc/amr/22/4"
+],
+[
+"Stakeholder analysis: a pivotal practice for successful projects",
+"PMI 学习图书馆文章；搜索结果摘录把显著性模型列为权力—利益矩阵的替代方案之一（未能打开页面，HTTP 403）。",
+"https://www.pmi.org/learning/library/stakeholder-analysis-pivotal-practice-projects-8905"
+],
+[
+"Project Management and Business Analysis",
+"PMI 学习图书馆文章；据搜索摘录，文中称显著性模型常用于展示各干系人的权力、紧迫性和合法性（未能打开页面，HTTP 403）。",
+"https://www.pmi.org/learning/library/partnership-project-managers-business-analysts-9865"
+],
+[
+"Stakeholder dynamics during the project front-end",
+"PMI 学习图书馆对 Aaltonen 等人（2015）研究的摘要，内容是通过显著性属性和立场来分析干系人的变化（未能打开页面，HTTP 403）。",
+"https://www.pmi.org/learning/library/stakeholder-dynamics-9813"
+],
+[
+"Stakeholder Engagement Project Resource Tool T003: Stakeholder Analysis",
+"APM 资源；描述了权力—利益工作坊方法，列出其局限，并引用 Mitchell、Agle 等人（1997）作为相关模型。",
+"https://www.apm.org.uk/media/hrabqs50/stakeholder-analysis.pdf"
+],
+[
+"Stakeholder Salience Model in Project Management",
+"ProjectManager（厂商博客，因此应视为从业者的观点）；介绍了属性、分组以及何时使用该模型，未引用 PMBOK。",
+"https://www.projectmanager.com/blog/stakeholder-salience-model-project-management"
+]
+]
+},
+{
+"t": "links",
+"h": "学术参考文献",
+"i": [
+[
+"Toward a Theory of Stakeholder Identification and Salience: Defining the Principle of Who and What Really Counts",
+"Mitchell、Agle 和 Wood（1997）。Academy of Management Review 22(4)，853–886。定义了三个属性和七个类别；这是一篇带有命题的概念性理论，而不是对项目成果的检验。",
+"https://www.jstor.org/stable/259247"
+],
+[
+"Who Matters to CEOs? An Investigation of Stakeholder Attributes and Salience, Corporate Performance, and CEO Values",
+"Agle、Mitchell 和 Sonnenfeld（1999）。Academy of Management Journal 42(5)，507–525。一项针对 80 家美国大型企业首席执行官的研究，支持属性与显著性之间的关联，但没有发现显著性与财务绩效之间存在关联；该研究与项目无关。",
+"https://journals.aom.org/doi/10.5465/256973"
+],
+[
+"A Case Study of Stakeholder Identification and Prioritization by Managers",
+"Parent 和 Deephouse（2007）。Journal of Business Ethics 75(1)，1–23。对两个体育赛事组委会的比较案例研究，据报道支持属性数量与感知显著性之间的正向关联；仅有两个案例，而且管理者的层级和角色也影响了识别和感知显著性。",
+"https://doi.org/10.1007/s10551-007-9533-y"
+],
+[
+"Stakeholder Salience Revisited: Refining, Redefining, and Refueling an Underdeveloped Conceptual Tool",
+"Neville、Bell 和 Whitwell（2011）。Journal of Business Ethics 102(3)，357–378。据其摘要，论文认为紧迫性与识别干系人无关，诉求的道德合法性才是最重要的；这是一篇概念性批评，我们只看到了概述。",
+"https://doi.org/10.1007/s10551-011-0818-9"
+],
+[
+"Stakeholder salience in global projects",
+"Aaltonen、Kujala 和 Oijala（2008）。International Journal of Project Management 26(5)，509–516。把 Mitchell 等人的分类应用于一个全球项目案例，并考察显著性如何随时间变化；仅有一个案例，因此可推广性有限。",
+"https://research.aalto.fi/en/publications/stakeholder-salience-in-global-projects/"
+],
+[
+"Stakeholder Dynamics During the Project Front-End: The Case of Nuclear Waste Repository Projects",
+"Aaltonen、Kujala、Havela 和 Savage（2015）。Project Management Journal 46(6)，15–41。提出了显著性—立场矩阵，并研究了两个早期阶段的项目；说明了为什么干系人评级需要定期复查，但只涉及两个案例。",
+"https://www.pmi.org/learning/library/stakeholder-dynamics-9813"
+],
+[
+"Stakeholder analysis and engagement in projects: from stakeholder relational perspective to stakeholder relational ontology",
+"Missonier 和 Loufrani-Fedida（2014）。International Journal of Project Management 32(7)，1108–1122。一个纵向的信息系统项目案例，认为干系人及其关系与项目共同演化，这提醒人们不要采用静态分类；该研究本身并未检验显著性模型。",
+"https://econpapers.repec.org/RePEc:hal:journl:halshs-01057834"
+],
+[
+"Who and What Really Matters to the Firm: Moving Stakeholder Salience beyond Managerial Perceptions",
+"Tashman 和 Raelin（2013）。Business Ethics Quarterly 23(4)，591–616。认为决定显著性时，不应只依据管理者的认知，也应参考其他干系人的认知；这是一项概念性主张。",
+"https://www.cambridge.org/core/product/2874B0F85E9F4B31F2DE678F138F527D"
+]
+]
+}
+],
+"related": [
+"power-interest",
+"raci",
+"rapid",
 "pmbok",
 "prince2",
 "scrum",

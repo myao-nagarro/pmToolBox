@@ -1,14 +1,14 @@
 # PM Toolbox
 
-A static web app for consultants: the main project management frameworks, people and roles, RAID, and related concepts in one place, with a navigable mind map and a sourced glossary with real-life examples.
+A static web app for consultants: the main project management frameworks, people and roles, PM tools (RAID log, RACI, RAPID and stakeholder matrices), best practices from well-known organizations and related concepts in one place, with a navigable mind map and a sourced glossary with real-life examples.
 
 No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log and the RACI, RAPID and power–interest matrices. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log, the RACI, RAPID and power–interest matrices, and the stakeholder salience model. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
-- **Glossary**: 265 terms across 12 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
+- **Glossary**: 285 terms across 13 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** with suggestions as you type (topics, glossary terms and pages; arrow keys and Enter) and full-text results on Enter.
 - **Orientation and trust**: role-based learning paths, an About and method page, key takeaways on the core pages, reading time, last-updated date and source counts on every page, evidence labels on every source link (a guide to the kind of source, not a quality score), copy-link and cite actions, a footer with feedback links, a skip link, 44px touch targets on touch screens and a print stylesheet. See `UX-AUDIT.md` for the audit behind these changes.
 - **Best practices**: 17 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
@@ -39,11 +39,17 @@ js/data/glossary.js        Framework glossaries: sources and [term, definition, 
 js/data/glossary-examples.js  Examples for framework glossary terms, keyed by term
 js/data/glossary-concepts.js  Glossaries for related concepts, with examples inline
 js/data/compare.js         "Frameworks side by side" table
+js/data/practices.js       Best-practices organizations: frameworks adopted, strategy, dos and don'ts, sources, scholarly references
+js/data/logos.js           Organization logos (inline SVG wordmarks marked public domain on Wikimedia Commons)
+js/data/raid-log.js        RAID log page (PM Tools)
+js/data/power-interest.js  Expanded Power–interest matrix page (replaces the short entry in topics.js)
+js/data/salience.js        Stakeholder Salience Model page (PM Tools)
+js/version.js              Date of the last update (the Pages workflow overwrites it with the build date)
 js/data/waterfall.js       Waterfall model page and glossary, its columns in the comparison tables and each organization's waterfall row (applied as a patch to the other data, in English and Chinese)
 js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
-js/data/guide.js          Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
+js/data/guide.js           Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
 js/ui-extras.js            Search suggestions, footer, skip link, copy and cite, back to top, print
 js/core.js                 Utilities, sidebar, evidence labels, section renderer
 js/glossary.js             Merges glossary data, glossary tables and the Glossary page
@@ -65,7 +71,8 @@ Interface text is wrapped in `tr("English text")` and translated in `js/i18n/zh-
 
 - **Add a topic**: add an entry to `TOPICS` in `js/data/topics.js` with `group`, `title`, `tagline`, `sections` and `related`. It appears in the sidebar, home index, search and mind map automatically.
 - **Add a glossary term**: append `[term, definition, sourceRef]` to the framework in `js/data/glossary.js` and its example to `js/data/glossary-examples.js`. For related concepts, use `[term, definition, sourceRef, example]` in `js/data/glossary-concepts.js`. `sourceRef` is a source key, optionally with a locator, e.g. `"S:Sprint Planning"`.
-- **Add a glossary to a topic**: add it to `GLOSSARY` and list the topic id in `GL_ORDER` in `js/glossary.js`.
+- **Add a glossary to a topic**: add it to `GLOSSARY` and list the topic id in `GL_ORDER` in `js/glossary-init.js`.
+- **Add a page in a separate data file** (like `raid-log.js`, `salience.js`): define the topic object, insert it into `TOPICS` at the position you want, add its script tag to `index.html` and `sw.js`, and add the Chinese text to `js/i18n/zh-topics.js` with the same structure.
 - Cross-references in the mind map are computed automatically from term names and acronyms found in definitions and examples.
 - After changing cached files, bump `CACHE` in `sw.js` so installed copies update.
 
