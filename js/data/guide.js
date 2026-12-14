@@ -9,11 +9,14 @@ const PATHS = [
     blurb: ["Run a project with a clear method, controlled uncertainty and agreed ownership.", "用清晰的方法、受控的不确定性和明确的责任来管理项目。"],
     steps: [
       ["waterfall", ["Understand the sequential baseline most other methods react to.", "了解其他方法所针对的顺序式基线。"]],
+      ["v-model", ["See how a sequential project pairs each design phase with a test level, so checking starts early.", "了解顺序式项目如何把每个设计阶段与测试层级配对，使检查尽早开始。"]],
       ["pmbok", ["Learn PMI’s principles and performance domains and how to tailor them.", "学习 PMI 的原则和绩效域，以及如何裁剪。"]],
       ["raid-log", ["Set up the one list that tracks risks, assumptions, issues and dependencies.", "建立一张跟踪风险、假设、问题项和依赖的清单。"]],
       ["raci", ["Make ownership of every activity and deliverable explicit.", "让每项活动和可交付成果的责任一目了然。"]],
       ["power-interest", ["Decide how much attention each stakeholder needs.", "判断每位干系人需要多少关注。"]],
       ["stakeholder-salience", ["Rank stakeholders by power, legitimacy and urgency, and spot the dangerous and definitive ones.", "按权力、合法性和紧迫性为干系人排序，找出危险型和确定型干系人。"]],
+      ["influence-impact", ["Sort stakeholders by active involvement and ability to change the plan.", "按参与程度和改变计划的能力为干系人分类。"]],
+      ["stakeholder-register", ["Record every stakeholder, current and desired engagement, and who acts.", "记录每位干系人、当前与期望的参与程度，以及由谁行动。"]],
       ["compare", ["Compare frameworks side by side before you choose or blend them.", "在选择或组合框架之前，先并排比较。"]]] },
   { id: "pmo", name: ["PMO and governance", "PMO 与治理"],
     blurb: ["Set up governance, reporting and benefits tracking across many projects.", "在众多项目之间建立治理、报告和效益跟踪。"],
@@ -27,6 +30,9 @@ const PATHS = [
   { id: "agile", name: ["Scrum Master and Product Owner", "Scrum Master 与产品负责人"],
     blurb: ["Deliver value in short cycles and keep work flowing.", "以短周期交付价值，并保持工作流动。"],
     steps: [
+      ["agile", ["Start with the philosophy: the values and principles that Scrum and Kanban put into practice.", "从理念入手：Scrum 和看板所落实的价值观与原则。"]],
+      ["modern-agile", ["Four short principles to keep in mind in everyday decisions.", "四条简短的原则，可在日常决策中随时记起。"]],
+      ["lean", ["Learn to see waste and flow, the thinking behind Kanban.", "学会发现浪费、看清流动，这是看板背后的思想。"]],
       ["scrum", ["The accountabilities, events and artifacts behind Scrum.", "Scrum 背后的责任、事件和工件。"]],
       ["kanban", ["Visualize work, limit work in progress and manage flow.", "可视化工作、限制在制品并管理流动。"]],
       ["okr", ["Link team goals to measurable results.", "把团队目标与可衡量的结果联系起来。"]],
@@ -66,6 +72,18 @@ const TAKEAWAYS = {
     ["Business justification is checked at every stage, and the project stops if the case no longer holds.", "每个阶段都会复核商业论证；论证不再成立，项目就应停止。"],
     ["Management stages with tolerances let the Project Board delegate and be involved only by exception.", "带容差的管理阶段让项目委员会可以授权，只在出现例外时介入。"],
     ["The Project Board combines the Executive, Senior User and Senior Supplier; roles are defined, not left to custom.", "项目委员会由执行人、高级用户和高级供应商组成；角色有明确定义，而不是依靠惯例。"]],
+  "v-model": [
+    ["The V-model pairs each development phase on the left of a V with a matching test level on the right.", "V 模型把 V 字左侧的每个开发阶段与右侧相应的测试层级配对。"],
+    ["Tests are planned when the matching requirement or design is written, so gaps appear early.", "测试在编写对应的需求或设计时就开始规划，因此缺口会尽早显现。"],
+    ["It separates verification (built right?) from validation (the right thing?) and relies on traceability.", "它区分验证（做对了吗？）与确认（做的是对的吗？），并依赖可追溯性。"]],
+  agile: [
+    ["Agile is a set of values and principles, written down in the Agile Manifesto in 2001, for creating products when needs are uncertain.", "敏捷是一套价值观和原则，2001 年写入《敏捷宣言》，适用于需求不确定时的产品创造。"],
+    ["It favors short cycles, working results, close work with customers and a team that decides how to do the work.", "它主张短周期、可工作的成果、与客户紧密合作，以及由团队决定如何做事。"],
+    ["It is not a method: Scrum, Kanban and SAFe are frameworks that put it into practice.", "它不是一种方法：Scrum、看板和 SAFe 是落实它的框架。"]],
+  lean: [
+    ["Lean is a way of thinking that creates more value with less waste, taken from the Toyota Production System.", "精益是一种思维方式，以更少的浪费创造更多价值，源自丰田生产方式。"],
+    ["Five principles (value, value stream, flow, pull, perfection) and eight wastes guide where to look.", "五项原则（价值、价值流、流动、拉动、尽善尽美）和八种浪费指引你去哪里找问题。"],
+    ["It looks at the whole flow of work from the customer’s side, and relies on respect for people and continuous improvement.", "它从客户一侧审视整个工作流程，依靠尊重员工和持续改善。"]],
   scrum: [
     ["Scrum delivers value in Sprints of one month or less, each inspected and adapted.", "Scrum 以不超过一个月的冲刺交付价值，每个冲刺都要检视和调整。"],
     ["Three accountabilities (Product Owner, Scrum Master, Developers), five events and three artifacts, each with a commitment.", "三项责任（产品负责人、Scrum Master、开发者）、五个事件、三个工件，每个工件都有一项承诺。"],
@@ -98,6 +116,14 @@ const TAKEAWAYS = {
     ["The model rates each stakeholder on three attributes: power, legitimacy and urgency (Mitchell, Agle and Wood, 1997).", "该模型从三个属性评估每位干系人：权力、合法性和紧迫性（Mitchell、Agle 和 Wood，1997）。"],
     ["The attributes combine into seven classes: dormant, discretionary and demanding (one attribute), dominant, dangerous and dependent (two), and definitive (all three).", "这些属性组合成七种类型：休眠型、自主型、苛求型（一个属性），支配型、危险型、依赖型（两个属性），以及确定型（三个属性）。"],
     ["Salience changes over time, so re-rate stakeholders when something changes, not just once.", "显著性会随时间变化，因此在情况变化时要重新评估干系人，而不是只评一次。"]],
+  "influence-impact": [
+    ["The matrix plots each stakeholder by influence (active involvement) and impact (ability to change the plan) to choose an engagement approach.", "矩阵按影响力（积极参与程度）和影响度（改变计划的能力）为每位干系人定位，以选择沟通方式。"],
+    ["Sources define the two words differently: agree your scales with the team before rating.", "各来源对这两个词的定义不同：评级前先与团队商定量表。"],
+    ["Re-plot at stage gates; the quadrant is a snapshot, and evidence that it improves outcomes is thin.", "在阶段关口重新定位；象限只是一个快照，且其能改善结果的证据较少。"]],
+  "stakeholder-register": [
+    ["The register is the working record of who the stakeholders are, what they expect, and how engaged they are now and need to be.", "登记册是关于干系人是谁、期望什么、当前及所需参与程度的工作记录。"],
+    ["Every gap between current and desired engagement needs a next action and an owner.", "当前与期望参与程度之间的每个差距，都需要下一步行动和负责人。"],
+    ["It holds personal data and candid assessments: restrict access and keep the wording factual.", "它包含个人数据和坦率的评估：限制访问，措辞应基于事实。"]],
   "raid-log": [
     ["A RAID log is one shared, owned and regularly reviewed list of risks, assumptions, issues and dependencies.", "RAID 日志是一张共享、有人负责并定期复核的风险、假设、问题项和依赖清单。"],
     ["Every entry needs an owner, a rating and a next action; connect the log to the plan and the status report.", "每一条都需要责任人、评级和下一步行动；并把日志与计划和状态报告联系起来。"],

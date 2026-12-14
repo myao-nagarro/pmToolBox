@@ -73,7 +73,7 @@ test("glossary page filters by text and framework", async () => {
   assert.ok(rows() > 0 && rows() < all);
   q.value = ""; q.dispatchEvent(new w.Event("input", { bubbles: true }));
   d.querySelector('[data-glf="scrum"]').click();
-  assert.equal(rows(), 25);
+  assert.equal(rows(), 32);
 });
 
 test("search suggests topics and terms as you type; Enter searches all text and highlights the match", async () => {
@@ -300,8 +300,11 @@ test("Chinese: mind map keeps cross-references; glossary filter and pinyin order
   q.value = "冲刺"; q.dispatchEvent(new w.Event("input", { bubbles: true }));
   assert.ok(d.querySelectorAll(".gl tbody tr").length > 0, "Chinese term filter");
   await go(w, "practices");
-  const titles = [...d.querySelectorAll(".bp-card h2")].map(h => h.textContent);
-  assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, "zh-Hans-CN")));
+  /* the Chinese overview lists the organizations in the English order */
+  const ids = x => [...x.querySelectorAll(".bp-card")].map(c => (c.querySelector("a[href^='#bp-']") || c).getAttribute("href"));
+  const en = await loadApp("practices", "en");
+  assert.ok(ids(d).length > 5 && ids(d).every(h => /^#bp-/.test(h)), "cards link to the organization pages");
+  assert.deepEqual(ids(d), ids(en.d));
 });
 
 test("fonts: Source Sans for English, Source Han Sans for Chinese", () => {
@@ -332,7 +335,7 @@ test("best practices: every organization lists scholarly references (or says non
 test("Waterfall model: page, glossary, comparison columns and every organization's row", async () => {
   const { w, d, data, errors } = await loadApp("waterfall");
   const T = data("TOPICS");
-  assert.equal(Object.keys(T).find(k => T[k].group === "frameworks"), "waterfall");
+  assert.equal(T.waterfall.group, "philosophy", "Waterfall is a philosophy page");
   assert.equal(T.waterfall.title, "Waterfall model");
   assert.ok(d.querySelectorAll("details.fold").length >= 10, "page sections");
   assert.ok(T.waterfall.sections.some(s => s.t === "gloss"), "glossary section");
@@ -341,7 +344,7 @@ test("Waterfall model: page, glossary, comparison columns and every organization
   assert.equal(data("COMPARE")[0][1], "waterfall");
   for (const id of ["role-map"]) {
     const rm = T[id].sections.find(s => s.t === "rolemap");
-    assert.equal(rm.cols[0], "Waterfall");
+    assert.equal(rm.cols[0], "V-Model");
     assert.equal(rm.cols.length, 7);
     rm.rows.forEach(r => assert.equal(r.length, 2 + rm.cols.length, id + " row width"));
   }
@@ -368,7 +371,7 @@ test("Chinese: Waterfall model is translated everywhere", async () => {
   const { w, d, data } = await loadApp("waterfall", "zh-CN");
   assert.match(d.querySelector("main h1").textContent, /瀑布模型/);
   const T = data("TOPICS");
-  assert.equal(T["role-map"].sections.find(s => s.t === "rolemap").cols[0], "瀑布模型");
+  assert.equal(T["role-map"].sections.find(s => s.t === "rolemap").cols[0], "V 模型");
   assert.match(T.raci.sections.filter(s => s.t === "table").pop().rows[0][1], /阶段/);
   assert.match(data("COMPARE")[0][2], /需求/);
   const g = data("GLOSSARY").waterfall.terms;
@@ -405,17 +408,17 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   assert.equal(T.raci.title, "RACI matrix");
   assert.equal(T.rapid.title, "RAPID matrix");
   assert.equal(T["power-interest"].title, "Power–interest matrix");
-  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience");
-  assert.equal(data("GROUPS").map(x => x.id).join(), "frameworks,people,tools,concepts,bestpractices");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience,influence-impact,stakeholder-register");
+  assert.equal(data("GROUPS").map(x => x.id).join(), "philosophy,frameworks,people,tools,bestpractices,concepts");
   assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
   for (const gone of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(!T[gone], gone + " removed");
   /* no page links to a removed page */
   Object.entries(T).forEach(([id, x]) => (x.related || []).forEach(r => assert.ok(T[r], `${id} links to missing ${r}`)));
   const tools = d.querySelector("#grp-tools");
   assert.ok(!tools.querySelector("li.sub"), "no nested RAID group");
-  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "RAID log,RACI matrix,RAPID matrix,Power–interest matrix,Stakeholder Salience Model");
-  const card = [...d.querySelectorAll(".index .card")].find(c => /PM Tools/.test(c.querySelector("h2").textContent));
-  assert.equal(card.querySelectorAll(".tiles a").length, 5);
+  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
+  const card = [...d.querySelectorAll(".index .card")].find(c => /Methods and Tools/.test(c.querySelector("h2").textContent));
+  assert.equal(card.querySelectorAll(".tiles a").length, 7);
   assert.ok(!card.querySelector(".subcard"));
 });
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
@@ -428,7 +431,7 @@ test("RAID log page: why, what and how, with sources and scholarly references, f
   for (const h of ["Why keep a RAID log", "What goes in it", "How to create one", "Example entries", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
   const refs = T["raid-log"].sections.find(s => s.h === "Scholarly references").i;
   assert.ok(refs.length >= 8 && refs.every(r => r.length === 3 && (r[2] === "" || /^https?:/.test(r[2]))));
-  assert.match(d.querySelector(".topic-head .tab").textContent, /^\s*PM Tools\s*$/);
+  assert.match(d.querySelector(".topic-head .tab").textContent, /^\s*Methods and Tools\s*$/);
   assert.deepEqual(errors, []);
 });
 
@@ -484,9 +487,9 @@ test("orientation and trust: purpose line, role paths, About page, footer, skip 
   assert.match(d.querySelector("main h1").textContent, /About PM Toolbox/);
   assert.ok(d.querySelectorAll(".about .ev").length >= 6, "evidence legend");
   await go(w, "paths:agile");
-  const paths = d.querySelectorAll(".path");
-  assert.equal(paths.length, 5);
-  assert.ok(d.querySelector("#path-agile.sel"), "selected path highlighted");
+  assert.ok(d.querySelector(".st[data-cls=agile]"), "the skill tree of the selected class opens");
+  await go(w, "paths");
+  assert.equal(d.querySelectorAll(".st-class").length, 5, "five classes to choose from");
   const T = data("TOPICS");
   for (const p of data("PATHS")) for (const [id] of p.steps) assert.ok(T[id] || ["compare", "practices"].includes(id), `${p.id}: unknown step ${id}`);
   assert.deepEqual(errors, []);
@@ -531,7 +534,7 @@ test("Chinese: new pages and interface text are translated", async () => {
   assert.match(d.querySelector("#siteFoot").textContent, /关于与方法/);
   await go(w, "paths");
   assert.match(d.querySelector("main h1").textContent, /学习路径/);
-  assert.ok(/[㐀-鿿]/.test(d.querySelector(".path-steps p").textContent));
+  assert.ok(/[㐀-鿿]/.test(d.querySelector(".st-class .st-cblurb").textContent));
   await go(w, "about");
   assert.match(d.querySelector("main h1").textContent, /关于 PM 工具箱/);
   await go(w, "scrum");
@@ -734,6 +737,14 @@ test("PM Tools labs: power-interest, RACI, RAPID and RAID log are interactive", 
   const rx = d.querySelector(".rx");
   assert.ok(rx, "RAPID lab");
   assert.equal(rx.querySelectorAll(".rx-key li").length, 5, "five roles in the key");
+  const pop = rx.querySelector(".rx-pop"), kb = rx.querySelector('.rx-kb[data-xk="0"]');
+  assert.ok(pop.hidden, "definitions are hidden until a role is clicked");
+  kb.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.ok(!pop.hidden && /Recommend/.test(pop.textContent) && kb.getAttribute("aria-expanded") === "true");
+  rx.querySelector('.rx-kb[data-xk="4"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.ok(/Decide/.test(pop.textContent) && kb.getAttribute("aria-expanded") === "false", "only one pop-over at a time");
+  d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.ok(pop.hidden, "Escape closes it");
   assert.ok(rx.querySelectorAll("tr.rx-grp").length >= 3, "decisions are grouped by work area");
   assert.match(rx.querySelector(".rx-checks").textContent, /All checks pass/);
   assert.match(rx.querySelector(".rx-flow").textContent, /Set the cut-over date/);
@@ -880,4 +891,494 @@ test("sections animate open and closed smoothly, and fall back to instant change
   det.querySelector("summary").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
   assert.equal(det.open, false, "and closes on the next click");
   assert.equal(errors.length, 0, errors.join("\n"));
+});
+
+/* ---------- Influence–impact and Stakeholder register ---------- */
+test("New PM Tools pages: what, why, how, example, dos and don'ts and references on both", async () => {
+  const { data } = await loadApp();
+  const T = data("TOPICS");
+  for (const id of ["influence-impact", "stakeholder-register"]) {
+    const t = T[id], hs = t.sections.map(s => s.h);
+    assert.equal(t.group, "tools");
+    for (const h of ["Why use it", "How to use it", "Worked example", "Dos and don’ts", "Source quality", "Sources", "Scholarly references"]) assert.ok(hs.includes(h), id + " has " + h);
+    assert.ok(t.sections.find(s => s.h === "Scholarly references").i.length >= 5, id + " references");
+    assert.ok(t.sections.some(s => /-lab$/.test(s.t)), id + " has an interactive lab");
+  }
+  assert.ok(T["power-interest"].related.includes("influence-impact"));
+});
+
+test("Influence–impact lab: dots, sliders and quadrants follow the page data", async () => {
+  const { w, d, data, errors } = await loadApp("influence-impact");
+  const box = d.querySelector(".sl-ii");
+  assert.ok(box, "lab rendered");
+  const rows = data("TOPICS")["influence-impact"].sections.find(s => s.t === "table").rows;
+  assert.equal(box.querySelectorAll(".ii-dot").length, 9, "eight stakeholders and one of your own");
+  assert.equal(box.querySelectorAll(".ii-q").length, 4);
+  assert.ok(![...d.querySelectorAll("main h2")].some(h => h.textContent === "The four quadrants"), "quadrants table is merged into the lab");
+  const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  click(box.querySelector('[data-ii-dot="0"]'));
+  let panel = box.querySelector(".pil-panel");
+  assert.ok(panel.textContent.includes(rows[0][0]) && panel.textContent.includes(rows[0][3]), "quadrant name and response from the page table");
+  /* the regulator has low influence and high impact; raise its influence and it changes quadrant */
+  click(box.querySelector('[data-ii-dot="4"]'));
+  assert.ok(box.querySelector(".pil-panel").textContent.includes(rows[2][0]));
+  const si = box.querySelector('[data-ii-sl="i"]');
+  si.value = "9"; si.dispatchEvent(new w.Event("input", { bubbles: true }));
+  panel = box.querySelector(".pil-panel");
+  assert.ok(panel.textContent.includes(rows[0][0]) && /Started in/.test(panel.textContent), "moved to high influence and high impact");
+  click(box.querySelector("[data-ii-reset]"));
+  assert.ok(box.querySelector(".pil-panel").textContent.includes(rows[2][0]), "reset restores the start position");
+  assert.deepEqual(errors, []);
+});
+
+test("Stakeholder register lab: levels cycle, gaps need an owner, field guide explains fields", async () => {
+  const { w, d, data, errors } = await loadApp("stakeholder-register");
+  const box = d.querySelector(".sl-reg");
+  assert.ok(box, "lab rendered");
+  const T = data("TOPICS")["stakeholder-register"];
+  const lists = T.sections.filter(s => s.t === "list");
+  assert.ok(lists[0].merged && lists[1].merged, "fields and levels are presented by the lab");
+  assert.equal(box.querySelectorAll(".reg-t tbody tr").length, 6);
+  assert.equal(box.querySelectorAll(".reg-f").length, 8, "eight fields in the guide");
+  assert.match(box.querySelector(".reg-checks").textContent, /All checks pass/);
+  const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  click(box.querySelector('[data-reg-f="4"]'));
+  assert.equal(box.querySelector('[data-reg-f="4"]').getAttribute("aria-expanded"), "true");
+  assert.ok(!box.querySelectorAll(".reg-ft")[4].hidden);
+  assert.equal(box.querySelectorAll(".reg-ft")[4].textContent, lists[0].i[4][1]);
+  /* clear the owner of a row with a gap: owner cycles 1..4 then none */
+  const own = () => box.querySelector('[data-reg-own="1"]');
+  for (let k = 0; k < 2; k++) click(own());
+  assert.match(box.querySelector(".reg-checks").textContent, /Service desk agents.*no owner/);
+  /* a high-influence stakeholder who is unaware is flagged */
+  for (let k = 0; k < 2; k++) click(box.querySelector('[data-reg-cur="0"]'));
+  assert.match(box.querySelector(".reg-checks").textContent, /high influence but is/);
+  click(box.querySelector('[data-reg-row="3"]'));
+  assert.match(box.querySelector(".reg-detail").textContent, /Regulator/);
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: the two new labs use the same Chinese names as their pages", async () => {
+  const ii = await loadApp("influence-impact", "zh-CN");
+  const irows = ii.data("TOPICS")["influence-impact"].sections.find(s => s.t === "table").rows;
+  assert.ok(ii.d.querySelector(".sl-ii .pil-panel").textContent.length > 10);
+  assert.ok([...ii.d.querySelectorAll(".sl-ii .pil-dot span")].slice(0, 8).every((s, i) => s.textContent.length > 0), "dots labelled");
+  assert.ok(irows.length === 4 && /[\u4e00-\u9fff]/.test(irows[0][0]));
+  const rg = await loadApp("stakeholder-register", "zh-CN");
+  assert.ok(/[\u4e00-\u9fff]/.test(rg.d.querySelector(".reg-checks").textContent));
+  assert.equal(rg.d.querySelectorAll(".reg-lv dt").length, 5);
+  assert.deepEqual([ii.errors, rg.errors], [[], []]);
+});
+
+test("Roles across frameworks: interactive org chart with three views, a framework switch, details and the table", async () => {
+  const { w, d, data, errors } = await loadApp("role-map");
+  const box = d.querySelector(".oc");
+  assert.ok(box, "chart rendered");
+  const rm = data("TOPICS")["role-map"].sections.find(s => s.t === "rolemap");
+  const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  const visibleCount = fw => rm.rows.filter(r => !r[2 + fw].startsWith("–")).length;
+  assert.equal(box.querySelectorAll(".oc-n").length, visibleCount(rm.cols.indexOf("PRINCE2")), "only roles that exist in the framework are drawn");
+  const prince = rm.cols.indexOf("PRINCE2");
+  assert.equal(box.dataset.fw, String(prince), "PRINCE2 is the default framework");
+  const node = i => box.querySelector(`.oc-n[data-oc-n="${i}"]`);
+  assert.match(node(1).textContent, /Project Board/);
+  assert.equal(node(5), null, "a role without an equivalent is not drawn");
+  assert.ok(!box.querySelector(".oc-foot").hidden && box.querySelector(".oc-foot").textContent.includes(rm.rows[5][0]), "a footnote names the missing role");
+  /* switch framework: Scrum names */
+  click(box.querySelector(`[data-oc-fw="${rm.cols.indexOf("Scrum")}"]`));
+  assert.match(node(5).textContent, /Scrum Master/);
+  assert.equal(node(6), null);
+  assert.equal(box.querySelectorAll(".oc-n").length, visibleCount(rm.cols.indexOf("Scrum")));
+  assert.ok(node(0).classList.contains("part"), "Product Owner is a partial match for the investment owner");
+  /* details */
+  click(node(2));
+  const panel = box.querySelector(".oc-pop");
+  assert.ok(!panel.hidden && panel.textContent.includes(rm.rows[2][0]) && panel.textContent.includes(rm.rows[2][1]), "details open in a pop-up");
+  assert.ok(!/In every framework/.test(box.textContent) && !box.querySelector(".oc-all"), "no all-frameworks list");
+  assert.match(panel.querySelector(".oc-gen").textContent, new RegExp("Generic term: " + rm.rows[2][0]), "the pop-up gives the generic term");
+  assert.ok(panel.textContent.includes("Scrum"), "the pop-up names the current framework's role");
+  assert.equal(node(2).getAttribute("aria-pressed"), "true");
+  /* close with the button, Escape or a click outside */
+  click(panel.querySelector("[data-oc-close]"));
+  assert.ok(panel.hidden && node(2).getAttribute("aria-pressed") === "false");
+  click(node(2)); d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  assert.ok(panel.hidden);
+  click(node(2)); click(d.body);
+  assert.ok(panel.hidden);
+  click(node(2));
+  /* functional and work breakdown views keep every role, with groups */
+  click(box.querySelector('[data-oc-view="func"]'));
+  const sc = visibleCount(rm.cols.indexOf("Scrum"));
+  assert.equal(box.querySelectorAll(".oc-n").length, sc);
+  assert.equal(box.querySelectorAll(".oc-g").length, 4, "four functional groups");
+  assert.equal(node(2).getAttribute("aria-pressed"), "true", "selection survives a view change");
+  click(box.querySelector('[data-oc-view="wbs"]'));
+  assert.equal(box.querySelectorAll(".oc-n").length, sc);
+  assert.equal(box.querySelectorAll(".oc-g").length, 4, "root and three branches: Assure and support has no Scrum role, so it is dropped");
+  click(box.querySelector('[data-oc-fw="0"]'));
+  assert.ok(box.querySelector(".oc-foot").hidden === (visibleCount(0) === 12));
+  /* the table remains available */
+  click(box.querySelector('[data-oc-view="table"]'));
+  assert.ok(!box.querySelector(".oc-tablewrap").hidden && box.querySelector(".oc-chartwrap").hidden);
+  assert.equal(box.querySelectorAll("table.rolemap tbody tr").length, 12);
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: the org chart uses the Chinese role names and labels", async () => {
+  const { w, d, errors } = await loadApp("role-map", "zh-CN");
+  const box = d.querySelector(".oc");
+  assert.ok(box);
+  assert.ok([...box.querySelectorAll("[data-oc-view]")].map(b => b.textContent).join().includes("指挥链"));
+  box.querySelector(".oc-n").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.ok(/[\u4e00-\u9fff]/.test(box.querySelector(".oc-gen").textContent), "the generic term in the pop-up is Chinese");
+  assert.equal(box.querySelector(".oc-n small"), null, "no generic term on the node itself");
+  box.querySelector('[data-oc-view="wbs"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.ok([...box.querySelectorAll(".oc-g")].some(g => g.textContent === "执行交付"));
+  assert.deepEqual(errors, []);
+});
+
+test("Learn: pick a class, then follow its build tree (prerequisites, no skill points)", async () => {
+  const { w, d, data, errors } = await loadApp("paths");
+  const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(d.querySelector("main h1").textContent, /Learning paths/);
+  const classes = [...d.querySelectorAll(".st-class")];
+  assert.equal(classes.length, 5);
+  assert.ok(classes.every(c => /New: nothing learned yet/.test(c.textContent)));
+  await go(w, "paths:pm");
+  const tree = d.querySelector(".st");
+  assert.equal(tree.dataset.cls, "pm");
+  const T = data("TOPICS"), trees = data("SKILL_TREES");
+  for (const [cls, branches] of Object.entries(trees)) for (const [, skills] of branches) for (const s of skills) {
+    assert.ok(T[s[0]] || ["practices", "compare"].includes(s[0]), `${cls}: unknown topic ${s[0]}`);
+    s[3].forEach(p => assert.ok(skills.some(x => x[0] === p), `${cls}: ${s[0]} needs ${p} in the same panel`));
+  }
+  assert.equal(tree.querySelectorAll(".st-br").length, 3);
+  assert.deepEqual([...tree.querySelectorAll(".st-br h3")].map(h => h.textContent), ["Concepts and frameworks", "Tools and methods", "Best practices"]);
+  assert.equal(tree.querySelectorAll(".st-n").length, 5, "only the first-level topics show; locked ones stay hidden");
+  assert.equal(tree.querySelector(".st-lock"), null, "no padlocks");
+  assert.equal(tree.querySelector(".st-pts"), null, "no skill points");
+  const n = id => d.querySelector(`[data-st-n="${id}"]`);
+  assert.ok(n("waterfall").classList.contains("st-available") && n("pmbok").classList.contains("st-available"));
+  assert.equal(n("prince2"), null, "a locked topic is not shown");
+  /* first click selects, a second click on the selected topic learns it */
+  click(n("waterfall"));
+  assert.ok(d.querySelector(".st-panel a[href='#waterfall']"), "open the topic");
+  assert.ok(n("waterfall").classList.contains("st-available"), "one click only selects");
+  click(n("waterfall"));
+  assert.ok(n("waterfall").classList.contains("st-learned"));
+  assert.equal(n("prince2"), null, "needs both prerequisites");
+  click(n("pmbok")); click(d.querySelector("[data-st-act=learn]"));
+  assert.ok(n("prince2").classList.contains("st-available"), "the next topic appears");
+  assert.equal(d.querySelectorAll(".st-ln.on").length, 3, "lit lines from learned prerequisites (to PRINCE2 and to the V-Model)");
+  click(n("prince2")); click(n("prince2"));
+  /* a topic with a learned follower cannot be unlearned */
+  click(n("waterfall"));
+  assert.equal(d.querySelector("[data-st-act=unlearn]"), null);
+  click(n("prince2")); click(d.querySelector("[data-st-act=unlearn]"));
+  assert.ok(n("prince2").classList.contains("st-available"));
+  /* progress persists and shows on the class card */
+  await go(w, "paths");
+  assert.match(d.querySelector('[data-st-class="pm"]').textContent, /2 of 15 topics learned/);
+  await go(w, "paths:pm");
+  click(d.querySelector("[data-st-reset]"));
+  assert.ok(n("waterfall").classList.contains("st-learned"), "first click only arms the reset");
+  click(d.querySelector("[data-st-reset]"));
+  assert.ok(n("waterfall").classList.contains("st-available"));
+  assert.deepEqual(errors, []);
+});
+
+test("Chinese: the class picker and build tree are translated", async () => {
+  const { w, d, errors } = await loadApp("paths", "zh-CN");
+  assert.match(d.querySelector(".st-pick h2").textContent, /选择你的职业/);
+  assert.match(d.querySelector(".st-class").textContent, /尚未学习任何主题/);
+  await go(w, "paths:agile");
+  assert.match(d.querySelector(".st-lvl small").textContent, /已学会 0\/\d+ 个主题/);
+  d.querySelector("[data-st-n=agile]").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(d.querySelector(".st-panel").textContent, /再点一次该主题/);
+  assert.deepEqual(errors, []);
+});
+
+test("Org chart: every node has a person or group icon and a context badge", async () => {
+  const { w, d, data, errors } = await loadApp("role-map");
+  const box = d.querySelector(".oc");
+  const nodes = [...box.querySelectorAll(".oc-n")];
+  assert.ok(nodes.length >= 8);
+  assert.ok(nodes.every(n => n.querySelector(".oc-pe") && n.querySelector(".oc-bd")));
+  const kind = i => d.querySelector(`[data-oc-n="${i}"] .oc-ic`).classList.contains("grp") ? "group" : "one";
+  /* PRINCE2 default: sponsor-like roles are one person, boards and teams are groups */
+  assert.equal(kind(0), "one", "Executive");
+  assert.equal(kind(1), "group", "Project Board");
+  assert.equal(kind(4), "one", "Project Manager");
+  assert.equal(kind(7), "group", "Team members");
+  assert.equal(kind(10), "one", "Change Authority");
+  assert.match(d.querySelector('[data-oc-n="1"]').getAttribute("aria-label"), /group of people/);
+  assert.match(d.querySelector(".oc-legend").textContent, /One person.*A group of people/);
+  /* the icon follows the framework: Scrum's developers are a group, SAFe's coordinator is one person */
+  const scrum = data("TOPICS")["role-map"].sections.find(x => x.t === "rolemap").cols.indexOf("Scrum");
+  d.querySelector(`[data-oc-fw="${scrum}"]`).dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.equal(kind(7), "group");
+  assert.equal(kind(5), "one", "Scrum Master");
+  assert.deepEqual(errors, []);
+});
+
+test("Org chart: the Chinese chart has the same icons (one person or group) as the English chart in every framework and view", async () => {
+  const sig = async lang => {
+    const { w, d, data } = await loadApp("role-map", lang);
+    const box = d.querySelector(".oc"), out = [];
+    const nfw = data("TOPICS")["role-map"].sections.find(x => x.t === "rolemap").cols.length;
+    for (const v of ["chain", "func", "wbs"]) for (let f = 0; f < nfw; f++) {
+      box.querySelector(`[data-oc-view="${v}"]`).dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+      box.querySelector(`[data-oc-fw="${f}"]`).dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+      out.push(v + f + ":" + [...box.querySelectorAll(".oc-n")].map(n => n.dataset.ocN + (n.querySelector(".oc-ic").classList.contains("grp") ? "g" : "1") + n.querySelector(".oc-bd path").getAttribute("d").length).join());
+    }
+    return out;
+  };
+  assert.deepEqual(await sig("zh-CN"), await sig("en"));
+});
+
+test("Chinese and English pages have the same structure on every page (English is the source of truth)", async () => {
+  const sigOf = el => { const walk = n => n.nodeType !== 1 ? "" : (n.tagName === "SCRIPT" || n.tagName === "STYLE" || n.classList.contains("tt") || n.classList.contains("xref") || n.tagName === "tspan" ? "" : "<" + n.tagName.toLowerCase() + (n.className && typeof n.className === "string" ? "." + n.className.trim().split(/\s+/).filter(c => !/^(on|cur)$/.test(c)).join(".") : "") + ">" + [...n.children].map(walk).join("")); return walk(el); };
+  const en = await loadApp("", "en"), zh = await loadApp("", "zh-CN");
+  const ids = Object.keys(en.data("TOPICS")).concat(["home", "paths", "paths:pm", "paths:agile", "practices", "compare", "about", "mindmap", "glossary"]);
+  const bad = [];
+  for (const id of ids) {
+    await go(en.w, id); await go(zh.w, id);
+    const a = sigOf(en.d.querySelector("main")).split(">"), b = sigOf(zh.d.querySelector("main")).split(">");
+    if (a.join(">") !== b.join(">")) { let k = 0; while (a[k] === b[k]) k++; bad.push(id + " @" + k + ": EN " + a.slice(k - 6, k + 3).join(">") + " | ZH " + b.slice(k - 6, k + 3).join(">")); }
+  }
+  assert.deepEqual(bad, []);
+});
+
+
+test("Hover explanations: jargon such as RTE, ART backlog and WSJF is explained from the glossary, in both languages", async () => {
+  const over = (w, el) => el.dispatchEvent(new w.MouseEvent("mouseover", { bubbles: true }));
+  for (const lang of ["en", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("safe", lang);
+    await new Promise(r => setTimeout(r, 300));
+    const G = data("GLOSSARY"), idx = (fw, name) => G[fw].terms.findIndex(t => t[0] === name || t[0].startsWith(name));
+    const tt = [...d.querySelectorAll("main abbr.tt")];
+    assert.ok(tt.length >= 5, "terms are marked on the SAFe page");
+    const ids = tt.map(a => a.dataset.tt);
+    assert.equal(new Set(ids).size, ids.length - ids.filter((x, i) => ids.indexOf(x) !== i).length, "sanity");
+    const find = txt => tt.find(a => a.textContent === txt);
+    for (const key of ["RTE", "WSJF"]) {
+      const a = find(key); assert.ok(a, key + " is marked");
+      over(w, a);
+      const pop = d.querySelector(".tt-pop");
+      assert.ok(pop && !pop.hidden && pop.textContent.length > 40, key + " pop-up");
+      if (lang === "en") assert.match(pop.textContent, key === "RTE" ? /Release Train Engineer/ : /Weighted Shortest Job First/);
+      else assert.match(pop.textContent, /[\u4e00-\u9fff]/, "Chinese explanation");
+      a.dispatchEvent(new w.MouseEvent("mouseout", { bubbles: true }));
+      assert.ok(d.querySelector(".tt-pop").hidden);
+    }
+    assert.ok(!d.querySelector("main button abbr, main .gl abbr, main h1 abbr"), "not inside buttons, glossary tables or the page title");
+    /* every explained term is a glossary term, with an example */
+    const [fw, i] = find("RTE").dataset.tt.split(":");
+    assert.ok(G[fw].terms[+i][1].length > 10);
+    assert.deepEqual(errors, []);
+  }
+  const { d, data } = await loadApp("safe");
+  const G = data("GLOSSARY"), safe = G.safe.terms.map(t => t[0]);
+  for (const t of ["ART backlog", "Team backlog", "Solution backlog"]) assert.ok(safe.includes(t), t + " is in the glossary");
+  for (const fw of ["raci", "rapid", "raid-log"]) assert.ok(G[fw].terms.length >= 2, fw + " has glossary terms");
+  const ex = data("GL_EXTRA"); for (const [fw, ts] of Object.entries(ex)) ts.forEach(t => assert.ok(G[fw].terms.some(x => x[0] === t[0]), t[0]));
+  const phr = data("GL_PHRASES"); const all = Object.values(G).flatMap(g => g.terms.map(t => t[0].replace(/\s*\([^()]*\)$/, "")));
+  phr.forEach(p => assert.ok(all.includes(p), "phrase has a glossary term: " + p));
+});
+
+
+
+test("Philosophy category: φ icon, Agile and Lean pages, and Scrum and Kanban hold only their framework", async () => {
+  const { w, d, data, errors } = await loadApp("agile");
+  const T = data("TOPICS");
+  const first = d.querySelector("#side > .grp");
+  assert.match(first.querySelector(".grp-btn").textContent, /0\.\s*Philosophy/);
+  assert.ok(first.querySelector("svg.ic path") && !first.querySelector("svg.ic text"), "the φ icon is a drawn path like the other icons");
+  assert.deepEqual([...first.querySelectorAll("ul a")].map(a => a.textContent), ["Agile", "Lean", "Modern Agile", "Waterfall model"]);
+  const fw = [...d.querySelectorAll("#side > .grp")][1];
+  assert.deepEqual([...fw.querySelectorAll("ul a")].map(a => a.textContent).sort(), ["Kanban", "PMI / PMBOK® Guide", "PRINCE2®", "SAFe®", "Scrum", "V-Model"].sort());
+  for (const id of ["agile", "lean"]) {
+    assert.equal(T[id].group, "philosophy");
+    const heads = T[id].sections.map(s => s.h).filter(Boolean);
+    for (const h of ["The twelve principles, in short", "Why it exists", "How to apply it", "Sources", "Dos and don’ts"].filter(x => (id === "agile" || x !== "The twelve principles, in short") && (id !== "lean" || x !== "How to apply it"))) assert.ok(heads.includes(h), id + ": " + h);
+    assert.ok(T[id].related.some(r => T[r] && T[r].group === "frameworks"), id + " links to frameworks");
+    assert.ok(T[id].sections.find(s => s.h === "Sources").i.every(x => /^https:/.test(x[2])));
+  }
+  assert.ok(T.agile.sections.some(s => s.h === "Agile Manifesto values") && !T.scrum.sections.some(s => s.h === "Agile Manifesto values"));
+  assert.ok(T.lean.sections.some(s => s.t === "lean-lab") && T.lean.sections.some(s => s.h === "Eight wastes (DOWNTIME)"));
+  assert.ok(!T.kanban.sections.some(s => /Lean principles|wastes/.test(s.h || "")));
+  assert.equal(T.scrum.title, "Scrum"); assert.equal(T.kanban.title, "Kanban");
+  assert.ok(T.scrum.sections[0].x.includes("Scrum Guide") && !/Lean/.test(JSON.stringify(T.scrum.sections)));
+  assert.match(d.querySelector(".topic-head .tab").textContent, /Philosophy/);
+  assert.deepEqual(errors, []);
+  /* Chinese */
+  const zh = await loadApp("lean", "zh-CN");
+  assert.match(zh.d.querySelector("main h1").textContent, /精益/);
+  assert.match(zh.d.querySelector("#side > .grp .grp-btn").textContent, /0\.\s*理念/);
+  assert.ok(zh.data("TOPICS").lean.sections.some(s => s.t === "lean-lab"));
+  assert.deepEqual(zh.errors, []);
+});
+
+test("Agile cycle tool and Modern Agile wheel and page", async () => {
+  const click = (w, el) => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  for (const lang of ["en", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("agile", lang);
+    const box = d.querySelector(".pl-cyc");
+    assert.ok(box, "the cycle tool is on the Agile page");
+    assert.equal(box.querySelectorAll("[data-pl-step]").length, 6);
+    assert.equal(box.querySelectorAll("[data-pl-seg]").length, 6);
+    click(w, box.querySelector('[data-pl-step="2"]'));
+    assert.equal(box.querySelector('[data-pl-step="2"]').getAttribute("aria-pressed"), "true");
+    assert.ok(box.querySelectorAll(".pl-panel .pl-man a").length >= 2 && [...box.querySelectorAll(".pl-man a")].every(a => /^https:\/\/agilemanifesto\.org\//.test(a.href)), "links to the Manifesto");
+    assert.equal(box.querySelectorAll(".pl-d > div").length, 4);
+    for (let i = 0; i < 3; i++) click(w, box.querySelector("[data-pl-move='1']"));
+    assert.equal(box.querySelector(".pl-panel h3").textContent, lang === "en" ? "Review" : "回顾");
+    assert.ok(box.querySelector(".pl-loop"));
+    click(w, box.querySelector("[data-pl-move='1']"));
+    assert.equal(box.querySelector(".pl-panel h3").textContent, lang === "en" ? "Plan" : "计划");
+    assert.match(box.querySelector(".pl-iter").textContent, lang === "en" ? /Turn 2/ : /第 2 轮/);
+    assert.ok(data("TOPICS").agile.sections.some(s => s.t === "agile-lab"));
+    assert.deepEqual(errors, []);
+  }
+  const { w, d, data, errors } = await loadApp("modern-agile");
+  const T = data("TOPICS")["modern-agile"];
+  assert.equal(T.group, "philosophy"); assert.equal(T.title, "Modern Agile");
+  const heads = T.sections.map(s => s.h).filter(Boolean);
+  for (const h of ["The four principles", "Why it exists", "How to apply it", "Dos and don’ts", "Sources"]) assert.ok(heads.includes(h), h);
+  assert.ok(T.sections.find(s => s.h === "Sources").i.some(x => x[2] === "https://modernagile.org/"));
+  const box = d.querySelector(".pl-ma");
+  assert.equal(box.querySelectorAll("[data-pl-qb]").length, 4);
+  click(w, box.querySelector('[data-pl-qb="3"]'));
+  assert.match(box.querySelector(".pl-panel h3").textContent, /Experiment & Learn Rapidly/);
+  assert.equal(box.querySelectorAll(".pl-d > div").length, 2);
+  click(w, box.querySelector("[data-pl-spin]"));
+  assert.ok(box.querySelector(".pl-no") && box.querySelector(".pl-panel h3"));
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("modern-agile", "zh-CN");
+  assert.match(zh.d.querySelector("main h1").textContent, /现代敏捷/);
+  click(zh.w, zh.d.querySelector('[data-pl-qb="0"]'));
+  assert.match(zh.d.querySelector(".pl-panel h3").textContent, /让人们变得出色/);
+  assert.deepEqual(zh.errors, []);
+});
+
+test("Waterfall is a philosophy page and the V-Model is its framework, each on the Agile and Scrum page patterns", async () => {
+  const { d, data, errors } = await loadApp("v-model");
+  const T = data("TOPICS");
+  assert.equal(T["v-model"].group, "frameworks"); assert.equal(T["v-model"].title, "V-Model");
+  const vh = T["v-model"].sections.map(s => s.h).filter(Boolean);
+  for (const h of ["Roles", "Phases and matching test levels", "How a project moves through the V", "Principles", "Key artefacts", "Common anti-patterns", "Sources", "Scholarly references", "Glossary"]) assert.ok(vh.includes(h), "V-Model: " + h);
+  const tbl = T["v-model"].sections.find(s => s.t === "table");
+  assert.equal(tbl.rows.length, 5); assert.ok(tbl.rows.some(r => /Acceptance/.test(r[1])) && tbl.rows.some(r => /Unit/.test(r[1])));
+  const wh = T.waterfall.sections.map(s => s.h).filter(Boolean);
+  for (const h of ["Why it exists", "How to apply it", "Principles and characteristics", "Frameworks and practices that apply it", "Dos and don’ts", "Sources"]) assert.ok(wh.includes(h), "Waterfall: " + h);
+  assert.ok(!wh.includes("Roles") && !wh.includes("Key artefacts"), "roles and artefacts moved to the V-Model");
+  assert.ok(T["v-model"].sections.find(s => s.h === "Roles").i.length >= 8);
+  assert.ok(T.waterfall.related.includes("v-model") && T["v-model"].related.includes("waterfall"));
+  for (const id of ["waterfall", "v-model"]) assert.ok(T[id].sections.find(s => s.h === "Sources").i.every(x => /^https:/.test(x[2]) || x[2] === ""), id + " sources");
+  assert.ok(data("COMPARE").some(r => r[1] === "v-model"), "comparison row");
+  assert.ok(data("GLOSSARY")["v-model"].terms.length >= 8);
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("v-model", "zh-CN");
+  assert.match(zh.d.querySelector("main h1").textContent, /V 模型/);
+  assert.ok(zh.data("TOPICS")["v-model"].sections.some(s => s.h === "阶段与对应的测试层级"));
+  assert.ok(zh.data("TOPICS").waterfall.sections.some(s => s.h === "为何需要它"));
+  assert.deepEqual(zh.errors, []);
+});
+
+test("Internal references link the first mention of other pages, never the page itself", async () => {
+  const { w, d, data } = await loadApp("#waterfall");
+  await new Promise(r => setTimeout(r, 300));
+  const links = [...d.querySelectorAll("main a.xref")];
+  assert.ok(links.length > 0, "some cross-links");
+  assert.ok(links.every(a => a.getAttribute("href") !== "#waterfall"), "no self link");
+  assert.ok(links.every(a => data("TOPICS")[a.dataset.xref]), "targets exist");
+  w.close();
+});
+
+test("Origin years on Philosophy, Frameworks and Methods and Tools pages, and the Timeline view", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("#scrum", lang);
+    assert.match(d.querySelector(".title-row .cite").textContent, /Schwaber, 1995|1995/);
+    const topics = data("TOPICS");
+    for (const id of Object.keys(topics).filter(k => ["philosophy", "frameworks", "tools"].includes(topics[k].group))) {
+      await go(w, "#" + id);
+      assert.ok(d.querySelector(".topic-head .title-row .cite[href^=\"#timeline\"]"), id + " has an origin line");
+    }
+    assert.ok(d.querySelector(".top-nav a[href='#timeline']"));
+    const nav = [...d.querySelectorAll(".top-nav a")].map(a => a.getAttribute("href"));
+    assert.equal(nav[nav.indexOf("#map") + 1], "#timeline");
+    await go(w, "#timeline");
+    const items = [...d.querySelectorAll("#tl .tl-item")];
+    assert.ok(items.length >= 13);
+    const years = items.map(li => parseInt(li.querySelector(".tl-year").textContent.replace(/\D*(\d{4}|\d{2}\D*)/, "$1")) || 0);
+    assert.ok(items.every(li => li.querySelector("a.tl-card").getAttribute("href").startsWith("#")));
+    assert.deepEqual(new Set(items.map(li => li.dataset.g)), new Set(["philosophy", "frameworks", "tools"]));
+    assert.equal(d.querySelectorAll(".tl-none li").length, 0);
+    await go(w, "#scrum");
+    const c = d.querySelector(".title-row .cite");
+    assert.equal(c.getAttribute("href"), "#timeline:scrum");
+    await go(w, "#timeline:scrum");
+    await new Promise(r => setTimeout(r, 150));
+    assert.ok(d.querySelector("#tl-scrum.tl-hit"), "mark of the source page is highlighted");
+    await go(w, "#timeline:kanban");
+    await new Promise(r => setTimeout(r, 150));
+    assert.ok(d.querySelector("#tl-kanban.tl-hit"));
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("Kanban page explains the Japanese word and has no Ohno quotes section", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, errors } = await loadApp("#kanban", lang);
+    assert.match(d.querySelector("main").textContent, /看板/);
+    assert.ok(![...d.querySelectorAll("main h2, main summary")].some(h => /In Taiichi Ohno|大野耐一的话/.test(h.textContent)));
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("Lean page: five-principle ring replaces the duplicated principles and how-to sections", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("#lean", lang);
+    const T = data("TOPICS").lean;
+    const heads = T.sections.map(s => s.h || "");
+    assert.ok(T.sections.some(s => s.t === "lean-lab"));
+    assert.ok(!heads.some(h => /^(Five Lean principles|How to apply it|五项精益原则|如何落实)$/.test(h)), "no duplicate sections: " + heads.join("|"));
+    const box = d.querySelector(".pl-lean");
+    assert.equal(box.querySelectorAll("[data-pl-step]").length, 5);
+    box.querySelector('[data-pl-step="2"]').click();
+    assert.match(box.querySelector(".pl-panel h3").textContent, lang ? /流动/ : /Create flow/);
+    for (let i = 0; i < 2; i++) box.querySelector("[data-pl-move='1']").click();
+    assert.match(box.querySelector(".pl-panel .pl-loop").textContent, /./);
+    box.querySelector("[data-pl-move='1']").click();
+    assert.match(box.querySelector(".pl-iter").textContent, /2/);
+    assert.ok(T.sections.find(s => s.t === "links").i.some(r => /lean\.org\/lexicon-terms\/lean-thinking-and-practice/.test(r[2])));
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("Scrum page: framework diagram replaces the accountability, event, artifact and values lists", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("#scrum", lang);
+    const T = data("TOPICS").scrum, heads = T.sections.map(s => s.h || "");
+    assert.ok(T.sections.some(s => s.t === "scrum-lab"));
+    assert.ok(!heads.some(h => /^(Accountabilities|Events and timeboxes|Artefacts and commitments|Pillars and values|职责|事件和时间盒|工件和承诺|支柱和价值观)$/.test(h)), heads.join("|"));
+    const box = d.querySelector(".sc");
+    assert.equal(box.querySelectorAll(".sc-el").length, 15);
+    assert.equal(box.querySelectorAll(".sc-pv").length, 8);
+    box.querySelector('.sc-el[data-sc="sprint-planning"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.match(box.querySelector(".sc-panel h3").textContent, lang ? /冲刺规划/ : /Sprint Planning/);
+    assert.match(box.querySelector(".sc-panel").textContent, lang ? /8 小时/ : /8 hours/);
+    box.querySelector(".sc-rel").click();
+    assert.ok(box.querySelector(".sc-el[aria-pressed='true']"), "related chip selects another element");
+    box.querySelector('[data-scf="event"]').click();
+    assert.equal(box.querySelectorAll(".sc-el.dim").length, 10);
+    box.querySelector('.sc-pv[data-sc="courage"]').click();
+    assert.match(box.querySelector(".sc-panel h3").textContent, lang ? /勇气/ : /Courage/);
+    assert.ok(T.sections.find(s => s.t === "links").i.some(r => /scrum\.org\/resources\/what-is-scrum/.test(r[2])));
+    assert.deepEqual(errors, []);
+    w.close();
+  }
 });

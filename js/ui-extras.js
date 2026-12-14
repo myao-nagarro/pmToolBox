@@ -58,7 +58,7 @@ function sugIndex(){
   if(SUG)return SUG;
   SUG=[];
   Object.entries(TOPICS).forEach(([id,t])=>SUG.push({kind:"topic",label:t.title,hint:groupPath(t.group),href:"#"+id,key:(t.title+" "+t.tagline).toLowerCase(),title:t.title.toLowerCase()}));
-  [["glossary","Glossary"],["map","Mind map"],["compare","Compare frameworks"],["practices","Best practices"],["paths","Learning paths"],["about","About"]].forEach(([h,l])=>SUG.push({kind:"page",label:tr(l),hint:tr("Page"),href:"#"+h,key:tr(l).toLowerCase(),title:tr(l).toLowerCase()}));
+  [["glossary","Glossary"],["map","Mindmap"],["timeline","Timeline"],["compare","Compare frameworks"],["practices","Best practices"],["paths","Learning paths"],["about","About"]].forEach(([h,l])=>SUG.push({kind:"page",label:tr(l),hint:tr("Page"),href:"#"+h,key:tr(l).toLowerCase(),title:tr(l).toLowerCase()}));
   GL_ORDER.forEach(fw=>GLOSSARY[fw].terms.forEach(g=>SUG.push({kind:"term",label:g[0],hint:TOPICS[fw].title.replace(/®/g,""),href:"#glossary",term:g[0],key:g[0].toLowerCase(),title:g[0].toLowerCase()})));
   return SUG;
 }
@@ -68,7 +68,7 @@ function suggest(q){
   return sugIndex().map(s=>{
     let sc=-1;
     if(s.title===ql)sc=0;else if(s.title.startsWith(ql))sc=1;else if(s.title.includes(ql))sc=2;else if(s.kind!=="term"&&s.key.includes(ql))sc=4;
-    return sc<0?null:{s,sc};
+    return sc<0?null:{s,sc:s.kind==="term"?sc+1:sc};
   }).filter(Boolean).sort((a,b)=>a.sc-b.sc||order[a.s.kind]-order[b.s.kind]||a.s.label.length-b.s.label.length).slice(0,8).map(x=>x.s);
 }
 (function(){

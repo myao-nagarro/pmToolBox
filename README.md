@@ -6,7 +6,7 @@ No backend, no build step, no tracking. Everything runs in the browser.
 
 ## Features
 
-- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log, the RACI, RAPID and power–interest matrices, and the stakeholder salience model with an interactive diagram. Each tool page has a hands-on lab: place stakeholders on the power–interest grid, build and check a RACI matrix (switchable between RACI, RASCI, RACI-VS, CAIRO, PARIS, DACI, DRACI and PRACI), edit a RAPID decision matrix (work areas, teams, live checks for one Decide and one Recommend per decision), and see a worked example and a rating grid for each RAID entry type (risks, assumptions, issues, dependencies). The RACI and RAPID pages and the RAID labs are labelled where an example or scale is our own teaching aid. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
+- **Library**: topic pages for the Waterfall model, PMI/PMBOK, PRINCE2, Agile/Scrum, SAFe and Lean/Kanban. People and roles holds the cross-framework role map. PM Tools holds the RAID log, the RACI, RAPID and power–interest matrices, the stakeholder salience model with an interactive diagram, the influence–impact matrix and the stakeholder register. Each tool page has a hands-on lab: place stakeholders on the power–interest grid, build and check a RACI matrix (switchable between RACI, RASCI, RACI-VS, CAIRO, PARIS, DACI, DRACI and PRACI), edit a RAPID decision matrix (work areas, teams, live checks for one Decide and one Recommend per decision), and see a worked example and a rating grid for each RAID entry type (risks, assumptions, issues, dependencies). The RACI and RAPID pages and the RAID labs are labelled where an example or scale is our own teaching aid. Related concepts covers ITIL, OKR, KPI, the PRINCE2 business justification chain, TOGAF, PMO governance and the strategic alignment cascade.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 285 terms across 13 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** with suggestions as you type (topics, glossary terms and pages; arrow keys and Enter) and full-text results on Enter.
@@ -46,6 +46,8 @@ js/data/raid-log.js        RAID log page (PM Tools)
 js/data/power-interest.js  Expanded Power–interest matrix page (replaces the short entry in topics.js)
 js/data/salience.js        Stakeholder Salience Model page (PM Tools); its classes table is shown inside the interactive diagram section
 js/data/raci-rapid.js      Researched RACI matrix page (with variants) and RAPID matrix page; loads before waterfall.js
+js/data/pm-tools-3.js       Researched Influence–impact matrix and Stakeholder register pages (PM Tools), after the salience page
+js/data/stakeholder-labs.js Texts, examples and scenario data for their three interactive labs ([English, Chinese] pairs)
 js/data/tools-lab.js       Texts, examples and rating scales for the interactive labs ([English, Chinese] pairs)
 js/version.js              Date of the last update (the Pages workflow overwrites it with the build date)
 js/data/waterfall.js       Waterfall model page and glossary, its columns in the comparison tables and each organization's waterfall row (applied as a patch to the other data, in English and Chinese)
@@ -53,6 +55,18 @@ js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese dat
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
 js/data/guide.js           Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
+js/labs-stakeholder.js     Labs for the Influence–impact matrix (placement) and the Stakeholder register (editable register with checks and field guide)
+js/skilltree.js            Learn page: pick a role (class), then follow its build tree of topics (three panels joined by prerequisite lines; later topics stay hidden until unlocked); no skill points; progress in localStorage
+js/data/philosophy.js      The Philosophy category: Agile and Lean pages; moves the philosophy parts out of Scrum and Kanban, which keep only their framework (applied to both languages)
+js/labs-philosophy.js    Interactive tools for the Philosophy pages: the agile cycle (Agile), the five Lean principles ring (Lean) and the Modern Agile wheel (Modern Agile); steps are numbered and colour-coded on the wheel
+js/labs-scrum.js         Scrum page: the Scrum framework as a clickable diagram (15 elements, pillars and values, filters, walk-through of a Sprint); the page’s former accountability, event, artifact and values lists live in it
+js/data/vmodel.js        V-Model page (Frameworks), Waterfall rebuilt as a Philosophy page, V-Model column in the role map and comparison, glossary terms
+js/data/timeline.js      Origin year and (author, year) citation per Philosophy, Framework and Methods and Tools page, plus supporting sources
+js/timeline.js           Timeline page: vertical, colour-coded timeline whose marks link to the pages; the title citation opens it at that page’s mark
+js/xref.js               Internal references: the first mention of another page’s name in a section becomes a link (English and Chinese)
+js/terms.js                Hover explanations: abbreviations and jargon (RTE, WSJF, ART backlog, RACI…) get a dotted underline and a pop-up built from the glossary, in both languages; once per section
+js/data/glossary-extra.js   Extra glossary terms for that jargon (and glossaries for RACI, RAPID and RAID); Chinese in js/i18n/zh-glossary-extra.js
+js/orgchart.js             Interactive organization chart for “Roles across frameworks” (chain of command, functional teams, work breakdown, plus the original table)
 js/labs.js                 Interactive labs for the PM Tools pages (power–interest, RACI, RAPID, RAID log); texts in js/data/tools-lab.js
 js/diagram.js              Interactive salience diagram (Venn of power, legitimacy, urgency; definitions on hover, click and keyboard)
 js/ui-extras.js            Search suggestions, footer, skip link, copy and cite, back to top, print

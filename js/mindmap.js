@@ -3,6 +3,8 @@
 const GDESC={tools:"Logs, registers and matrices that help run a project.",frameworks:"End-to-end ways of running projects, programmes and services.",people:"Who does what, who decides, and who needs to be engaged.",concepts:"Ideas that connect projects to strategy, value and architecture.",bestpractices:"How leading companies and organizations run projects, with sources."};
 const KW={
   "stakeholder-salience":["salience","legitimacy","urgency","stakeholder"],
+  "influence-impact":["influence–impact","influence-impact","influence/impact"],
+  "stakeholder-register":["stakeholder register","engagement assessment"],
   "raid-log":["raid log","risk register","issue log","assumption log","dependency log"],
   waterfall:["waterfall","v-model","sequential","big design up front","phase gate","requirements specification"],
   pmbok:["pmbok","pmi","sponsor","wbs","baseline","charter"],

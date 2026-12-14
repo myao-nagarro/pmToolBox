@@ -1,11 +1,12 @@
 "use strict";
 /* ---------- Content ---------- */
 const GROUPS = [
-  {id:"frameworks", name:"PM frameworks"},
-  {id:"people", name:"People and roles"},
-  {id:"tools", name:"PM Tools"},
-  {id:"concepts", name:"Related concepts"},
-  {id:"bestpractices", name:"Best Practices"}
+  {id:"philosophy", name:"Philosophy"},
+  {id:"frameworks", name:"Frameworks"},
+  {id:"people", name:"Stakeholders"},
+  {id:"tools", name:"Methods and Tools"},
+  {id:"bestpractices", name:"Best Practices"},
+  {id:"concepts", name:"Related Concepts"}
 ];
 const GN = Object.fromEntries(GROUPS.map(g=>[g.id,g.name]));
 /** "PM Tools › RAID": the category path of a group (names follow the current language). */
@@ -93,7 +94,7 @@ sections:[
 ["Watch out","Over-documentation when not tailored. Combine with agile delivery (PRINCE2 Agile) for product work."]]}
 ],related:["business-justification","pmo-governance","issues","pmbok"]},
 
-scrum:{group:"frameworks",title:"Agile / Scrum",tagline:"A lightweight framework for delivering value in short, inspected iterations.",
+scrum:{group:"frameworks",title:"Scrum",tagline:"A lightweight framework for delivering value in short, inspected iterations.",
 sections:[
 {t:"p",x:"Agile is a mindset set out in the Agile Manifesto; Scrum is the most widely used framework for applying it. The Scrum Guide (2020) defines three accountabilities, five events and three artefacts, each artefact with a commitment that keeps the team focused."},
 {t:"list",h:"Agile Manifesto values",i:[
@@ -159,7 +160,7 @@ sections:[
 {t:"note",h:"When it fits",x:"SAFe suits organizations with many teams depending on each other and leaders who want a prescriptive starting point. It is heavy for a single team, and it fails when adopted as a renaming exercise without changing funding and decision-making."}
 ],related:["scrum","dependencies","okr","strategic-cascade"]},
 
-kanban:{group:"frameworks",title:"Lean / Kanban",tagline:"Manage flow: visualize the work, limit what’s in progress and improve continuously.",
+kanban:{group:"frameworks",title:"Kanban",tagline:"Manage flow: visualize the work, limit what’s in progress and improve continuously.",
 sections:[
 {t:"p",x:"Lean comes from the Toyota Production System and focuses on value and the removal of waste. Kanban applies Lean to knowledge work: start with what you do now, make it visible, limit work in progress and evolve the system through small, measured changes. It fits continuous work such as support, operations and maintenance especially well."},
 {t:"steps",h:"Five Lean principles",i:[

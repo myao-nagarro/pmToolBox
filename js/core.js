@@ -11,23 +11,30 @@ function focusHeading(){const h=main.querySelector("h1");if(!h)return;h.setAttri
 
 /* ---------- Sidebar ---------- */
 const GICON={
-  frameworks:"M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z",
+  frameworks:"M5 5.5A1.5 1.5 0 0 1 6.5 4h1A1.5 1.5 0 0 1 9 5.5V8H5zm5 0A1.5 1.5 0 0 1 11.5 4h1A1.5 1.5 0 0 1 14 5.5V8h-4zm5 0A1.5 1.5 0 0 1 16.5 4h1A1.5 1.5 0 0 1 19 5.5V8h-4zM3.5 9h17A1.5 1.5 0 0 1 22 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-8A1.5 1.5 0 0 1 3.5 9z",
   people:"M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
   raid:"M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
   concepts:"M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z",
   tools:"M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z",
   bestpractices:"M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
 };
-const icon=(g,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${GICON[g]||GICON.frameworks}"/></svg>`;
+const icon=(g,cls="")=>g==="philosophy"?`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 2h2.2v20h-2.200z"/><path fill-rule="evenodd" d="M12 6.300c-4 0-7.200 2.600-7.200 5.700s3.200 5.700 7.200 5.700 7.200-2.600 7.200-5.700S16 6.300 12 6.300zm0 2.100c2.800 0 5 1.700 5 3.600s-2.200 3.600-5 3.600-5-1.700-5-3.600 2.200-3.600 5-3.600z"/></svg>`:`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${GICON[g]||GICON.frameworks}"/></svg>`;
 /** Groups that have an overview page: clicking the group opens it. */
 const GROUP_VIEW={bestpractices:"practices"};
+/** Sidebar order: names from A to Z (ascending), in the current language. */
+const byNameAsc=(a,b)=>a.localeCompare(b,undefined,{sensitivity:"base",numeric:true});
+/** Topics of a group in sidebar order: A to Z by their English titles, so the Chinese site lists them in the same order. */
+const enTitle=id=>{try{return (TOPICS_EN||TOPICS)[id].title;}catch(_){return TOPICS[id].title;}};
+/** Topic ids in the English order, which both languages follow. */
+const topicKeys=()=>{try{return Object.keys(TOPICS_EN||TOPICS);}catch(_){return Object.keys(TOPICS);}};
+const groupTopics=gid=>Object.keys(TOPICS).filter(k=>TOPICS[k].group===gid).sort((a,b)=>byNameAsc(enTitle(a),enTitle(b)));
 function sideGroup(g){
-  const own=Object.entries(TOPICS).filter(([,t])=>t.group===g.id).map(([id,t])=>`<li><a href="#${id}" data-nav="${id}">${esc(t.title)}</a></li>`).join("");
-  const subs=GROUPS.filter(x=>x.parent===g.id).map(s=>`<li class="sub">${sideGroup(s)}</li>`).join("");
-  return `<section class="grp${g.parent?" sub":""}"${GROUP_VIEW[g.id]?` data-view="${GROUP_VIEW[g.id]}"`:""} style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
+  const own=groupTopics(g.id).map(id=>[id,TOPICS[id]]).map(([id,t])=>`<li><a href="#${id}" data-nav="${id}">${esc(t.title)}</a></li>`).join("");
+  const subs=GROUPS.filter(x=>x.parent===g.id).sort((a,b)=>byNameAsc(a.name,b.name)).map(s=>`<li class="sub">${sideGroup(s)}</li>`).join("");
+  return `<section class="grp${g.parent?" sub":""}"${GROUP_VIEW[g.id]?` data-view="${GROUP_VIEW[g.id]}"`:""} style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${g.parent?"":`<b class="grp-n">${topGroups().indexOf(g)}.</b> `}${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
 }
 function buildSide(){
-  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#paths" data-nav="paths">${tr("Learning paths")}<small>${tr("Where to start for your role")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mind map")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
+  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#paths" data-nav="paths">${tr("Learning paths")}<small>${tr("Where to start for your role")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mindmap")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#timeline" data-nav="timeline">${tr("Timeline")}<small>${tr("When each concept began")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
 }
 buildSide();
 /** Accordion: only one category is open at a time. */
@@ -102,7 +109,8 @@ function rmCell(c){
 function sec(s){
   switch(s.t){
     case "p": return `<p class="prose">${esc(s.x)}</p>`;
-    case "list": return `<section class="block"><h2>${esc(s.h)}</h2><dl class="terms">${s.i.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>`;
+    case "list": if(s.merged)return "";
+      return `<section class="block"><h2>${esc(s.h)}</h2><dl class="terms">${s.i.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></section>`;
     case "steps": return `<section class="block"><h2>${esc(s.h)}</h2><ol class="steps">${s.i.map(([a,b])=>`<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("")}</ol></section>`;
     case "table": if(s.merged)return "";
       return `<section class="block"><h2>${esc(s.h)}</h2><div class="tbl-wrap"><table><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th scope="row">${esc(c)}</th>`:`<td${lab(s.head[i])}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
@@ -113,10 +121,16 @@ function sec(s){
     case "raci-lab": return raciLabHTML(s);
     case "rapid-lab": return rapidLabHTML(s);
     case "raid-lab": return raidLabHTML(s);
+    case "ii-lab": return iiHTML(s);
+    case "agile-lab": return cycHTML(s);
+    case "ma-lab": return maHTML(s);
+    case "lean-lab": return leanHTML(s);
+    case "scrum-lab": return scHTML(s);
+    case "reg-lab": return regHTML(s);
     case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
     case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;
     case "gloss": return `<section class="block"><h2>${esc(tr(s.h))}</h2><p class="sec-sub">${tr("Key terms with their source. Definitions are paraphrased; follow the source for the official wording.")}</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">${tr("Sources")}</p>${glSources(s.fw)}</section>`;
-    case "rolemap": return `<section class="block"><h2>${esc(s.h)}</h2><div class="seg" role="group" aria-label="${tr("Frameworks to show")}">${s.cols.map((c,i)=>`<button aria-pressed="true" data-act="rm-col" data-col="${i}">${esc(c)}</button>`).join("")}</div><p class="legend"><span>${tr("Select frameworks to show or hide them.")}</span><span><b>≈</b> ${tr("partial match")}</span><span><b>–</b> ${tr("no direct equivalent")}</span></p><div class="tbl-wrap"><table class="rolemap"><thead><tr><th scope="col">${esc(tr(s.corner||"Role archetype"))}</th>${s.cols.map((c,i)=>`<th scope="col" data-col="${i}"><a href="#${s.links[i]}">${esc(c)}</a></th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr><th scope="row">${esc(r[0])}<small>${esc(r[1])}</small></th>${r.slice(2).map((c,i)=>`<td data-col="${i}"${lab(s.cols[i])}>${rmCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`;
+    case "rolemap": return orgHTML(s);
   }
   return "";
 }

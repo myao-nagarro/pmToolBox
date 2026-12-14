@@ -17,9 +17,13 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
       if (en && typeof en === "object") { Object.keys(en).forEach(k => { if (!KEEP_KEYS.has(k)) en[k] = merge(en[k], zh[k]); }); return en; }
       return en;
     }
+    applyPhilosophy(ZH_TOPICS, 1);
     applyWfPatch(ZH_TOPICS, ZH_COMPARE, 1, WF_ORG);
+    applyVModel(ZH_TOPICS, ZH_COMPARE, 1);
+  applyOriginSources(ZH_TOPICS, 1);
     applySalienceVenn(ZH_TOPICS, 1);
     applyToolsLab(ZH_TOPICS, 1);
+    applyStakeholderLabs(ZH_TOPICS, 1);
     Object.values(ZH_TOPICS).forEach(t => { if (t.related) t.related = t.related.filter(r => TOPICS[r]); });
     merge(TOPICS, ZH_TOPICS);
     merge(COMPARE, ZH_COMPARE);

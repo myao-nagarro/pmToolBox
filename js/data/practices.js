@@ -214,7 +214,7 @@ bp:{logo:"toyota",hue:"#B8431B",mark:"T",headline:"Lean first, then agile where 
 sections:[
 {t:"p",x:"Toyota is the origin of the lean and kanban ideas that many project frameworks borrow. The Toyota Production System uses just-in-time flow, with kanban as the tool that lets each process take what it needs from the one before. Its product development system adds a chief engineer with end-to-end responsibility and set-based concurrent engineering. Toyota Connected, its software arm, combines Scrum with lean thinking, which it calls “Scrum The Toyota Way”."},
 {t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Toyota uses it","Evidence"],rows:[
-["Lean / Kanban","Just-in-time flow: later processes pull from earlier ones, with kanban as the signalling tool.","Toyota’s own history and production system pages"],
+["Kanban","Just-in-time flow: later processes pull from earlier ones, with kanban as the signalling tool.","Toyota’s own history and production system pages"],
 ["Toyota Product Development System","A chief engineer holds ultimate responsibility for the product. Key integrating events have fixed dates; options are kept open and narrowed over time (set-based concurrent engineering).","MIT Sloan Management Review; Lean Enterprise Institute"],
 ["Scrum","Toyota Connected describes “Scrum The Toyota Way”, combining agile learning with lean thinking.","InfoQ reports on Toyota Connected"],
 ["Waterfall (earlier software)","A 2010 report says Toyota’s software group had used waterfall and was applying the Toyota Production System to software rather than adopting agile methods.","InfoQ, 2010 (dated)"]]},
@@ -387,7 +387,7 @@ sections:[
 {t:"p",x:"Alibaba’s clearest public material is the Alibaba DevOps Practice Guide, written by the Alibaba Cloud Yunxiao team and based on the group’s engineering practice. It frames large-scale DevOps as a change to technology, process and organization, and pairs agile practices with DevOps. We found no first-party source on Alibaba’s use of OKRs, two-pizza teams or a “middle platform”, so those are not covered here."},
 {t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Alibaba describes it","Evidence"],rows:[
 ["DevOps","Collaboration modes map to agile organizations; engineering technologies map to agile development. Feature-centred continuous delivery and test automation are core.","Alibaba DevOps Practice Guide (Alibaba Cloud Yunxiao team)"],
-["Agile / Scrum","Agile practices are implemented together with DevOps. Its Yunxiao product offers a Scrum workspace with product requirements, technical requirements and R&D tasks.","Alibaba Cloud blog and product documentation (vendor)"],
+["Scrum","Agile practices are implemented together with DevOps. Its Yunxiao product offers a Scrum workspace with product requirements, technical requirements and R&D tasks.","Alibaba Cloud blog and product documentation (vendor)"],
 ["Release management","Deployment is separated from release, so releases can happen on demand; strategies include downtime, canary and phased releases, ideally combined with feature switches.","Alibaba DevOps Practice Guide, release strategy"],
 ["Scaling approach","Start with a relatively independent unit, keep it as simple as possible, then replicate the successful experience.","Alibaba DevOps Practice Guide"]]},
 {t:"list",h:"Project management practices",i:[
@@ -436,7 +436,7 @@ sections:[
 {t:"table",h:"Frameworks and how they are adopted",head:["Framework","How Oracle uses it","Evidence"],rows:[
 ["Hybrid","OUM combines agile and plan-driven practice, citing the Agile Manifesto and work on balancing agility and discipline.","Oracle OUM white paper (third-party copies)"],
 ["Iterative and incremental","Built on the Unified Process; work is planned in iterations and delivered in increments to reduce risk.","PMI article; OUM white paper"],
-["Agile / Scrum","Guidance for applying agile techniques; one OUM view covers Scrum.","Wikipedia summary; third-party copies of OUM material"],
+["Scrum","Guidance for applying agile techniques; one OUM view covers Scrum.","Wikipedia summary; third-party copies of OUM material"],
 ["Phased, plan-driven","Phases group tasks chronologically, with a work breakdown structure to plan and track.","Oracle ERP Cloud white paper"],
 ["Cloud implementation","A lightweight OUM approach for Oracle cloud applications, with method guidance, a work breakdown structure and templates.","Oracle ERP Cloud implementation leading practices white paper"]]},
 {t:"list",h:"Project management practices",i:[

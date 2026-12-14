@@ -3,7 +3,7 @@
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
 const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
-const topicIds=gid=>Object.keys(TOPICS).filter(k=>TOPICS[k].group===gid);
+const topicIds=gid=>topicKeys().filter(k=>TOPICS[k].group===gid);
 const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div>`;
 function homeCard(g){
   const own=topicIds(g.id),subs=GROUPS.filter(x=>x.parent===g.id);
@@ -45,11 +45,11 @@ function takeawaysHTML(id){
 function renderTopic(id){
   const t=TOPICS[id];
   const rel=(t.related||[]).concat(t.group==="frameworks"?["role-map"]:[]).filter(r=>TOPICS[r]);
-  const peers=Object.keys(TOPICS).filter(k=>TOPICS[k].group===t.group),pi=peers.indexOf(id);
+  const peers=groupTopics(t.group),pi=peers.indexOf(id);
   const prev=peers[pi-1],next=peers[pi+1];
   const hue=t.bp?`--gc:${t.bp.hue};`:`--gc:var(--c-${t.group});`;
   main.innerHTML = `<article class="topic wrap" style="${hue}">
-    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(groupPath(t.group))}</span><h1>${esc(t.title)}</h1><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}${topicMeta(id,t)}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a><button class="btn small outlined" type="button" data-act="copy-link" data-id="${id}">${tr("Copy link")}</button><button class="btn small outlined" type="button" data-act="cite" data-id="${id}">${tr("Cite this page")}</button>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
+    <header class="topic-head">${t.bp?`${orgMark(t,"lg")}`:""}<span class="tab">${icon(t.group)}${esc(groupPath(t.group))}</span><div class="title-row"><h1>${esc(t.title)}</h1>${originCiteLink(id,t)}</div><p class="tagline">${esc(t.tagline)}</p>${t.bp?`<p class="chips-row">${bpFw(t).map(x=>`<span class="chip tonal">${esc(tr(x))}</span>`).join("")}</p>`:""}${topicMeta(id,t)}<p class="topic-actions"><a class="btn small tonal" href="#map" data-mm="t:${id}">${tr("Show in mind map")}</a><button class="btn small outlined" type="button" data-act="copy-link" data-id="${id}">${tr("Copy link")}</button><button class="btn small outlined" type="button" data-act="cite" data-id="${id}">${tr("Cite this page")}</button>${t.bp?`<a class="btn small outlined" href="#practices">${tr("All best practices")}</a>`:""}</p></header>
     ${takeawaysHTML(id)}
     <nav class="toc" aria-label="${tr("On this page")}"></nav>
     ${t.sections.map(sec).join("")}
@@ -58,6 +58,7 @@ function renderTopic(id){
   </article>`;
   collapsify();
   if(typeof labsInit==="function")labsInit(main);
+  if(typeof ocInit==="function")ocInit(main);
   buildToc();
 }
 /** Turn each content block into a collapsible section: the first two open, the rest closed, with expand/collapse all. */
@@ -147,7 +148,7 @@ function orgMark(t,cls=""){
 }
 /* Best practices overview: who adopts which PM framework, with a filterable card list */
 let bpTheme="all";
-const bpIds=()=>Object.keys(TOPICS).filter(k=>TOPICS[k].group==="bestpractices");
+const bpIds=()=>topicKeys().filter(k=>TOPICS[k].group==="bestpractices");
 const bpFw=t=>Object.keys(t.bp.fw).filter(k=>t.bp.fw[k]);
 function bpMatrix(ids){
   const dot=v=>v===2?`<span class="dot full" title="${tr("Documented as used")}"><span class="sr">${tr("Documented as used")}</span></span>`:v===1?`<span class="dot half" title="${tr("Supported, optional or partly documented")}"><span class="sr">${tr("Supported or partly documented")}</span></span>`:`<span class="dot none"><span class="sr">${tr("No public evidence")}</span></span>`;
@@ -192,9 +193,10 @@ function stepInfo(id){
   return {title:tr(id==="compare"?"Compare frameworks":"Best practices"),href:"#"+id,tag:tr("Overview")};
 }
 function renderPaths(sel){
-  main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-people)"><span class="tab">${tr("Learn")}</span><h1>${tr("Learning paths")}</h1><p class="tagline">${tr("Where to start for your role: a short, ordered route through the topics that matter most.")}</p></header>
-  <div class="paths">${PATHS.map(p=>`<section class="path${p.id===sel?" sel":""}" id="path-${p.id}" aria-labelledby="ph-${p.id}"><h2 id="ph-${p.id}">${esc(pick(p.name))}</h2><p class="path-blurb">${esc(pick(p.blurb))}</p><ol class="path-steps">${p.steps.map(([id,why])=>{const s=stepInfo(id);return `<li><a href="${s.href}">${esc(s.title)}</a><span class="path-tag">${esc(s.tag)}</span><p>${esc(pick(why))}</p></li>`;}).join("")}</ol></section>`).join("")}</div></div>`;
-  if(sel){const el=document.getElementById("path-"+sel);if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"});}
+  const known=sel&&PATHS.some(p=>p.id===sel)&&typeof SKILL_TREES!=="undefined";
+  main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-people)"><span class="tab">${tr("Learn")}</span><h1>${tr("Learning paths")}</h1><p class="tagline">${tr("Choose a class (your project role), then follow its build tree of topics from the first to the last.")}</p></header>
+  <div class="st-host">${known?skillTreeHTML(sel):skillClassesHTML()}</div></div>`;
+  if(known)skillPanel(main.querySelector(".st"),"");
 }
 
 /* Search */
@@ -237,3 +239,9 @@ document.addEventListener("click",e=>{
   sync();
   document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();qIn.focus();}});
 })();
+
+/* Origin line: the year the concept was created or first published (Philosophy, Frameworks, Methods and Tools) */
+function originCiteLink(id,t){
+  if(!ORIGIN_GROUPS.includes(t.group))return "";
+  return `<a class="cite" href="#timeline:${id}" title="${esc(tr("Origin")+": "+originWhy(id)+" – "+tr("See the timeline"))}">${esc(originCite(id))}</a>`;
+}

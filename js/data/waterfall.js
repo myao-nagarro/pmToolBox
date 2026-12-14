@@ -221,7 +221,7 @@ const WF_TOPIC = {
    "head": [
     "Aspect",
     "Waterfall",
-    "Agile / Scrum",
+    "Scrum",
     "PRINCE2"
    ],
    "rows": [

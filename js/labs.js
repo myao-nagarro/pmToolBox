@@ -123,12 +123,33 @@ function rapidLabHTML(s) {
   const roles = TOPICS.rapid.sections.find(x => x.t === "list").i;
   return `<section class="block"><h2>${esc(s.h)}</h2><div data-lab-page="rapid"><p class="sec-sub">${L("rx.hint")}</p>
   <div class="rx">
-    <ul class="rx-key">${roles.map(([n, d]) => `<li><b class="rc rc-${n[0]}">${esc(n[0])}</b><span><strong>${esc(n.replace(/^[A-Z]\s*[–-]\s*/, ""))}</strong>: ${esc(d)}</span></li>`).join("")}</ul>
+    <div class="rx-keywrap"><ul class="rx-key">${roles.map(([n, d], i) => `<li><button type="button" class="rx-kb" data-xk="${i}" aria-expanded="false" aria-controls="rx-pop"><b class="rc rc-${n[0]}">${esc(n[0])}</b>${esc(n.replace(/^[A-Z]\s*[–-]\s*/, ""))}</button></li>`).join("")}</ul>
+    <div class="rx-pop" id="rx-pop" role="region" aria-live="polite" hidden></div></div>
     <div class="rx-wrap"><table class="rx-t"></table></div>
     <div class="rx-flow" aria-live="polite"></div>
     <div class="rx-checks" aria-live="polite"></div>
   </div></div></section>`;
 }
+/** Show the definition of one RAPID role in a pop-over under the role chips (i = -1 closes it). */
+function rxPop(rx, i) {
+  const pop = rx.querySelector(".rx-pop"), roles = TOPICS.rapid.sections.find(x => x.t === "list").i;
+  rx.querySelectorAll(".rx-kb").forEach(b => b.setAttribute("aria-expanded", String(+b.dataset.xk === i)));
+  if (i < 0) { pop.hidden = true; return; }
+  const [n, d] = roles[i];
+  pop.innerHTML = `<button type="button" class="rx-x" data-xk-close aria-label="${tr("Close")}">×</button><p><b class="rc rc-${n[0]}">${esc(n[0])}</b> <strong>${esc(n.replace(/^[A-Z]\s*[–-]\s*/, ""))}</strong></p><p>${esc(d)}</p>`;
+  pop.hidden = false;
+  const k = rx.querySelector(`.rx-kb[data-xk="${i}"]`), box = rx.querySelector(".rx-keywrap");
+  pop.style.left = Math.max(0, Math.min(k.offsetLeft, box.clientWidth - pop.offsetWidth)) + "px";
+}
+document.addEventListener("click", e => {
+  const x = e.target.closest && e.target.closest("[data-xk-close]");
+  if (x) { const rx = x.closest(".rx"); rxPop(rx, -1); const b = rx.querySelector(".rx-kb"); if (b) b.focus(); return; }
+  document.querySelectorAll(".rx-pop:not([hidden])").forEach(p => { if (!p.closest(".rx-keywrap").contains(e.target)) rxPop(p.closest(".rx"), -1); });
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  document.querySelectorAll(".rx-pop:not([hidden])").forEach(p => { const rx = p.closest(".rx"), b = rx.querySelector('.rx-kb[aria-expanded="true"]'); rxPop(rx, -1); if (b) b.focus(); });
+});
 function rxDraw(box) {
   const m = box.__x, people = rxPeople(), rows = rxRows(), cols = people.length;
   let ri = -1;
@@ -203,6 +224,9 @@ function raidRate(box, p, i) {
 
 /* ----- wiring ----- */
 function labsInit(root) {
+  if (typeof labs3Init === "function") labs3Init(root);
+  if (typeof philoInit === "function") philoInit(root);
+  if (typeof scoInit === "function") scoInit(root);
   root.querySelectorAll(".pil").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; piLabInit(b); } });
   root.querySelectorAll(".raci-lab").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; raciInit(b); } });
   root.querySelectorAll(".rx").forEach(el => { if (!el.__i) { el.__i = 1; rxInit(el); } });
@@ -221,6 +245,7 @@ document.addEventListener("click", e => {
     return;
   }
   const rx = t.closest(".rx");
+  if (rx && t.dataset.xk != null) { rxPop(rx, t.getAttribute("aria-expanded") === "true" ? -1 : +t.dataset.xk); return; }
   if (rx) {
     const m = rx.__x;
     if (t.dataset.xr != null) {
