@@ -148,3 +148,15 @@ Object.assign(ZH_UI, {
   " in {g}":"，所属：{g}", "Open {t} page":"打开“{t}”页面", "Up one level":"返回上一级", "Branches":"分支", "Source:":"来源：",
   "Same term in other glossaries":"其他术语表中的同名术语", "Refers to":"引用了", "Referred to by":"被引用于", "Related elsewhere":"其他相关内容", "in {t}":"（{t}）"
 });
+Object.assign(ZH_UI, {
+  "Six factors that shape every project":"影响每个项目的六个因素", "PM Toolbox":"PM 工具箱", "PROJECT":"项目", "Factors":"因素", "All pages":"全部页面",
+  "Fig. 1":"图 1", "Factors acting on a project. Select one.":"作用于项目的各类因素。请选择一个。", "Pause":"暂停", "Play":"播放",
+  "Six factors orbit a project. Select a factor to read about it.":"六个因素围绕项目运转。选择一个因素即可阅读。",
+  "Initiate":"启动", "Plan":"规划", "Execute":"执行", "Monitor":"监控", "Close":"收尾", "{n} pages":"{n} 个页面", "+{n} more":"另有 {n} 个", "All {n}":"全部 {n} 个",
+  "The beliefs and principles behind every decision.":"每项决策背后的信念与原则。",
+  "Structures that organize how work is planned and governed.":"规范工作如何规划与治理的结构。",
+  "The people who decide, deliver and are affected.":"做决定、做交付以及受影响的人。",
+  "Techniques and artifacts that turn plans into action.":"把计划变成行动的技术和工件。",
+  "How leading organizations apply it in practice.":"领先组织在实践中如何应用。",
+  "Strategy, value and architecture the project connects to.":"项目所连接的战略、价值与架构。"
+});

@@ -192,8 +192,7 @@ test("best practices: ten organizations, filterable overview, sourced pages, TOG
 
 test("landing page is a compact hub; topic sections are collapsible; compare has its own page", async () => {
   const { w, d, errors } = await loadApp();
-  assert.ok(d.querySelectorAll(".index .card").length >= 5);
-  assert.ok(d.querySelectorAll(".tiles a").length >= 30, "topic links on the hub");
+  assert.equal(d.querySelectorAll(".ld-f").length, 6, "six factors on the hub");
   assert.ok(!d.querySelector(".hero, .quick"), "no hero or duplicated quick links");
   assert.ok(!d.querySelector("main table"), "no tables on the landing page");
   assert.ok(d.querySelector("main").textContent.length < 3000, "landing page text is short");
@@ -246,7 +245,7 @@ test("Chinese: site loads in Chinese and every page renders", async () => {
   assert.equal(data("LANG"), "zh");
   assert.match(d.querySelector(".top-nav").textContent, /资料库/);
   assert.equal(d.querySelector("#langBtn").textContent, "EN");
-  assert.ok(CJK.test(d.querySelector(".index").textContent), "home cards in Chinese");
+  assert.ok(CJK.test(d.querySelector(".ld-list").textContent), "factors in Chinese");
   for (const id of Object.keys(data("TOPICS"))) {
     await go(w, id);
     assert.ok(CJK.test(d.querySelector("main").textContent), `#${id} page not in Chinese`);
@@ -421,9 +420,8 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   const names = id => [...d.querySelectorAll(`#grp-${id} > li > a`)].map(a => a.textContent).join();
   assert.equal(names("tools-pm"), "Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
   assert.equal(names("tools-sdlc"), "AI native,DevOps,LLMOps");
-  const card = [...d.querySelectorAll(".index .card")].find(c => /Methods and Tools/.test(c.querySelector("h2").textContent));
-  assert.equal(card.querySelectorAll(".tiles a").length, 10);
-  assert.equal([...card.querySelectorAll(".subcard .sub-h")].map(h => h.textContent.replace(/Practices.*|Logs.*/, "").trim()).join(), "PM,SDLC");
+  d.querySelector('.ld-f[data-lf="tools"]').click();
+  assert.equal(d.querySelectorAll(".ld-read .ld-chips a").length, 10, "the landing page lists the ten Methods and Tools pages");
 });
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
   const { w, d, data, errors } = await loadApp("raid-log");
@@ -462,17 +460,11 @@ test("Best practices: the sidebar group and the home card open the overview page
   /* the other groups still just expand */
   d.querySelector('#side .grp:not([data-view]) .grp-btn').click(); await wait();
   assert.equal(w.location.hash, "#practices");
-  /* home card */
+  /* landing page: Best practices links to the overview page and to organizations */
   w.location.hash = "home"; await wait();
-  const card = d.querySelector('.index .card[data-href="#practices"]');
-  assert.ok(card && card.querySelector("a.card-title[href='#practices']"), "card title is a real link");
-  card.querySelector("h2 small").click(); await wait();
-  assert.equal(w.location.hash, "#practices");
-  w.location.hash = "home"; await wait();
-  d.querySelector('.index .card[data-href="#practices"] .tiles a[href="#bp-adobe"]').click(); await wait();
-  assert.equal(w.location.hash, "#bp-adobe", "an organization chip opens its own page");
-  w.location.hash = "home"; await wait();
-  assert.ok(!d.querySelector('.index .card:not([data-href]) .card-title'), "other cards are unchanged");
+  d.querySelector('.ld-f[data-lf="bestpractices"]').click();
+  assert.ok(d.querySelector('.ld-read a[href="#practices"]'), "a link to all best practices");
+  assert.ok(d.querySelector('.ld-read a[href^="#bp-"]'), "organization chips");
 });
 test("Chinese: Meta is listed as plain Meta", async () => {
   const { data } = await loadApp("", "zh-CN");
@@ -1507,4 +1499,42 @@ test("LLMOps is a Methods and Tools page with sources, scholarly references and 
   const zh = await loadApp("llmops", "zh-CN");
   assert.ok(zh.data("TOPICS").llmops.sections.some(s => s.h === "它是什么"));
   assert.deepEqual(zh.errors, []);
+});
+
+test("landing page: an interactive figure of six factors orbiting the project, with little text", async () => {
+  const { w, d, errors } = await loadApp("");
+  assert.equal(d.querySelectorAll(".ld-pl").length, 6, "six planets");
+  assert.equal(d.querySelectorAll(".ld-f").length, 6, "six list buttons");
+  assert.equal([...d.querySelectorAll(".ld-f .ld-fnm")].map(x => x.textContent).join(), "Philosophy,Frameworks,Stakeholders,Methods and Tools,Best Practices,Related Concepts");
+  assert.ok(d.querySelector(".land-head h1"), "the page has a heading");
+  assert.ok(d.querySelector(".land").textContent.replace(/\s+/g, " ").length < 9000, "the visible text stays short");
+  const sel = id => d.querySelector(`.ld-f[data-lf="${id}"]`).click();
+  assert.match(d.querySelector(".ld-read h2").textContent, /Philosophy/, "a factor is selected by default");
+  sel("tools");
+  assert.match(d.querySelector(".ld-read h2").textContent, /Methods and Tools/);
+  assert.ok(d.querySelectorAll(".ld-read .ld-chips a").length >= 8 || d.querySelector(".ld-read [data-land-all]"), "page links for the factor");
+  assert.equal(d.querySelectorAll(".ld-orbit.on").length, 1, "the selected orbit is highlighted");
+  d.querySelector('.ld-pl[data-lf="people"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(d.querySelector(".ld-read h2").textContent, /Stakeholders/);
+  assert.ok(d.querySelector(".ld-read a[href='#role-map']"));
+  assert.ok(d.querySelector('.ld-read [href="#role-map"]'));
+  const play = d.querySelector("[data-land-play]");
+  assert.equal(play.getAttribute("aria-pressed"), "false", "the animation is off where motion cannot be judged");
+  play.click();
+  await new Promise(r => setTimeout(r, 400));
+  assert.notEqual(d.querySelector("[data-lt]").textContent, "t = 0.0 s", "the clock runs");
+  play.click();
+  const frozen = d.querySelector("[data-lt]").textContent;
+  await new Promise(r => setTimeout(r, 200));
+  assert.equal(d.querySelector("[data-lt]").textContent, frozen, "pause stops the clock");
+  assert.ok(!d.querySelector(".land-all, .index"), "no all-pages list on the landing page");
+  assert.deepEqual(errors, []);
+  w.close();
+});
+test("landing page in Chinese", async () => {
+  const { w, d, errors } = await loadApp("", "zh-CN");
+  assert.match(d.querySelector(".land-head h1").textContent, /六个因素/);
+  assert.match(d.querySelector(".ld-read p").textContent, /[一-鿿]/);
+  assert.deepEqual(errors, []);
+  w.close();
 });

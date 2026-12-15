@@ -13,11 +13,8 @@ function homeCard(g){
   return `<section class="card${view?" card-link":""}"${view?` data-href="#${view}"`:""} style="--gc:var(--c-${g.id})"><h2>${view?`<a class="card-title" href="#${view}">${head}</a>`:head}</h2>${own.length?homeTiles(own):""}${subs.map(s=>`<div class="subcard" style="--gc:var(--c-${s.id})"><p class="sub-h">${icon(s.id)}${esc(s.name)}<small>${esc(GTAG[s.id]||"")}</small></p>${homeTiles(topicIds(s.id))}</div>`).join("")}</section>`;
 }
 function renderHome(){
-  main.innerHTML = `<div class="wrap home">
-  <section class="intro"><p>${tr("A research-backed reference to project management frameworks, tools and practice.")} <a href="#about">${tr("How it is built")}</a></p></section>
-  <div class="index">${topGroups().map(homeCard).join("")}</div>
-  <p class="foot">${tr("PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.")}</p>
-  </div>`;
+  main.innerHTML = landHTML();
+  landInit(main);
 }
 
 function renderCompare(){
