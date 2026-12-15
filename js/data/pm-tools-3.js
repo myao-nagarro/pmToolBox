@@ -3,7 +3,7 @@
    Placed after the Stakeholder Salience Model. Their interactive labs are added by js/data/stakeholder-labs.js. */
 const PM_TOOLS_3 = {
  "influence-impact": {
-  "group": "tools",
+  "group": "tools-pm",
   "title": "Influence–impact matrix",
   "tagline": "A two-by-two grid that sorts stakeholders by how involved they are in the project and how far they can change its plan, so you can choose who to engage closely.",
   "sections": [
@@ -370,7 +370,7 @@ const PM_TOOLS_3 = {
   ]
  },
  "stakeholder-register": {
-  "group": "tools",
+  "group": "tools-pm",
   "title": "Stakeholder register",
   "tagline": "A controlled project document that records who your stakeholders are, what they expect, how engaged they are now and need to be, and who is acting on it.",
   "sections": [

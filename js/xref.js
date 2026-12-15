@@ -4,8 +4,8 @@
    that page, in both languages. A page never links to itself, and names are not linked inside headings, buttons, tables of terms,
    charts, labs or links. The explicit "Related" lists on each page remain the main way to browse between pages. */
 const XR_NAMES = {
-  waterfall: ["Waterfall model", "waterfall model", "Waterfall"], "v-model": ["V-Model", "V-model"], "stage-gate": ["Stage-Gate"], "ai-native": ["AI native", "AI-native"], pmbok: ["PMBOK Guide", "PMBOK"], prince2: ["PRINCE2"],
-  scrum: ["Scrum"], kanban: ["Kanban"], safe: ["SAFe"], itil: ["ITIL"], togaf: ["TOGAF"], "modern-agile": ["Modern Agile"], agile: ["Agile Manifesto"],
+  waterfall: ["Waterfall model", "waterfall model", "Waterfall"], "v-model": ["V-Model", "V-model"], "stage-gate": ["Stage-Gate"], "ai-native": ["AI native", "AI-native"], devops: ["DevOps"], llmops: ["LLMOps", "GenAIOps"], pmbok: ["PMBOK Guide", "PMBOK"], prince2: ["PRINCE2"],
+  scrum: ["Scrum"], kanban: ["Kanban"], safe: ["SAFe"], itil: ["ITIL"], togaf: ["TOGAF"], "modern-agile": ["Modern Agile"], agile: ["Agile Manifesto", "Agile"], "raid-log": ["RAID log"], raci: ["RACI matrix", "RACI"], rapid: ["RAPID matrix", "RAPID"], "pmo-governance": ["PMO governance", "PMO"],
   "power-interest": ["power–interest matrix", "Power–interest matrix"], "stakeholder-salience": ["Stakeholder Salience Model", "Salience Model"],
   "influence-impact": ["influence–impact matrix", "Influence–impact matrix"], "stakeholder-register": ["stakeholder register", "Stakeholder register"]
 };
@@ -18,7 +18,7 @@ function xrBuild() {
   Object.entries(XR_NAMES).forEach(([id, ns]) => ns.forEach(n => add(n, id)));
   if (LANG === "zh") Object.entries(XR_ZH).forEach(([id, ns]) => ns.forEach(n => add(n, id)));
   const keys = [...XR_MAP.keys()].sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&"));
-  XR_RE = new RegExp("(?<![A-Za-z0-9\\-–])(?<!Portfolio )(?<!Water-)(" + keys.join("|") + ")(?![A-Za-z0-9\\-])", "g");
+  XR_RE = new RegExp("(?<![A-Za-z0-9\\-–])(?<!Portfolio )(?<!Water-)(?<!Scaled )(" + keys.join("|") + ")(?![A-Za-z0-9\\-])(?! Alliance| Release| Practice| Business| Coach)", "g");
 }
 const XR_SKIP = "a, button, svg, script, style, textarea, input, select, abbr, h1, h2, h3, h4, summary, th, thead, nav, .gl, .oc, .st, .pl, .tt-pop, .related, .pager, .chip, .tab, .toc, .path-tag, .takeaways h2, [contenteditable]";
 function xrAnnotate(root) {

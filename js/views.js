@@ -2,7 +2,7 @@
 /* ---------- Views ---------- */
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
-const GTAG={frameworks:tr("Principles, roles and artifacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
+const GTAG={frameworks:tr("Principles, roles and artifacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),"tools-pm":tr("Logs, registers and matrices for running a project"),"tools-sdlc":tr("Practices for building and running software"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
 const topicIds=gid=>topicKeys().filter(k=>TOPICS[k].group===gid);
 const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div>`;
 function homeCard(g){
@@ -233,6 +233,6 @@ document.addEventListener("click",e=>{
 
 /* Origin line: the year the concept was created or first published (Philosophy, Frameworks, Methods and Tools) */
 function originCiteLink(id,t){
-  if(!ORIGIN_GROUPS.includes(t.group))return "";
+  if(!ORIGIN_GROUPS.includes(topGroup(t.group)))return "";
   return `<a class="cite" href="#timeline:${id}" title="${esc(tr("Origin")+": "+originWhy(id)+" – "+tr("See the timeline"))}">${esc(originCite(id))}</a>`;
 }

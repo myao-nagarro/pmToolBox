@@ -1169,7 +1169,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "raci": {
-"group": "tools",
+"group": "tools-pm",
 "title": "RACI matrix",
 "tagline": "谁做什么：用一张矩阵厘清每项活动的归属。",
 "sections": [
@@ -2329,7 +2329,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "rapid": {
-"group": "tools",
+"group": "tools-pm",
 "title": "RAPID matrix",
 "tagline": "决策如何做出：谁建议、谁同意、谁决定。",
 "sections": [
@@ -2697,7 +2697,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "power-interest": {
-"group": "tools",
+"group": "tools-pm",
 "title": "权力—关注度矩阵",
 "tagline": "根据每位干系人对项目的权力大小以及对项目的关注程度，确定干系人参与的优先级。",
 "sections": [
@@ -8570,7 +8570,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "stakeholder-salience": {
-"group": "tools",
+"group": "tools-pm",
 "title": "干系人显著性模型",
 "tagline": "按权力、合法性和紧迫性对干系人分类的方法，说明在项目当前时点谁真正重要，以及每个干系人应获得多少关注。",
 "sections": [
@@ -8966,7 +8966,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "influence-impact": {
-"group": "tools",
+"group": "tools-pm",
 "title": "影响力–影响度矩阵",
 "tagline": "一个二乘二的网格，按干系人参与项目的程度和改变项目计划的能力对其分类，帮助你决定谁需要密切参与。",
 "sections": [
@@ -9333,7 +9333,7 @@ Object.assign(ZH_TOPICS,{
 ]
 },
 "stakeholder-register": {
-"group": "tools",
+"group": "tools-pm",
 "title": "干系人登记册",
 "tagline": "一份受控的项目文件，记录干系人是谁、期望什么、当前参与程度和所需参与程度如何，以及由谁负责跟进。",
 "sections": [

@@ -2,7 +2,7 @@
 /* ---------- Power–interest matrix: expanded page (PM Tools) ----------
    Replaces the short page in topics.js: what, why, how (steps), a worked example, dos and don’ts, sources. */
 const POWER_INTEREST_PAGE = {
- "group": "tools",
+ "group": "tools-pm",
  "title": "Power–interest matrix",
  "tagline": "Prioritize stakeholder engagement by how much power each stakeholder has over the project and how much they care about it.",
  "sections": [

@@ -408,30 +408,34 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   assert.equal(T.raci.title, "RACI matrix");
   assert.equal(T.rapid.title, "RAPID matrix");
   assert.equal(T["power-interest"].title, "Power–interest matrix");
-  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience,influence-impact,stakeholder-register,ai-native");
-  assert.equal(data("GROUPS").map(x => x.id).join(), "philosophy,frameworks,people,tools,bestpractices,concepts");
+  assert.equal(Object.keys(T).filter(k => T[k].group.startsWith("tools")).join(), "raid-log,raci,rapid,power-interest,stakeholder-salience,influence-impact,stakeholder-register,ai-native,devops,llmops");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools-sdlc").join(), "ai-native,devops,llmops");
+  assert.equal(data("GROUPS").map(x => x.id).join(), "philosophy,frameworks,people,tools,tools-pm,tools-sdlc,bestpractices,concepts");
   assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
   for (const gone of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(!T[gone], gone + " removed");
   /* no page links to a removed page */
   Object.entries(T).forEach(([id, x]) => (x.related || []).forEach(r => assert.ok(T[r], `${id} links to missing ${r}`)));
   const tools = d.querySelector("#grp-tools");
-  assert.ok(!tools.querySelector("li.sub"), "no nested RAID group");
-  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "AI native,Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
+  assert.equal([...tools.querySelectorAll(":scope > li.sub > section > h2")].map(h => h.textContent.trim()).join(), "PM,SDLC");
+  assert.equal([...tools.querySelectorAll(":scope > li > a")].length, 0, "pages sit under PM or SDLC");
+  const names = id => [...d.querySelectorAll(`#grp-${id} > li > a`)].map(a => a.textContent).join();
+  assert.equal(names("tools-pm"), "Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
+  assert.equal(names("tools-sdlc"), "AI native,DevOps,LLMOps");
   const card = [...d.querySelectorAll(".index .card")].find(c => /Methods and Tools/.test(c.querySelector("h2").textContent));
-  assert.equal(card.querySelectorAll(".tiles a").length, 8);
-  assert.ok(!card.querySelector(".subcard"));
+  assert.equal(card.querySelectorAll(".tiles a").length, 10);
+  assert.equal([...card.querySelectorAll(".subcard .sub-h")].map(h => h.textContent.replace(/Practices.*|Logs.*/, "").trim()).join(), "PM,SDLC");
 });
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
   const { w, d, data, errors } = await loadApp("raid-log");
   const T = data("TOPICS");
-  assert.equal(T["raid-log"].group, "tools");
-  assert.equal(Object.keys(T).filter(k => T[k].group === "tools")[0], "raid-log");
+  assert.equal(T["raid-log"].group, "tools-pm");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools-pm")[0], "raid-log");
   assert.equal(T["raid-log"].title, "RAID log");
   const heads = T["raid-log"].sections.map(s => s.h).filter(Boolean);
   for (const h of ["Why keep a RAID log", "What goes in it", "How to create one", "Example entries", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
   const refs = T["raid-log"].sections.find(s => s.h === "Scholarly references").i;
   assert.ok(refs.length >= 8 && refs.every(r => r.length === 3 && (r[2] === "" || /^https?:/.test(r[2]))));
-  assert.match(d.querySelector(".topic-head .tab").textContent, /^\s*Methods and Tools\s*$/);
+  assert.match(d.querySelector(".topic-head .tab").textContent, /^\s*Methods and Tools › PM\s*$/);
   assert.deepEqual(errors, []);
 });
 
@@ -556,7 +560,7 @@ test("Stakeholder Salience Model: what, why, how, examples, dos and don'ts, with
   const T = data("TOPICS");
   const t = T["stakeholder-salience"];
   assert.equal(t.title, "Stakeholder Salience Model");
-  assert.equal(t.group, "tools");
+  assert.equal(t.group, "tools-pm");
   const heads = t.sections.map(s => s.h).filter(Boolean);
   for (const h of ["The three attributes", "The seven classes", "Why use it", "How to use it", "Worked example", "Dos and don’ts", "Sources", "Scholarly references"]) assert.ok(heads.includes(h), h);
   const classes = t.sections.find(s => s.h === "The seven classes").rows.map(r => r[0]).join();
@@ -886,7 +890,7 @@ test("New PM Tools pages: what, why, how, example, dos and don'ts and references
   const T = data("TOPICS");
   for (const id of ["influence-impact", "stakeholder-register"]) {
     const t = T[id], hs = t.sections.map(s => s.h);
-    assert.equal(t.group, "tools");
+    assert.equal(t.group, "tools-pm");
     for (const h of ["Why use it", "How to use it", "Worked example", "Dos and don’ts", "Source quality", "Sources", "Scholarly references"]) assert.ok(hs.includes(h), id + " has " + h);
     assert.ok(t.sections.find(s => s.h === "Scholarly references").i.length >= 5, id + " references");
     assert.ok(t.sections.some(s => /-lab$/.test(s.t)), id + " has an interactive lab");
@@ -1225,7 +1229,7 @@ test("Origin years on Philosophy, Frameworks and Methods and Tools pages, and th
     const { w, d, data, errors } = await loadApp("#scrum", lang);
     assert.match(d.querySelector(".title-row .cite").textContent, /Schwaber, 1995|1995/);
     const topics = data("TOPICS");
-    for (const id of Object.keys(topics).filter(k => ["philosophy", "frameworks", "tools"].includes(topics[k].group))) {
+    for (const id of Object.keys(topics).filter(k => ["philosophy", "frameworks", "tools"].includes(topics[k].group.replace(/-.*/, "")))) {
       await go(w, "#" + id);
       assert.ok(d.querySelector(".topic-head .title-row .cite[href^=\"#timeline\"]"), id + " has an origin line");
     }
@@ -1238,7 +1242,7 @@ test("Origin years on Philosophy, Frameworks and Methods and Tools pages, and th
     const years = items.map(li => parseInt(li.querySelector(".tl-year").textContent.replace(/\D*(\d{4}|\d{2}\D*)/, "$1")) || 0);
     assert.ok(items.every(li => li.querySelector("a.tl-card").getAttribute("href").startsWith("#")));
     assert.deepEqual(new Set(items.map(li => li.dataset.g)), new Set(["philosophy", "frameworks", "tools"]));
-    assert.equal(d.querySelectorAll(".tl-none li").length, 1, "only AI native has no agreed origin year");
+    assert.equal(d.querySelectorAll(".tl-none li").length, 2, "only AI native and LLMOps have no agreed origin year");
     await go(w, "#scrum");
     const c = d.querySelector(".title-row .cite");
     assert.equal(c.getAttribute("href"), "#timeline:scrum");
@@ -1401,7 +1405,7 @@ test("Stage-Gate is a framework page with sources, scholarly references, glossar
 test("AI native is a Methods and Tools page with what, why, how, dos and don’ts, sources and scholarly references, in both languages", async () => {
   const { d, data, errors } = await loadApp("ai-native");
   const T = data("TOPICS");
-  assert.equal(T["ai-native"].group, "tools");
+  assert.equal(T["ai-native"].group, "tools-sdlc");
   const h = T["ai-native"].sections.map(s => s.h).filter(Boolean);
   for (const x of ["What it is", "Why teams pursue it", "How to apply it", "What the evidence says", "Dos and don’ts", "Source quality", "Sources", "Scholarly references", "Glossary"]) assert.ok(h.includes(x), x);
   const src = T["ai-native"].sections.find(s => s.h === "Sources").i.map(x => x[2]);
@@ -1453,4 +1457,35 @@ test("PRINCE2 page: one interactive process and roles diagram replaces the separ
   assert.match(zh.d.querySelector(".p2").textContent, /启动项目/);
   assert.deepEqual(zh.errors, []);
   zh.w.close();
+});
+
+test("DevOps is a Methods and Tools page with sources, scholarly references and a glossary, in both languages", async () => {
+  const { d, data, errors } = await loadApp("devops");
+  const T = data("TOPICS");
+  assert.equal(T.devops.group, "tools-sdlc");
+  const h = T.devops.sections.map(s => s.h).filter(Boolean);
+  for (const x of ["What it is", "Why teams adopt it", "Building blocks", "How DORA measures it", "How to start", "What the evidence says", "Dos and don’ts", "Source quality", "Sources", "Scholarly references", "Glossary"]) assert.ok(h.includes(x), x);
+  for (const name of ["Sources", "Scholarly references"]) assert.ok(T.devops.sections.find(s => s.h === name).i.every(x => /^https:/.test(x[2])), name);
+  assert.equal(T.devops.sections.find(s => s.h === "How DORA measures it").i.length, 6);
+  assert.ok(data("GLOSSARY").devops.terms.length >= 6);
+  assert.ok(data("ORIGIN").devops && T.agile.related.includes("devops"));
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("devops", "zh-CN");
+  assert.ok(zh.data("TOPICS").devops.sections.some(s => s.h === "它是什么"));
+  assert.deepEqual(zh.errors, []);
+});
+
+test("LLMOps is a Methods and Tools page with sources, scholarly references and a glossary, in both languages", async () => {
+  const { data, errors } = await loadApp("llmops");
+  const T = data("TOPICS");
+  assert.equal(T.llmops.group, "tools-sdlc");
+  const h = T.llmops.sections.map(s => s.h).filter(Boolean);
+  for (const x of ["What it is", "Why teams adopt it", "Lifecycle and building blocks", "How evaluation works", "How to start", "What the evidence says", "Dos and don’ts", "Source quality", "Sources", "Scholarly references", "Glossary"]) assert.ok(h.includes(x), x);
+  for (const name of ["Sources", "Scholarly references"]) assert.ok(T.llmops.sections.find(s => s.h === name).i.every(x => /^https:/.test(x[2])), name);
+  assert.ok(data("GLOSSARY").llmops.terms.length >= 6);
+  assert.ok(data("ORIGIN_NONE").llmops && T.devops.related.includes("llmops"));
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("llmops", "zh-CN");
+  assert.ok(zh.data("TOPICS").llmops.sections.some(s => s.h === "它是什么"));
+  assert.deepEqual(zh.errors, []);
 });

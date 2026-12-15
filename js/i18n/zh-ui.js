@@ -1,7 +1,7 @@
 "use strict";
 /* Simplified Chinese interface text. Keys are the English strings used with tr(). */
 const ZH_TOPICS = {}, ZH_GL = {};
-const ZH_GROUPS = {philosophy:"理念", frameworks:"框架", people:"干系人", tools:"方法与工具", concepts:"相关概念", bestpractices:"最佳实践"};
+const ZH_GROUPS = {philosophy:"理念", frameworks:"框架", people:"干系人", tools:"方法与工具", "tools-pm":"项目管理（PM）", "tools-sdlc":"软件开发生命周期（SDLC）", concepts:"相关概念", bestpractices:"最佳实践"};
 Object.assign(ZH_UI, {
   "Mindmap":"思维导图", "Timeline":"时间线", "When each concept began":"各概念的起源时间", "Filter by category":"按类别筛选", "Origin":"起源", "year not established":"年份未确定", "See the timeline":"查看时间线",
   "Philosophies, frameworks, methods and tools in the order they were created or first published. Select a mark to open the page.":"按创建或首次发表的先后顺序排列理念、框架、方法与工具。选择标记即可打开对应页面。",
@@ -34,7 +34,7 @@ Object.assign(ZH_UI, {
   "Navigate every concept and its links":"浏览每个概念及其关联", "Key terms per framework, with sources":"各框架关键术语及出处",
   /* home */
   "Principles, roles and artifacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定",
-  "Logs, registers and matrices for running a project":"用于管理项目的日志、登记册和矩阵", "Logs, registers and matrices that help run a project.":"帮助管理项目的日志、登记册和矩阵。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
+  "Practices for building and running software":"构建和运行软件的实践", "Practices for building and running software.":"构建和运行软件的实践。", "Logs, registers and matrices for running a project":"用于管理项目的日志、登记册和矩阵", "Logs, registers and matrices that help run a project.":"帮助管理项目的日志、登记册和矩阵。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
   "PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.":"PMBOK、PRINCE2、SAFe、ITIL 和 TOGAF 均为其各自所有者的商标。内容为意译摘要，完整细节请查阅官方出版物。",
   /* compare */
   "Frameworks side by side":"框架并排对比", "A quick way to choose, or to combine them in a hybrid approach.":"帮助你快速选择，或在混合式方法中组合使用。",

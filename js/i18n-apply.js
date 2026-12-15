@@ -22,6 +22,8 @@ let TOPICS_EN = null, GLOSSARY_EN = null, GROUPS_EN = null;
     applyVModel(ZH_TOPICS, ZH_COMPARE, 1);
     applyStageGate(ZH_TOPICS, ZH_COMPARE, 1);
     applyAINative(ZH_TOPICS, 1);
+    applyDevOps(ZH_TOPICS, 1);
+    applyLLMOps(ZH_TOPICS, 1);
     applyPrince2(ZH_TOPICS, 1);
   applyOriginSources(ZH_TOPICS, 1);
     applySalienceVenn(ZH_TOPICS, 1);

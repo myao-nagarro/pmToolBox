@@ -18,6 +18,14 @@ const TAKEAWAYS = {
     ["Business justification is checked at every stage, and the project stops if the case no longer holds.", "每个阶段都会复核商业论证；论证不再成立，项目就应停止。"],
     ["Management stages with tolerances let the Project Board delegate and be involved only by exception.", "带容差的管理阶段让项目委员会可以授权，只在出现例外时介入。"],
     ["The Project Board combines the Executive, Senior User and Senior Supplier; roles are defined, not left to custom.", "项目委员会由执行人、高级用户和高级供应商组成；角色有明确定义，而不是依靠惯例。"]],
+  devops: [
+    ["DevOps lets one team own a change from idea to production, with automation and fast feedback; sources describe it as culture, practices and tools together.", "DevOps 让同一个团队负责变更从想法到上线的全过程，辅以自动化和快速反馈；各来源把它描述为文化、实践和工具的结合。"],
+    ["Start with one service: version control, a fast automated build, one deployment pipeline and small changes, then measure speed and stability together.", "从一项服务开始：版本控制、快速的自动化构建、一条部署流水线和小变更，然后同时衡量速度和稳定性。"],
+    ["A separate DevOps team, tools without culture and metrics used as targets are the failures sources warn about.", "单独的 DevOps 团队、没有文化的工具以及被当作目标的指标，是各来源提醒要避免的失败方式。"]],
+  llmops: [
+    ["LLMOps is the set of practices for running LLM-based applications in production: prompt versioning, evaluations, tracing, guardrails and cost control; vendors treat it as an extension of MLOps.", "LLMOps 是在生产环境中运行基于 LLM 的应用的一组实践：提示词版本管理、评估、追踪、护栏和成本控制；厂商把它视为 MLOps 的延伸。"],
+    ["Start with success criteria and a test set built from real examples, cheap assertions first, then model-based judges checked against human labels.", "从成功标准和由真实样例建立的测试集开始，先用低成本断言，再用经人工标注检验的模型评审。"],
+    ["Vibe checks, unvalidated LLM judges, agents where a prompt would do and dependence on one vendor’s tool are the failures sources warn about; no independent study of LLMOps itself was found.", "只靠感觉、未经验证的 LLM 评审、提示词就够用时却用智能体，以及依赖某一家厂商的工具，是各来源提醒要避免的失败；没有找到针对 LLMOps 本身的独立研究。"]],
   "ai-native": [
     ["AI native has no standard definition; it means a system or way of working built around AI, so that without AI it loses its main value.", "AI 原生没有统一的定义；它指围绕 AI 构建的系统或工作方式，拿掉 AI 后就失去其主要价值。"],
     ["Start with one consequential workflow, a named owner, a baseline and guardrails; people keep the approvals and the accountability.", "从一个重要的流程、一位明确的负责人、一条基线和一套护栏开始；审批和问责仍由人承担。"],

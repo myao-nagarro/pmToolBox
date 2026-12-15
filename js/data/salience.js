@@ -1,7 +1,7 @@
 "use strict";
 /* ---------- Stakeholder Salience Model page (PM Tools) ---------- */
 const SALIENCE_TOPIC = {
- "group": "tools",
+ "group": "tools-pm",
  "title": "Stakeholder Salience Model",
  "tagline": "A classification of stakeholders by power, legitimacy and urgency that shows who really counts, and how much attention each deserves, at this moment in the project.",
  "sections": [

@@ -118,7 +118,7 @@ function applyAINative(T, lang) {
   const R = o => phPick(o, lang), links = (h, items) => ({ t: "links", h: lang ? h[1] : h[0], i: R(items) });
   const list = (s, kind) => ({ t: kind || "list", h: R(s.h), i: R(s.i) });
   const table = s => ({ t: "table", h: R(s.h), head: s.head.map(R), rows: s.rows.map(r => r.map(R)) });
-  T["ai-native"] = { group: "tools", title: R(PAI.title), tagline: R(PAI.tagline), sections: [
+  T["ai-native"] = { group: "tools-sdlc", title: R(PAI.title), tagline: R(PAI.tagline), sections: [
     { t: "p", x: R(PAI.intro) }, list(PAI.what), table(PAI.terms), list(PAI.why), list(PAI.blocks), list(PAI.how, "steps"), list(PAI.fits), list(PAI.evidence),
     { t: "dd", h: lang ? "应做与不应做" : "Dos and don’ts", dos: R(PAI.dos), donts: R(PAI.donts) },
     { t: "note", h: lang ? "来源质量" : "Source quality", x: R(PAI.note) }, links(["Sources", "来源"], PAI.sources), links(["Scholarly references", "学术参考文献"], PAI.refs)],

@@ -64,6 +64,8 @@ js/labs-kanban.js        Kanban page: a software team’s board as a live simula
 js/data/vmodel.js        V-Model page (Frameworks), Waterfall rebuilt as a Philosophy page, V-Model column in the role map and comparison, glossary terms
 js/data/stagegate.js     Stage-Gate page (Frameworks), comparison row, glossary terms
 js/data/ainative.js      AI native page (Methods and Tools): definitions, building blocks, how to apply it, evidence, dos and don’ts, vendor and independent sources
+js/data/devops.js        DevOps page (Methods and Tools): definitions, building blocks, DORA metrics, how to start, evidence, dos and don’ts, sources
+js/data/llmops.js       LLMOps page (Methods and Tools): lifecycle, evaluation, how to start, maturity model, evidence, dos and don’ts, sources
 js/data/prince2.js         PRINCE2 page restructure: processes, roles and the tolerance note move into the diagram; Sources added
 js/labs-prince2.js       PRINCE2 page: interactive process diagram with 41 activities and a role view (who leads, takes part, is informed)
 js/data/timeline.js      Origin year and (author, year) citation per Philosophy, Framework and Methods and Tools page, plus supporting sources

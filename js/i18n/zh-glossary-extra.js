@@ -80,4 +80,6 @@ const ZH_GL_EXTRA = {
 };
 ZH_GL_EXTRA["stage-gate"] = PSG_GLOSS_ZH;
 ZH_GL_EXTRA["ai-native"] = PAI_GLOSS_ZH;
+ZH_GL_EXTRA.devops = PDO_GLOSS_ZH;
+ZH_GL_EXTRA.llmops = PLO_GLOSS_ZH;
 Object.keys(ZH_GL_EXTRA).forEach(fw => { ZH_GL[fw] = (ZH_GL[fw] || []).concat(ZH_GL_EXTRA[fw]); });

@@ -2,7 +2,7 @@
 /* ---------- RAID log page (PM Tools) ----------
    Inserted here in English; the Chinese text is overlaid in i18n-apply.js. */
 const RAIDLOG_TOPIC = {
- "group": "tools",
+ "group": "tools-pm",
  "title": "RAID log",
  "tagline": "One shared, owned and regularly reviewed list of a project’s risks, assumptions, issues and dependencies.",
  "sections": [
