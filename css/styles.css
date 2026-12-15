@@ -1314,7 +1314,12 @@ details.fold>summary>h2{display:flex;align-items:center;gap:10px;flex:1;min-widt
 .p2-dp{fill:none;stroke:var(--c-frameworks);stroke-width:1.5;stroke-dasharray:3 4;opacity:.7}
 .p2-n{cursor:pointer;--k:var(--c-frameworks);outline:none}
 .p2-n rect{fill:color-mix(in srgb,var(--k) 14%,var(--surface));stroke:var(--k);stroke-width:1.5;transition:fill .15s,opacity .15s}
-.p2-n.p2-DP{--k:var(--c-people)}.p2-n.p2-MP{--k:var(--c-tools)}.p2-n.p2-SB{--k:var(--c-philosophy)}.p2-n.p2-CP{--k:var(--c-bestpractices)}
+.p2-SU{--k:var(--c-raid)}.p2-DP{--k:var(--c-people)}.p2-IP{--k:var(--c-concepts)}.p2-CS{--k:var(--c-frameworks)}.p2-MP{--k:var(--c-tools)}.p2-SB{--k:var(--c-philosophy)}.p2-CP{--k:var(--c-bestpractices)}
+/* The selected process colors its activity chips and the detail panel */
+:is(.p2-panel,.p2-acts):is(.p2-SU,.p2-DP,.p2-IP,.p2-CS,.p2-MP,.p2-SB,.p2-CP){--primary:var(--k);--gc:var(--k);--primary-container:color-mix(in srgb,var(--k) 20%,var(--surface));--on-primary-container:var(--ink);--container:color-mix(in srgb,var(--k) 9%,var(--surface))}
+.p2-panel:is(.p2-SU,.p2-DP,.p2-IP,.p2-CS,.p2-MP,.p2-SB,.p2-CP){border-color:var(--k);border-top-width:5px}
+.p2-acts:is(.p2-SU,.p2-DP,.p2-IP,.p2-CS,.p2-MP,.p2-SB,.p2-CP) h3{color:var(--k)}
+.chip.p2-act[aria-pressed="true"]{border:1px solid var(--primary)}
 .p2-n text{fill:var(--ink);font-weight:600;pointer-events:none}
 .p2-n:hover rect{fill:color-mix(in srgb,var(--k) 26%,var(--surface))}
 .p2-n[aria-pressed="true"] rect{fill:color-mix(in srgb,var(--k) 38%,var(--surface));stroke-width:3.5}
@@ -1335,7 +1340,7 @@ details.fold>summary>h2{display:flex;align-items:center;gap:10px;flex:1;min-widt
 .p2-lg{margin:8px 2px 0;color:var(--muted);font-size:.8rem}
 .p2-panel{border:1px solid var(--outline,var(--line));border-radius:var(--r-lg,16px);background:var(--surface);box-shadow:var(--e1);padding:12px 14px;position:sticky;top:calc(var(--head-h) + 12px)}
 .p2-panel h3{margin:0 0 6px;font-size:1.1rem}.p2-panel h4{margin:12px 0 4px;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.p2-panel p{margin:0 0 8px}
-.p2-code{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--c-frameworks);color:var(--on-accent,#fff);font-size:.75rem;font-weight:700}
+.p2-code{display:inline-block;padding:1px 10px;border-radius:999px;background:var(--k,var(--c-frameworks));color:var(--surface);font-size:.75rem;font-weight:700}
 .p2-note{color:var(--muted);font-size:.85rem}
 .p2-lv{margin:0;display:grid;gap:3px}.p2-lr{display:flex;justify-content:space-between;gap:8px;padding:3px 8px;border-radius:8px;font-size:.88rem}
 .p2-lr dt,.p2-lr dd{margin:0}.p2-lr.lv-L{background:color-mix(in srgb,var(--primary) 20%,var(--surface));font-weight:600}.p2-lr.lv-C{background:color-mix(in srgb,var(--primary) 8%,var(--surface))}.p2-lr.lv-N{color:var(--muted)}.p2-lr.me{outline:2px solid var(--primary)}
@@ -1387,3 +1392,55 @@ details.fold>summary>h2{display:flex;align-items:center;gap:10px;flex:1;min-widt
 .vm-relrow{margin:10px 0 2px!important}
 @media(min-width:901px){.vm-panel{max-height:calc(100vh - var(--head-h) - 20px);overflow:auto}}
 @media(max-width:900px){.vm-grid{grid-template-columns:1fr}.vm-panel{position:static}.vm-svg{min-width:560px}.vm-wrap{overflow-x:auto}}
+
+/* PRINCE2 tool: table view, switch in the lower left corner */
+.p2-viewbar{display:flex;align-items:center;gap:8px;margin-top:12px}
+.p2-views.seg{margin:0}.p2-views.seg button{height:32px;padding:0 14px;font-size:.84rem}
+.p2-flt{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip.p2-fc{height:auto;min-height:30px;padding:4px 12px;font-size:.8rem;border:1px solid var(--outline,var(--line));background:var(--surface);cursor:pointer}
+.chip.p2-fc b{margin-right:3px}.chip.p2-fc[aria-pressed="true"]{background:color-mix(in srgb,var(--k,var(--primary)) 22%,var(--surface));border-color:var(--k,var(--primary));font-weight:600}
+.p2-tw{overflow-x:auto;border:1px solid var(--outline,var(--line));border-radius:var(--r-lg,16px);background:var(--surface)}
+.p2-tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.p2-tbl th,.p2-tbl td{padding:5px 8px;border-bottom:1px solid var(--outline,var(--line));text-align:center;vertical-align:top}
+.p2-tbl thead th{position:sticky;top:0;background:var(--container);font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.p2-tbl .p2-t-a{text-align:left;min-width:240px}
+.p2-tbl .p2-rb{text-decoration:none}.p2-tbl .p2-rb:hover{text-decoration:underline}.p2-tbl thead .p2-rb{text-transform:uppercase;font-weight:700;font-size:.74rem}
+.p2-tbl tr.p2-grp th{text-align:left;background:color-mix(in srgb,var(--k) 16%,var(--surface));color:var(--ink);border-left:5px solid var(--k);font-size:.86rem}
+.p2-tbl tr.p2-ar-row th{border-left:5px solid color-mix(in srgb,var(--k) 55%,transparent);font-weight:500}
+.p2-tbl tr.p2-ar-row:hover th,.p2-tbl tr.p2-ar-row:hover td{background:color-mix(in srgb,var(--k) 7%,var(--surface))}
+.p2-tbl td.me,.p2-tbl thead th.me{background:color-mix(in srgb,var(--primary) 12%,var(--surface))}
+.p2-tbl td.lv-L{color:var(--k);font-weight:800}.p2-tbl td{font-size:1rem;line-height:1.2}
+.p2-t-d{margin:4px 0 2px;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.35;max-width:46ch}
+@media(max-width:900px){.p2-tbl .p2-t-a{min-width:180px}}
+
+/* Table view: collapsible process rows and a header that floats while the page scrolls */
+.p2-gb{display:flex;align-items:center;gap:8px;width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.p2-chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin:0 4px 3px 2px}
+.p2-gb[aria-expanded="false"] .p2-chev{transform:rotate(-45deg);margin-bottom:0}
+.p2-gb:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+@media(min-width:700px){.p2-tbl thead th{top:var(--head-h,56px);z-index:2;box-shadow:0 1px 0 var(--outline,var(--line))}}
+@media(min-width:700px) and (max-width:1100px){.p2-tbl .p2-t-a{min-width:150px}.p2-tbl th,.p2-tbl td{padding:4px 5px}.p2-tbl thead th,.p2-tbl thead .p2-rb{font-size:.66rem;letter-spacing:0}}
+@media(max-width:699px){.p2-tw{max-height:70vh;overflow:auto}.p2-tbl thead th{top:0;z-index:2}}
+@media(prefers-reduced-motion:reduce){.p2-chev{transition:none}}
+.p2-rd{margin:0 0 10px;padding:10px 14px;border-radius:var(--r-lg,16px);background:var(--container);border-left:5px solid var(--primary)}
+.p2-rd h3{margin:0 0 4px;font-size:1rem}.p2-rd p{margin:0 0 4px;font-size:.88rem;line-height:1.4}.p2-rd p:last-child{margin:0;color:var(--muted)}
+.p2-fh{position:fixed;z-index:15;overflow:hidden;background:var(--container);box-shadow:0 2px 6px color-mix(in srgb,var(--ink) 16%,transparent)}
+.p2-fh table{table-layout:fixed;width:100%;border-collapse:collapse}.p2-fh thead th{position:static}
+/* The table fits inside its panel: fixed columns, first column 30%, the eight roles share the rest */
+.p2-tbl{table-layout:fixed;min-width:600px}
+.p2-tbl col.p2-c0{width:30%}
+.p2-tbl .p2-t-a{min-width:0;overflow-wrap:anywhere}
+.p2-tbl thead th{overflow-wrap:anywhere;hyphens:auto}
+.p2-tw{overflow-x:auto;overflow-y:hidden}
+@media(max-width:699px){.p2-tw{max-height:none;overflow-y:hidden}}
+/* The floating header is done in script (p2Float); the table header itself stays in normal flow */
+.p2-tbl thead th{position:static;top:auto;z-index:auto;box-shadow:none}
+@media(max-width:699px){.p2-tw{max-height:70vh;overflow:auto}.p2-tbl thead th{position:sticky;top:0;z-index:2}}
+.p2-gh{display:flex;align-items:center;gap:10px}.p2-gh .p2-gb{flex:1;min-width:0;width:auto}
+.p2-stg{display:inline-flex;align-items:center;gap:8px;flex:none;font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.p2-seg{display:inline-flex;gap:2px}.p2-seg i{width:16px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--k) 22%,var(--surface))}.p2-seg i.on{background:var(--k)}
+@media(max-width:699px){.p2-seg{display:none}}
+/* No sideways scrolling in the table view: columns shrink to fit, and borders stay inside the table box */
+.p2-tbl{min-width:0;border-collapse:separate;border-spacing:0}
+.p2-tw{overflow-x:hidden}
+@media(max-width:699px){.p2-tw{max-height:70vh;overflow-x:hidden;overflow-y:auto}.p2-tbl col.p2-c0{width:34%}.p2-tbl th,.p2-tbl td{padding:3px 2px}.p2-tbl thead th,.p2-tbl thead .p2-rb{font-size:.58rem}.p2-tbl .p2-t-a{font-size:.78rem}.p2-stn{display:none}}

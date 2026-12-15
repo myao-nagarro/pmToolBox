@@ -10,11 +10,14 @@ const P2P = p => p[LANG === "zh" ? 1 : 0];
 const P2T = {
   hint: ["Pick a role to see how it relates to each process and activity, and select a process to open its activities. Everything stays on this screen.", "选择一个角色，查看它与各流程和活动的关系；选择一个流程即可展开它的活动。所有内容都显示在这一屏之内。"],
   roles: ["Role", "角色"],
+  view: ["View", "视图"], vDiagram: ["Diagram", "图示"], vTable: ["Table", "表格"], tAct: ["Activity", "活动"], tAll: ["All processes", "全部流程"],
+  tHint: ["Every activity with how each role is involved. Pick a role to highlight its column, collapse or expand a process, and select an activity to read its description.", "列出每项活动以及各角色的参与方式。选择角色可高亮其所在列，可折叠或展开流程，选择活动可阅读其说明。"],
+  tLg: ["● Leads  ○ Takes part  · Informed", "● 主导  ○ 参与  · 知情"],
   aria: ["PRINCE2 process diagram. Each process is a button.", "PRINCE2 流程图。每个流程都是一个按钮。"],
   activities: ["Activities", "活动"], purpose: ["Purpose", "目的"], outputs: ["Key products", "主要成果"], trigger: ["Starts when", "何时开始"],
   leads: ["Led by", "主要负责"], takes: ["Takes part", "参与"], informed: ["Informed", "知情"],
   L: ["Leads", "主导"], C: ["Takes part", "参与"], I: ["Informed", "知情"], N: ["Not involved", "不涉及"],
-  lg: ["Leads: accountable for or carries out the activity. Takes part: gives input, reviews or approves. Informed: receives the result.", "主导：对该活动负责或执行该活动。参与：提供输入、评审或批准。知情：接收结果。"],
+  lg: ["Leads: accountable for or carries out the activity. Takes part: gives input, reviews or approves. Informed: receives the result. Numbers give the usual order; 2.a and 2.b happen at the same time or are alternatives.", "主导：对该活动负责或执行该活动。参与：提供输入、评审或批准。知情：接收结果。编号表示通常的顺序；2.a 与 2.b 表示同时进行或可相互替代。"],
   badge: ["Number of activities in this process that the role leads, takes part in or is told about.", "该角色在此流程中主导、参与或知情的活动数量。"],
   pick: ["Pick a process.", "请选择一个流程。"], clear: ["Clear", "清除"], next: ["Next process", "下一个流程"], prev: ["Previous process", "上一个流程"],
   inProc: ["In this process", "在本流程中"], roleHere: ["{r} in this process", "{r}在本流程中"], rolePlay: ["What {r} does across the process model", "{r}在整个流程模型中的作用"],
@@ -22,7 +25,7 @@ const P2T = {
   mxLg: ["X marks how the selected role is involved in at least one activity of the process. Hover an X for the number of activities; select a process to see them.", "X 表示所选角色至少在该流程的一项活动中以相应方式参与。把鼠标悬停在 X 上可看到活动数量；选择流程可查看具体活动。"], mxProc: ["Process", "流程"], mxCell: ["{r}: {l} ({n} of {t} activities)", "{r}：{l}（{t} 项活动中的 {n} 项）"], 
   flow: ["Flow", "流转"], countLine: ["leads {l}, takes part {c}, informed {i}", "主导 {l}，参与 {c}，知情 {i}"],
   note: ["Roles and activity names are a summary for learning; check them against the PRINCE2 manual.", "角色和活动名称是为学习而作的归纳，请对照 PRINCE2 手册核实。"],
-  stage_pre: ["Pre-project", "项目前期"], stage_init: ["Initiation stage", "启动阶段"], stage_del: ["Delivery stages", "交付阶段"], stage_fin: ["Final stage", "最终阶段"]
+  stage_pre: ["Pre-project", "项目前期"], stage_init: ["Initiation stage", "启动阶段"], stage_del: ["Delivery stages", "交付阶段"], stage_fin: ["Final stage", "最终阶段"], stage_all: ["Throughout the project", "贯穿整个项目"]
 };
 const P2S = (k, v) => { const s = P2P(P2T[k]); return v ? s.replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m)) : s; };
 /* Roles inside the project management team. */
@@ -119,9 +122,15 @@ const P2_ACT_RAW = [
   ["cp4", "CP", ["Evaluate the project", "评估项目"], ["Assess how the project performed against its plans and baselines, and write the end project report and the lessons report.", "对照计划和基线评估项目的表现，并编写项目结束报告和经验教训报告。"], "PM:L EX:C SU:C PS:C"],
   ["cp5", "CP", ["Request project closure", "申请项目收尾"], ["Tell the Board what was achieved and ask it to authorize closure.", "向委员会说明取得的成果，并请求批准收尾。"], "PM:L EX:I SU:I SS:I PA:C"]
 ];
-const P2_ACT = P2_ACT_RAW.map(([id, proc, n, d, r]) => ({ id, proc, n, d, r: Object.fromEntries(r.split(" ").map(x => x.split(":"))) }));
+/* Order of the activities within a process, as this toolbox reads it: a letter marks activities that happen at the same time or are alternatives. */
+const P2_NO = { su1: "1", su2: "2.a", su3: "2.b", su4: "3.a", su5: "3.b", su6: "4", dp1: "1", dp2: "2", dp3: "3.a", dp4: "3.b", dp5: "4",
+  ip1: "1", ip2: "2.a", ip3: "2.b", ip4: "3", ip5: "4", ip6: "5", ip7: "6", cs1: "1", cs2: "2.a", cs3: "2.b", cs5: "2.c", cs4: "3", cs6: "4.a", cs7: "4.b", cs8: "5",
+  mp1: "1", mp2: "2.a", mp3: "2.b", mp4: "3", sb1: "1.a", sb2: "1.b", sb3: "2.a", sb4: "2.b", sb5: "3", sb6: "4", cp1: "1.a", cp2: "1.b", cp3: "2", cp4: "3", cp5: "4" };
+const p2Key = no => no.split(".").map((x, i) => i ? x.charCodeAt(0) : +x);
+const P2_ACT = P2_ACT_RAW.map(([id, proc, n, d, r]) => ({ id, proc, no: P2_NO[id], n, d, r: Object.fromEntries(r.split(" ").map(x => x.split(":"))) }));
 const p2Proc = id => P2_PROC.find(p => p.id === id), p2Role = id => P2_ROLES.find(r => r.id === id), p2Act = id => P2_ACT.find(a => a.id === id);
-const p2ActsOf = pid => P2_ACT.filter(a => a.proc === pid);
+const p2ActsOf = pid => P2_ACT.filter(a => a.proc === pid).sort((a, b) => { const x = p2Key(a.no), y = p2Key(b.no); return x[0] - y[0] || (x[1] || 0) - (y[1] || 0); });
+const p2An = a => `${a.no} ${P2P(a.n)}`;
 const p2Count = (role, pid) => { const c = { L: 0, C: 0, I: 0 }; p2ActsOf(pid).forEach(a => { const l = a.r[role]; if (l) c[l]++; }); return c; };
 const p2Level = (role, pid) => { const c = p2Count(role, pid); return c.L ? "L" : c.C ? "C" : c.I ? "I" : "N"; };
 const p2Wrap = (s, max) => { if (LANG === "zh" || s.length <= max) return [s]; const out = []; let cur = ""; s.split(" ").forEach(w => { if (cur && (cur + " " + w).length > max) { out.push(cur); cur = w; } else cur = cur ? cur + " " + w : w; }); if (cur) out.push(cur); return out; };
@@ -142,11 +151,42 @@ function p2HTML(s) {
   </svg>`;
   const roles = `<div class="p2-rolebar"><span class="p2-rl">${esc(P2S("roles"))}</span><div class="seg p2-roles" role="group" aria-label="${esc(P2S("roles"))}">${P2_ROLES.map(r => `<button type="button" class="p2-role" data-p2r="${r.id}" aria-pressed="${r.id === "EX"}">${esc(P2P(r.n))}</button>`).join("")}</div></div>`;
   return `<section class="block"><h2>${esc(s.h)}</h2><div data-lab-page="prince2" class="p2"><p class="sec-sub">${esc(P2S("hint"))}</p>${roles}
-    <div class="p2-grid"><div class="p2-left"><div class="p2-wrap">${svg}</div><div class="p2-acts" aria-live="polite"></div><p class="p2-lg">${esc(P2S("lg"))}</p></div><div class="p2-panel" aria-live="polite"></div></div></div></section>`;
+    <div class="p2-grid"><div class="p2-left"><div class="p2-wrap">${svg}</div><div class="p2-acts" aria-live="polite"></div><p class="p2-lg">${esc(P2S("lg"))}</p></div><div class="p2-panel" aria-live="polite"></div></div>
+    <div class="p2-tblw" hidden></div>
+    <div class="p2-viewbar"><span class="p2-rl">${esc(P2S("view"))}</span><div class="seg p2-views" role="group" aria-label="${esc(P2S("view"))}"><button type="button" data-p2v="diagram" aria-pressed="true">${esc(P2S("vDiagram"))}</button><button type="button" data-p2v="table" aria-pressed="false">${esc(P2S("vTable"))}</button></div></div></div></section>`;
 }
 const p2LvlTxt = l => P2S(l);
-const p2Chip = (a, role, sel) => { const l = role ? (a.r[role] || "N") : ""; return `<button type="button" class="chip p2-act${l ? " lv-" + l : ""}" data-p2a="${a.id}" aria-pressed="${sel === a.id}">${esc(P2P(a.n))}${l && l !== "N" ? `<span class="p2-tag">${esc(p2LvlTxt(l))}</span>` : ""}</button>`; };
+const p2Chip = (a, role, sel) => { const l = role ? (a.r[role] || "N") : ""; return `<button type="button" class="chip p2-act${l ? " lv-" + l : ""}" data-p2a="${a.id}" aria-pressed="${sel === a.id}">${esc(p2An(a))}${l && l !== "N" ? `<span class="p2-tag">${esc(p2LvlTxt(l))}</span>` : ""}</button>`; };
+/* Lifecycle position of a process: four segments (pre-project, initiation, delivery, final), lit where the process runs, plus the stage name */
+const p2Stage = p => { const ks = ["pre", "init", "del", "fin"]; return `<span class="p2-stg"><span class="p2-seg" aria-hidden="true">${ks.map(k => `<i class="${p.st === "all" || p.st === k ? "on" : ""}" title="${esc(P2S("stage_" + k))}"></i>`).join("")}</span><span class="p2-stn">${esc(P2S("stage_" + p.st))}</span></span>`; };
+function p2Table(box) {
+  const S = box.__s, role = S.r, procs = P2_PROC;
+  const mark = l => l === "L" ? "●" : l === "C" ? "○" : l === "I" ? "·" : "";
+  const rr = role && p2Role(role), rdesc = rr ? `<div class="p2-rd" aria-live="polite"><h3>${esc(P2P(rr.n))}</h3><p>${esc(P2P(rr.w))}</p><p>${esc(P2P(rr.k))}</p></div>` : "";
+  const head = `<tr><th scope="col" class="p2-t-a">${esc(P2S("tAct"))}</th>${P2_ROLES.map(r => `<th scope="col" class="${r.id === role ? "me" : ""}"><button type="button" class="p2-rb" data-p2r="${r.id}">${esc(P2P(r.n))}</button></th>`).join("")}</tr>`;
+  const rows = procs.map(p => `<tr class="p2-grp p2-${p.id}"><th scope="rowgroup" colspan="${P2_ROLES.length + 1}"><div class="p2-gh"><button type="button" class="p2-gb" data-p2c="${p.id}" aria-expanded="${!S.c.has(p.id)}"><span class="p2-chev" aria-hidden="true"></span><b>${p.c}</b> ${esc(P2P(p.n))}</button>${p2Stage(p)}</div></th></tr>` + (S.c.has(p.id) ? "" : p2ActsOf(p.id).map(a => {
+    const open = S.x.has(a.id);
+    return `<tr class="p2-ar-row p2-${p.id}"><th scope="row" class="p2-t-a"><button type="button" class="p2-rb" data-p2x="${a.id}" aria-expanded="${open}">${esc(p2An(a))}</button>${open ? `<p class="p2-t-d">${esc(P2P(a.d))}</p>` : ""}</th>${P2_ROLES.map(r => { const l = a.r[r.id] || ""; return `<td class="${r.id === role ? "me" : ""}${l ? " lv-" + l : ""}" title="${esc(P2P(r.n) + ": " + P2S(l || "N"))}">${l ? `<span aria-hidden="true">${mark(l)}</span><span class="sr">${esc(P2S(l))}</span>` : `<span class="sr">${esc(P2S("N"))}</span>`}</td>`; }).join("")}</tr>`;
+  }).join(""))).join("");
+  box.querySelector(".p2-tblw").innerHTML = `<p class="sec-sub">${esc(P2S("tHint"))}</p>${rdesc}<div class="p2-tw"><table class="p2-tbl"><colgroup><col class="p2-c0">${P2_ROLES.map(() => "<col>").join("")}</colgroup><thead>${head}</thead><tbody>${rows}</tbody></table></div><div class="p2-fh" hidden></div><p class="p2-lg">${esc(P2S("tLg"))}</p>`;
+  p2Float();
+}
+/* Floating header: a copy of the header row is fixed under the site header while the table is scrolled past it (works even where CSS sticky is blocked) */
+function p2Float() {
+  const w = document.querySelector(".p2-tblw:not([hidden])"), fh = w && w.querySelector(".p2-fh"); if (!fh) return;
+  const tbl = w.querySelector(".p2-tbl"), th = tbl.tHead, top = (document.querySelector(".top") || { offsetHeight: 56 }).offsetHeight;
+  const tr = tbl.getBoundingClientRect(), hr = th.getBoundingClientRect(), tw = tbl.parentNode, on = window.innerWidth >= 700 && tw.scrollWidth <= tw.clientWidth + 1 && hr.top < top - 1 && tr.bottom > top + hr.height;
+  fh.hidden = !on; if (!on) return;
+  if (fh.__w !== tr.width || !fh.firstChild) { fh.__w = tr.width; fh.innerHTML = `<table class="p2-tbl" aria-hidden="true"><colgroup>${[...th.rows[0].cells].map(c => `<col style="width:${c.getBoundingClientRect().width}px">`).join("")}</colgroup>${th.outerHTML}</table>`; fh.querySelectorAll("button").forEach(b => b.tabIndex = -1); }
+  fh.style.cssText = `left:${tr.left}px;top:${top}px;width:${tr.width}px`;
+}
+window.addEventListener("scroll", p2Float, { passive: true }); window.addEventListener("resize", p2Float);
 function p2Draw(box) {
+  if (box.__s.view === "table") { p2Table(box); }
+  box.querySelector(".p2-grid").hidden = box.__s.view === "table"; box.querySelector(".p2-tblw").hidden = box.__s.view !== "table";
+  box.querySelectorAll("[data-p2v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p2v === (box.__s.view || "diagram"))));
+  box.querySelector(".p2-rolebar").querySelectorAll("[data-p2r]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p2r === (box.__s.r || ""))));
+  if (box.__s.view === "table") return;
   const S = box.__s, role = S.r, pr = S.p && p2Proc(S.p), ac = S.a && p2Act(S.a);
   box.querySelectorAll(".p2-n").forEach(n => {
     const id = n.dataset.p2, lv = role ? p2Level(role, id) : "";
@@ -161,16 +201,17 @@ function p2Draw(box) {
   const procSel = pr || (ac && p2Proc(ac.proc));
   strip.innerHTML = procSel ? `<h3>${esc(P2P(procSel.n))}: ${esc(P2S("activities"))}</h3><div class="p2-chips">${p2ActsOf(procSel.id).map(a => p2Chip(a, role, S.a)).join("")}</div>` : `<p class="venn-hint">${esc(P2S("pick"))}</p>`;
   const panel = box.querySelector(".p2-panel");
+  strip.className = "p2-acts" + (procSel ? " p2-" + procSel.id : ""); panel.className = "p2-panel" + (procSel ? " p2-" + procSel.id : "");
   const roleBtn = id => `<button type="button" class="chip tonal p2-rel" data-p2r="${id}">${esc(P2P(p2Role(id).n))}</button>`;
   const lvlRow = a => P2_ROLES.map(r => { const l = a.r[r.id] || "N"; return `<div class="p2-lr lv-${l}${r.id === role ? " me" : ""}"><dt><button type="button" class="p2-rb" data-p2r="${r.id}">${esc(P2P(r.n))}</button></dt><dd>${esc(P2S(l))}</dd></div>`; }).join("");
   let h = "";
   if (ac) {
     const p = p2Proc(ac.proc);
-    h = `<p class="pl-no"><button type="button" class="chip tonal p2-rel" data-p2="${p.id}">${esc(P2P(p.n))}</button></p><h3>${esc(P2P(ac.n))}</h3><p>${esc(P2P(ac.d))}</p><h4>${esc(P2S("who"))}</h4><dl class="p2-lv">${lvlRow(ac)}</dl>`;
+    h = `<p class="pl-no"><button type="button" class="chip tonal p2-rel" data-p2="${p.id}">${esc(P2P(p.n))}</button></p><h3>${esc(p2An(ac))}</h3><p>${esc(P2P(ac.d))}</p><h4>${esc(P2S("who"))}</h4><dl class="p2-lv">${lvlRow(ac)}</dl>`;
   } else if (pr) {
     const lead = P2_ROLES.filter(r => p2Count(r.id, pr.id).L), take = P2_ROLES.filter(r => !p2Count(r.id, pr.id).L && p2Count(r.id, pr.id).C);
     const i = P2_PROC.indexOf(pr);
-    const mine = role ? `<h4>${esc(P2S("roleHere", { r: P2P(p2Role(role).n) }))}</h4>${p2ActsOf(pr.id).filter(a => a.r[role]).length ? `<ul class="p2-mine">${p2ActsOf(pr.id).filter(a => a.r[role]).map(a => `<li class="lv-${a.r[role]}"><button type="button" class="p2-rb" data-p2a="${a.id}">${esc(P2P(a.n))}</button><span>${esc(P2S(a.r[role]))}</span></li>`).join("")}</ul>` : `<p>${esc(P2S("none"))}</p>`}` : "";
+    const mine = role ? `<h4>${esc(P2S("roleHere", { r: P2P(p2Role(role).n) }))}</h4>${p2ActsOf(pr.id).filter(a => a.r[role]).length ? `<ul class="p2-mine">${p2ActsOf(pr.id).filter(a => a.r[role]).map(a => `<li class="lv-${a.r[role]}"><button type="button" class="p2-rb" data-p2a="${a.id}">${esc(p2An(a))}</button><span>${esc(P2S(a.r[role]))}</span></li>`).join("")}</ul>` : `<p>${esc(P2S("none"))}</p>`}` : "";
     h = `<p class="pl-no"><span class="p2-code">${esc(pr.c)}</span></p><h3>${esc(P2P(pr.n))}</h3><p>${esc(P2P(pr.p))}</p>
       <dl class="pl-d"><div><dt>${esc(P2S("trigger"))}</dt><dd>${esc(P2P(pr.t))}</dd></div><div><dt>${esc(P2S("outputs"))}</dt><dd>${esc(P2P(pr.o))}</dd></div>
       <div><dt>${esc(P2S("leads"))}</dt><dd>${lead.map(r => roleBtn(r.id)).join(" ")}</dd></div>${take.length ? `<div><dt>${esc(P2S("takes"))}</dt><dd>${take.map(r => roleBtn(r.id)).join(" ")}</dd></div>` : ""}</dl>${mine}
@@ -187,12 +228,15 @@ function p2Draw(box) {
   } else h = `<p class="venn-hint">${esc(P2S("hint"))}</p><p class="p2-note">${esc(P2S("note"))}</p>`;
   panel.innerHTML = h + ((pr || ac) ? `<p class="p2-clear"><button type="button" class="btn small outlined" data-p2-clear>${esc(P2S("clear"))}</button></p>` : "");
 }
-function p2Init(root) { root.querySelectorAll(".p2").forEach(b => { if (!b.__i) { b.__i = 1; b.__s = { p: null, a: null, r: "EX" }; p2Draw(b); } }); }
+function p2Init(root) { root.querySelectorAll(".p2").forEach(b => { if (!b.__i) { b.__i = 1; b.__s = { p: null, a: null, r: "EX", view: "diagram", c: new Set(), x: new Set() }; p2Draw(b); } }); }
 document.addEventListener("click", e => {
   const box = e.target.closest && e.target.closest(".p2"); if (!box) return;
-  const t = e.target.closest("[data-p2],[data-p2a],[data-p2r],[data-p2-move],[data-p2-clear]"); if (!t) return;
+  const t = e.target.closest("[data-p2],[data-p2a],[data-p2r],[data-p2-move],[data-p2-clear],[data-p2v],[data-p2c],[data-p2x]"); if (!t) return;
   const S = box.__s;
-  if (t.dataset.p2r !== undefined) S.r = t.dataset.p2r;
+  if (t.dataset.p2v) S.view = t.dataset.p2v;
+  else if (t.dataset.p2c) { S.c.has(t.dataset.p2c) ? S.c.delete(t.dataset.p2c) : S.c.add(t.dataset.p2c); }
+  else if (t.dataset.p2x) { S.x.has(t.dataset.p2x) ? S.x.delete(t.dataset.p2x) : S.x.add(t.dataset.p2x); }
+  else if (t.dataset.p2r !== undefined) S.r = t.dataset.p2r;
   else if (t.dataset.p2Clear !== undefined) { S.p = null; S.a = null; S.r = "EX"; }
   else if (t.dataset.p2Move !== undefined) { const i = P2_PROC.findIndex(x => x.id === S.p); S.p = P2_PROC[(i + +t.dataset.p2Move + P2_PROC.length) % P2_PROC.length].id; S.a = null; }
   else if (t.dataset.p2a) { const a = p2Act(t.dataset.p2a); S.p = a.proc; S.a = S.a === a.id ? null : a.id; }

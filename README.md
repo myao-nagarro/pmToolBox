@@ -67,7 +67,7 @@ js/data/ainative.js      AI native page (Methods and Tools): definitions, buildi
 js/data/devops.js        DevOps page (Methods and Tools): definitions, building blocks, DORA metrics, how to start, evidence, dos and don’ts, sources
 js/data/llmops.js       LLMOps page (Methods and Tools): lifecycle, evaluation, how to start, maturity model, evidence, dos and don’ts, sources
 js/data/prince2.js         PRINCE2 page restructure: processes, roles and the tolerance note move into the diagram; Sources added
-js/labs-prince2.js       PRINCE2 page: interactive process diagram with 41 activities and a role view (who leads, takes part, is informed)
+js/labs-prince2.js       PRINCE2 page: interactive process diagram with 41 activities and a role view (who leads, takes part, is informed), numbered activities (1.a, 1.b for parallel or alternative ones), a color per process, and a table view with collapsible process rows, stage info and a floating header
 js/data/timeline.js      Origin year and (author, year) citation per Philosophy, Framework and Methods and Tools page, plus supporting sources
 js/timeline.js           Timeline page: vertical, colour-coded timeline whose marks link to the pages; the title citation opens it at that page’s mark
 js/xref.js               Internal references: the first mention of another page’s name in a section becomes a link (English and Chinese)
