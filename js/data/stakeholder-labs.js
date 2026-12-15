@@ -4,8 +4,8 @@
    data. Every text is an [English, 简体中文] pair. The labs read definitions (dimensions, quadrants, register fields, engagement
    levels, key terms) from the page itself, so they always agree with it. All examples are fictional (Fjordbank). */
 const SLAB = {
-  "ii.h": ["Try it: place stakeholders on the matrix", "试一试：在矩阵上为干系人定位"],
-  "reg.h": ["Try it: keep a stakeholder register", "试一试：维护一份干系人登记册"],
+  "ii.h": ["Place stakeholders on the matrix", "在矩阵上为干系人定位"],
+  "reg.h": ["Keep a stakeholder register", "维护一份干系人登记册"],
   /* influence–impact */
   "ii.hint": ["Select a stakeholder, then move the sliders to change its influence and impact and watch it change quadrant. Select “Your stakeholder” to try your own.", "选择一位干系人，再拖动滑块改变其影响力和影响度，观察它如何换象限。选择“你的干系人”可试试自己的例子。"],
   "ii.infl": ["Influence", "影响力"], "ii.imp": ["Impact", "影响度"], "ii.you": ["Your stakeholder", "你的干系人"],

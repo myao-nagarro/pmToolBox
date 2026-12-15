@@ -1244,7 +1244,7 @@ test("Agile cycle tool and Modern Agile wheel and page", async () => {
   const T = data("TOPICS")["modern-agile"];
   assert.equal(T.group, "philosophy"); assert.equal(T.title, "Modern Agile");
   const heads = T.sections.map(s => s.h).filter(Boolean);
-  for (const h of ["The four principles", "Why it exists", "How to apply it", "Dos and don’ts", "Sources"]) assert.ok(heads.includes(h), h);
+  for (const h of ["The four principles", "Why it exists", "Dos and don’ts", "Sources"]) assert.ok(heads.includes(h), h);
   assert.ok(T.sections.find(s => s.h === "Sources").i.some(x => x[2] === "https://modernagile.org/"));
   const box = d.querySelector(".pl-ma");
   assert.equal(box.querySelectorAll("[data-pl-qb]").length, 4);
@@ -1266,13 +1266,12 @@ test("Waterfall is a philosophy page and the V-Model is its framework, each on t
   const T = data("TOPICS");
   assert.equal(T["v-model"].group, "frameworks"); assert.equal(T["v-model"].title, "V-Model");
   const vh = T["v-model"].sections.map(s => s.h).filter(Boolean);
-  for (const h of ["Roles", "Phases and matching test levels", "How a project moves through the V", "Principles", "Key artefacts", "Common anti-patterns", "Sources", "Scholarly references", "Glossary"]) assert.ok(vh.includes(h), "V-Model: " + h);
-  const tbl = T["v-model"].sections.find(s => s.t === "table");
-  assert.equal(tbl.rows.length, 5); assert.ok(tbl.rows.some(r => /Acceptance/.test(r[1])) && tbl.rows.some(r => /Unit/.test(r[1])));
+  for (const h of ["The V-model", "Variations", "When it fits", "Common anti-patterns", "Sources", "Scholarly references", "Glossary"]) assert.ok(vh.includes(h), "V-Model: " + h);
+  assert.ok(T["v-model"].sections.some(s => s.t === "vmodel-lab"));
+  assert.ok(!vh.some(h => /^(Roles|Phases and matching test levels|How a project moves through the V|Principles|Key artefacts)$/.test(h)), "absorbed into the tool");
   const wh = T.waterfall.sections.map(s => s.h).filter(Boolean);
   for (const h of ["Why it exists", "How to apply it", "Principles and characteristics", "Frameworks and practices that apply it", "Dos and don’ts", "Sources"]) assert.ok(wh.includes(h), "Waterfall: " + h);
   assert.ok(!wh.includes("Roles") && !wh.includes("Key artefacts"), "roles and artefacts moved to the V-Model");
-  assert.ok(T["v-model"].sections.find(s => s.h === "Roles").i.length >= 8);
   assert.ok(T.waterfall.related.includes("v-model") && T["v-model"].related.includes("waterfall"));
   for (const id of ["waterfall", "v-model"]) assert.ok(T[id].sections.find(s => s.h === "Sources").i.every(x => /^https:/.test(x[2]) || x[2] === ""), id + " sources");
   assert.ok(data("COMPARE").some(r => r[1] === "v-model"), "comparison row");
@@ -1280,7 +1279,7 @@ test("Waterfall is a philosophy page and the V-Model is its framework, each on t
   assert.deepEqual(errors, []);
   const zh = await loadApp("v-model", "zh-CN");
   assert.match(zh.d.querySelector("main h1").textContent, /V 模型/);
-  assert.ok(zh.data("TOPICS")["v-model"].sections.some(s => s.h === "阶段与对应的测试层级"));
+  assert.ok(zh.data("TOPICS")["v-model"].sections.some(s => s.t === "vmodel-lab"));
   assert.ok(zh.data("TOPICS").waterfall.sections.some(s => s.h === "为何需要它"));
   assert.deepEqual(zh.errors, []);
 });
@@ -1367,17 +1366,89 @@ test("Scrum page: framework diagram replaces the accountability, event, artifact
     assert.ok(!heads.some(h => /^(Accountabilities|Events and timeboxes|Artefacts and commitments|Pillars and values|职责|事件和时间盒|工件和承诺|支柱和价值观)$/.test(h)), heads.join("|"));
     const box = d.querySelector(".sc");
     assert.equal(box.querySelectorAll(".sc-el").length, 15);
-    assert.equal(box.querySelectorAll(".sc-pv").length, 8);
-    box.querySelector('.sc-el[data-sc="sprint-planning"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
-    assert.match(box.querySelector(".sc-panel h3").textContent, lang ? /冲刺规划/ : /Sprint Planning/);
-    assert.match(box.querySelector(".sc-panel").textContent, lang ? /8 小时/ : /8 hours/);
-    box.querySelector(".sc-rel").click();
-    assert.ok(box.querySelector(".sc-el[aria-pressed='true']"), "related chip selects another element");
-    box.querySelector('[data-scf="event"]').click();
-    assert.equal(box.querySelectorAll(".sc-el.dim").length, 10);
-    box.querySelector('.sc-pv[data-sc="courage"]').click();
-    assert.match(box.querySelector(".sc-panel h3").textContent, lang ? /勇气/ : /Courage/);
+    assert.ok(d.querySelector(".pvm-board"), "pillars and values mind map");
+    assert.equal(d.querySelectorAll(".pvm-p").length, 3); assert.equal(d.querySelectorAll(".pvm-v").length, 5); assert.equal(d.querySelectorAll(".pvm-sup").length, 5);
+    assert.equal(d.querySelectorAll(".pvm *").length > 0 && d.querySelector(".pvm-dot"), null, "no animation dot");
+    d.querySelector('.pvm-n[data-pv="courage"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.match(d.querySelector(".pvm-panel").textContent, lang ? /勇气/ : /Courage/);
+    assert.match(d.querySelector(".pvm-panel").textContent, lang ? /调整/ : /Adaptation/);
+    d.querySelector(".pvm-rel").click();
+    assert.match(d.querySelector(".pvm-panel h3").textContent, lang ? /调整/ : /Adaptation/);
+    assert.ok(d.querySelectorAll(".pvm-n.dim").length >= 3, "unrelated concepts are dimmed");
     assert.ok(T.sections.find(s => s.t === "links").i.some(r => /scrum\.org\/resources\/what-is-scrum/.test(r[2])));
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("V-Model page: the V diagram absorbs roles, levels, steps, principles and artefacts", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, errors } = await loadApp("#v-model", lang);
+    const box = d.querySelector(".vm");
+    assert.equal(box.querySelectorAll(".vm-el").length, 13); // nine boxes, one validation bridge, three verification bridges
+    assert.equal(box.querySelectorAll(".vm-pv").length, 6);
+    box.querySelector('.vm-el[data-vm="acceptance-test"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.match(box.querySelector(".vm-panel").textContent, lang ? /确认/ : /validation/i);
+    assert.match(box.querySelector(".vm-panel").textContent, lang ? /验收证书/ : /Acceptance certificate/);
+    box.querySelector(".vm-rel").click();
+    assert.ok(box.querySelector(".vm-el[aria-pressed='true']"));
+    box.querySelector('[data-vm-go]').click();
+    assert.match(box.querySelector(".vm-panel h3").textContent, lang ? /需求/ : /Requirements/);
+    for (let i = 0; i < 8; i++) box.querySelector("[data-vm-move='1']").click();
+    assert.match(box.querySelector(".vm-panel h3").textContent, lang ? /验收/ : /Acceptance testing/);
+    box.querySelector('[data-vmf="right"]').click();
+    assert.ok(box.querySelectorAll(".vm-el.dim").length > 0);
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("Scrum diagram: backlog items travel from the Product Backlog (animation runs without errors)", async () => {
+  const { w, d, errors } = await loadApp("");
+  w.Element.prototype.getTotalLength = function () { return 600; };
+  w.Element.prototype.getPointAtLength = function (l) { return { x: l, y: 440 }; };
+  await go(w, "#scrum");
+  await new Promise(r => setTimeout(r, 700));
+  assert.ok(d.querySelectorAll(".sc-items-back .sc-it").length >= 1, "an item is travelling");
+  assert.ok(d.querySelectorAll('[data-sc="product-backlog"] .sc-bar.gone').length >= 1, "the item left the Product Backlog");
+  assert.equal(d.querySelectorAll('[data-sc="sprint-backlog"] .sc-bar:not(.gone)').length, 0, "Sprint Backlog starts empty");
+  w.close();
+  assert.deepEqual(errors, []);
+});
+
+test("Scrum diagram: selecting a role highlights what it is responsible for", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, errors } = await loadApp("#scrum", lang);
+    d.querySelector('.sc-el[data-sc="product-owner"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.ok(d.querySelector('.sc-el[data-sc="product-backlog"].resp'), "main responsibility highlighted");
+    assert.ok(d.querySelector('.sc-el[data-sc="sprint-planning"].part'), "involvement highlighted");
+    assert.ok(d.querySelector('.sc-el[data-sc="increment"].dim'), "unrelated elements dimmed");
+    assert.ok(d.querySelectorAll(".sc-panel .sc-rel").length >= 4);
+    d.querySelector("[data-sc-clear]").click();
+    assert.equal(d.querySelectorAll(".sc-el.resp, .sc-el.part").length, 0);
+    assert.deepEqual(errors, []);
+    w.close();
+  }
+});
+
+test("Kanban page: software-life-cycle board replaces the practice, metric and class-of-service lists", async () => {
+  for (const lang of ["", "zh-CN"]) {
+    const { w, d, data, errors } = await loadApp("#kanban", lang);
+    const T = data("TOPICS").kanban, heads = T.sections.map(s => s.h || "");
+    assert.ok(T.sections.some(s => s.t === "kanban-lab"));
+    assert.ok(!heads.some(h => /^(Kanban practices|Flow metrics|Classes of service|看板实践|流动度量指标|服务类别)$/.test(h)), heads.join("|"));
+    const box = d.querySelector(".kb");
+    assert.equal(box.querySelectorAll(".kb-colg").length, 6);
+    assert.ok(box.querySelectorAll(".kb-card").length >= 6, "cards are on the board");
+    assert.ok(box.querySelectorAll('[data-kb="wip"]').length >= 4, "WIP limits are clickable");
+    box.querySelector('[data-kb="wip"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    assert.match(box.querySelector(".kb-panel h3").textContent, lang ? /WIP/ : /WIP limit/);
+    assert.ok(box.querySelector(".kb-panel .kb-cols"), "description and example");
+    box.querySelector(".kb-rel").click();
+    assert.ok(box.querySelector(".kb-panel h3").textContent.length > 0);
+    box.querySelector('[data-kbf="flow"]').click();
+    assert.ok(box.querySelectorAll(".kb-el.dim").length >= 5, "other practices are dimmed");
+    box.querySelector("[data-kb-pause]").click();
     assert.deepEqual(errors, []);
     w.close();
   }

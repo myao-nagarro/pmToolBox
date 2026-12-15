@@ -84,8 +84,8 @@ const PV = {
     [ph("Skipping levels under schedule pressure", "进度紧张时跳过层级"), ph("Cutting unit or integration testing pushes defects up to acceptance, where they cost more.", "削减单元或集成测试，会把缺陷推到验收阶段，那里的代价更高。")],
     [ph("No traceability", "没有可追溯性"), ph("Nobody can show which requirement a test covers, or which tests a change affects.", "没有人能说明某项测试覆盖了哪项需求，或某项变更影响了哪些测试。")],
     [ph("Left-arm documents nobody reviews", "无人评审的左臂文档"), ph("Tests built on an unreviewed specification may check the wrong thing.", "基于未经评审的规格说明所设计的测试，可能检查的是错误的东西。")]] },
-  note: ph("The pairing of phases with test levels is the commonly taught description of the V-model, for example in the ISTQB glossary and in systems engineering guides such as NASA’s. The number and names of the levels vary between sources. The roles and key artefacts on this page moved here from the Waterfall page. The anti-patterns are this toolbox’s own judgement.",
-    "把阶段与测试层级配对，是 V 模型的常见教学描述，例如 ISTQB 术语表和 NASA 等系统工程指南中都是如此。不同来源中层级的数量和名称有所不同。本页的角色和主要工件是从瀑布页面移过来的。反模式是本工具箱自己的判断。"),
+  note: ph("The pairing of phases with test levels is the commonly taught description of the V-model, for example in the ISTQB glossary and in systems engineering guides such as NASA’s. The number and names of the levels vary between sources. The roles, key artefacts and principles are in the diagram above and came from the Waterfall page. The anti-patterns are this toolbox’s own judgement.",
+    "把阶段与测试层级配对，是 V 模型的常见教学描述，例如 ISTQB 术语表和 NASA 等系统工程指南中都是如此。不同来源中层级的数量和名称有所不同。本页的角色、主要工件和原则都在上方的图中，最初来自瀑布页面。反模式是本工具箱自己的判断。"),
   sources: [
     [ph("NASA Systems Engineering Handbook", "NASA 系统工程手册"), ph("NASA’s guide to the systems engineering life cycle, which shows development decomposed on one side and verification and validation on the other.", "NASA 关于系统工程生命周期的指南，其中一侧是逐级分解的开发，另一侧是验证与确认。"), "https://www.nasa.gov/reference/systems-engineering-handbook/"],
     [ph("V-model (ISTQB Glossary)", "V 模型（ISTQB 术语表）"), ph("The testing community’s definition of the V-model and its test levels.", "测试界对 V 模型及其测试层级的定义。"), "https://glossary.istqb.org/en_US/term/v-model"]],
@@ -139,7 +139,7 @@ function applyVModel(T, CMP, lang) {
   w.group = "philosophy";
   /* V-Model: the framework */
   T["v-model"] = { group: "frameworks", title: R(PV.title), tagline: R(PV.tagline), sections: [
-    { t: "p", x: R(PV.intro) }, roles, { t: "table", h: R(PV.levels.h), head: R(PV.levels.head), rows: R(PV.levels.rows) }, list(PV.steps, "steps"), list(PV.pillars), artefacts, list(PV.variants), list(PV.fits), list(PV.anti),
+    { t: "p", x: R(PV.intro) }, { t: "vmodel-lab", h: lang ? "V 模型" : "The V-model" }, list(PV.variants), list(PV.fits), list(PV.anti),
     { t: "note", h: lang ? "来源质量" : "Source quality", x: R(PV.note) }, links(["Sources", "来源"], PV.sources), links(["Scholarly references", "学术参考文献"], PV.refs)],
     related: ["waterfall", "pmbok", "prince2", "raci", "pmo-governance", "agile"] };
   w.related = [...new Set(["v-model", "agile", "lean", ...(w.related || [])])].filter(r => r !== "risk");

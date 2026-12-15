@@ -142,38 +142,21 @@ const PH_MA = {
   tagline: ph("Four guiding principles for getting awesome results: make people awesome, make safety a prerequisite, experiment and learn rapidly, and deliver value continuously.", "四条获得出色成果的指导原则：让人们变得出色、把安全作为前提、快速实验与学习、持续交付价值。"),
   intro: ph("Modern Agile is a community built around four guiding principles. Its website calls it principle driven and framework free, and quotes Joshua Kerievsky, CEO of Industrial Logic, describing it as a community of people interested in uncovering better ways of getting awesome results. It builds on agile and lean ideas and does not replace a method: you apply the principles inside whatever way of working you use.",
     "现代敏捷是围绕四条指导原则形成的社群。它的网站称自己“以原则驱动、不依赖框架”，并引用 Industrial Logic 公司首席执行官 Joshua Kerievsky 的话，称其为一个由希望探索更好方法、以获得出色成果的人组成的社群。它建立在敏捷和精益思想之上，并不取代任何方法：你可以在自己所用的工作方式中运用这些原则。"),
-  principles: { h: ph("The four principles", "四条原则"), i: [
-    [ph("Make People Awesome", "让人们变得出色"), ph("Ask how to make everyone in your ecosystem awesome: those who use, make, buy, sell or fund what you create.", "思考如何让生态中的每个人都变得出色：使用、制作、购买、销售或资助你所创造事物的人。")],
-    [ph("Make Safety a Prerequisite", "把安全作为前提"), ph("Establish safety before hazardous work, and protect people’s time, information, reputation, money, health and relationships.", "在从事有风险的工作之前先建立安全，并保护人们的时间、信息、声誉、金钱、健康和人际关系。")],
-    [ph("Experiment & Learn Rapidly", "快速实验与学习"), ph("Experiment often, and make experiments safe to fail so that people are not afraid to run more of them.", "频繁实验，并让实验“失败也安全”，这样人们才不怕做更多实验。")],
-    [ph("Deliver Value Continuously", "持续交付价值"), ph("Divide larger amounts of value into smaller pieces that can be delivered safely now rather than later.", "把较大的价值拆成较小的部分，在安全的前提下现在就交付，而不是以后。")]] },
   why: { h: ph("Why it exists", "为何需要它"), i: [
     [ph("Simpler, sturdier ways to be agile", "更简单、更稳健的敏捷方式"), ph("The site says that over the past decade innovative companies, thought leaders and lean and agile pioneers found simpler, more streamlined ways to be agile, and that these share a focus on exceptional outcomes and an outstanding culture.", "网站称，过去十年里，创新型公司、思想领袖以及精益和敏捷的先行者找到了更简单、更精简的敏捷方式，这些方式都注重出色的成果和优秀的文化。")],
-    [ph("A short list that is easy to remember", "一份易记的简短清单"), ph("Four principles are easier to keep in mind during daily work than a long list of practices, and they can be used with any framework.", "与一长串实践相比，四条原则更容易在日常工作中记住，并且可以与任何框架搭配使用。")],
-    [ph("Safety and learning come first", "安全与学习优先"), ph("The site argues that you cannot make people awesome or make safety a prerequisite if you are not learning, so learning ties the other principles together.", "网站认为，如果不学习，就无法让人变得出色，也无法把安全作为前提，因此学习把其他原则联系在了一起。")],
-    [ph("A claim to treat with care", "需要谨慎看待的说法"), ph("The site says the principles are backed by well-known organizations such as Google, Amazon, Airbnb and Etsy. It gives no study or data for this, so treat it as the community’s own claim.", "网站称这些原则得到谷歌、亚马逊、Airbnb 和 Etsy 等知名组织的支持，但未提供相关研究或数据，因此应视为该社群自己的说法。")]] },
-  how: { h: ph("How to apply it", "如何落实"), i: [
-    [ph("Pick one principle as this week’s focus", "选一条原则作为本周重点"), ph("The site offers a spinner that picks a principle at random for training classes or a daily focus; the wheel above does the same.", "网站提供一个转盘，可为培训课程或每日重点随机选出一条原则；上面的轮盘也能做到这一点。")],
-    [ph("Turn it into a question", "把它变成一个问题"), ph("For example: “How could valuable work be delivered faster?” Ask it in planning and again in the review.", "例如：“如何能更快地交付有价值的工作？”在计划时问一次，在回顾时再问一次。")],
-    [ph("Run one small experiment that is safe to fail", "做一个小而“失败也安全”的实验"), ph("Choose a change you can undo, try it for a short time and look at what happened.", "选择一项可以撤销的改变，试行一小段时间，并观察结果。")],
-    [ph("Check safety before the risky step", "在冒险的一步之前先确认安全"), ph("Ask what could go wrong for people, and put the protection in place first.", "先问问人们可能遇到什么问题，再提前做好保护措施。")],
-    [ph("Use it with the framework you already have", "与现有框架搭配使用"), ph("Use the principles to judge your Scrum, Kanban or SAFe practices: do they make people awesome, keep them safe, teach you quickly and deliver value?", "用这些原则来检验你的 Scrum、看板或 SAFe 实践：它们是否让人变得出色、保障安全、让你快速学习并交付价值？")]] },
+    [ph("A short list that is easy to remember", "一份易记的简短清单"), ph("Four principles are easier to keep in mind during daily work than a long list of practices, and they can be used with any framework.", "与一长串实践相比，四条原则更容易在日常工作中记住，并且可以与任何框架搭配使用。")]] },
   vs: { h: ph("Modern Agile and the Agile Manifesto", "现代敏捷与《敏捷宣言》"), i: [
     [ph("Size", "规模"), ph("The Manifesto has four values and twelve principles; Modern Agile has four principles.", "《宣言》有四项价值观和十二条原则；现代敏捷有四条原则。")],
     [ph("Emphasis", "侧重点"), ph("The Manifesto stresses individuals and interactions, working software, customer collaboration and responding to change; Modern Agile stresses people, safety, experiments and continuous delivery.", "《宣言》强调个体和互动、可工作的软件、客户合作和响应变化；现代敏捷强调人、安全、实验和持续交付。")],
     [ph("What they are", "它们是什么"), ph("Both are philosophies rather than methods. Neither names meetings or roles.", "二者都是理念而不是方法，都不规定会议或角色。")],
     [ph("Note", "说明"), ph("This comparison is the toolbox’s own reading; the Modern Agile site does not compare itself with the Manifesto.", "此比较是本工具箱自己的解读；现代敏捷网站并未拿自己与《宣言》作比较。")]] },
   dos: [
-    [ph("Ask the question for each principle", "对每条原则都提出相应问题"), ph("A principle only changes behavior when it becomes a question you ask in real decisions.", "只有把原则变成在实际决策中提出的问题，它才会改变行为。")],
-    [ph("Make experiments safe to fail", "让实验“失败也安全”"), ph("Keep them small, time-boxed and reversible.", "让实验保持小规模、有时间限制且可撤销。")],
-    [ph("Look beyond your team", "眼光超出自己的团队"), ph("The people to make awesome include those who use, make, buy, sell and fund the work.", "要让其变得出色的人，包括使用、制作、购买、销售和资助这项工作的人。")],
-    [ph("Slice work so some of it can ship now", "把工作切开，让一部分现在就能交付"), ph("Value delivered later helps nobody today.", "晚些交付的价值，今天对谁都没有帮助。")]],
+    [ph("Use the principles to judge the practices you already have", "用这些原则来检验你已有的实践"), ph("Ask of your Scrum, Kanban or SAFe practices whether they make people awesome, keep them safe, teach you quickly and deliver value.", "对你的 Scrum、看板或 SAFe 实践，问问它们是否让人变得出色、保障安全、让你快速学习并交付价值。")],
+    [ph("Test the approach in your own setting", "在自己的环境中检验这种方法"), ph("Treat the community’s claims as a starting point and look at what actually happens for your people.", "把社群的说法当作起点，再看看对你自己的团队究竟会发生什么。")]],
   donts: [
     [ph("Do not treat it as a framework or a certification", "不要把它当作框架或认证"), ph("The site describes it as framework free; it does not tell you which roles or events to have.", "网站称其“不依赖框架”；它不会告诉你该设哪些角色或事件。")],
-    [ph("Do not put safety off until later", "不要把安全推迟到以后"), ph("The principle says to establish safety before hazardous work, not after something goes wrong.", "这条原则要求在从事有风险的工作之前先建立安全，而不是在出问题之后。")],
-    [ph("Do not run experiments you cannot undo", "不要做无法撤销的实验"), ph("An experiment that is not safe to fail is a gamble.", "失败后无法承受的实验就是赌博。")],
-    [ph("Do not read the slogans as proof", "不要把口号当作证据"), ph("The site’s statements about famous organizations are not evidence that the approach works for you; test it in your own setting.", "网站关于知名组织的说法并不能证明这种方法对你有效；请在自己的环境中检验。")]],
-  note: ph("The principles are paraphrased from the Modern Agile home page (modernagile.org), the only page of the site read for this entry. The page does not say who started the community or when, and gives no studies or data for its claims. No scholarly study of Modern Agile was found or read for this page, so none is cited. The how, the questions, the examples and the comparison with the Manifesto are written for this toolbox.", "这些原则转述自现代敏捷网站的首页（modernagile.org），这也是为本条目阅读过的该网站唯一页面。该页面没有说明社群由谁在何时发起，也没有为其说法提供研究或数据。本页面未找到或阅读任何关于现代敏捷的学术研究，因此不作引用。关于“如何落实”、提问、示例以及与《宣言》的比较，均为本工具箱自行编写。"),
+    [ph("Do not read the slogans as proof", "不要把口号当作证据"), ph("The site’s statements about famous organizations are not evidence that the approach works for you.", "网站关于知名组织的说法并不能证明这种方法对你有效。")]],
+  note: ph("The principles are paraphrased from the Modern Agile home page (modernagile.org), the only page of the site read for this entry. The page does not say who started the community or when, and gives no studies or data for its claims. No scholarly study of Modern Agile was found or read for this page, so none is cited. The questions, the examples, the dos and don’ts and the comparison with the Manifesto are written for this toolbox.", "这些原则转述自现代敏捷网站的首页（modernagile.org），这也是为本条目阅读过的该网站唯一页面。该页面没有说明社群由谁在何时发起，也没有为其说法提供研究或数据。本页面未找到或阅读任何关于现代敏捷的学术研究，因此不作引用。关于提问、示例、应做与不应做以及与《宣言》的比较，均为本工具箱自行编写。"),
   sources: [
     [ph("Modern Agile", "现代敏捷（Modern Agile）"), ph("The community’s home page: the four principles and the spinner wheel.", "该社群的首页：四条原则和转盘。"), "https://modernagile.org/"],
     [ph("Manifesto for Agile Software Development", "敏捷软件开发宣言"), ph("The values that Modern Agile builds on, for comparison.", "现代敏捷所建立的基础，供对照参考。"), "https://agilemanifesto.org/"],
@@ -193,17 +176,18 @@ function applyPhilosophy(T, lang) {
   const body = P => [
     { t: "p", x: R(P.intro) }];
   T.agile = { group: "philosophy", title: R(PH_AGILE.title), tagline: R(PH_AGILE.tagline), sections: [
-    ...body(PH_AGILE), values, { t: "agile-lab", h: lang ? "试一试：敏捷循环" : "Try it: the agile cycle" }, list(PH_AGILE.principles), list(PH_AGILE.why), list(PH_AGILE.how, "steps"), list(PH_AGILE.frameworks), mkDD(PH_AGILE.dos, PH_AGILE.donts),
+    ...body(PH_AGILE), values, { t: "agile-lab", h: lang ? "敏捷循环" : "The agile cycle" }, list(PH_AGILE.principles), list(PH_AGILE.why), list(PH_AGILE.how, "steps"), list(PH_AGILE.frameworks), mkDD(PH_AGILE.dos, PH_AGILE.donts),
     { t: "note", h: lang ? "来源质量" : "Source quality", x: R(PH_AGILE.note) }, links(["Sources", "来源"], PH_AGILE.sources), links(["Scholarly references", "学术参考文献"], PH_AGILE.refs)], related: PH_AGILE.related.slice() };
   T.lean = { group: "philosophy", title: R(PH_LEAN.title), tagline: R(PH_LEAN.tagline), sections: [
-    ...body(PH_LEAN), { t: "lean-lab", h: lang ? "试一试：精益五项原则" : "Try it: the five Lean principles" }, list(PH_LEAN.pillars), principles[1], list(PH_LEAN.why), list(PH_LEAN.frameworks), mkDD(PH_LEAN.dos, PH_LEAN.donts),
+    ...body(PH_LEAN), { t: "lean-lab", h: lang ? "精益五项原则" : "The five Lean principles" }, list(PH_LEAN.pillars), principles[1], list(PH_LEAN.why), list(PH_LEAN.frameworks), mkDD(PH_LEAN.dos, PH_LEAN.donts),
     { t: "note", h: lang ? "来源质量" : "Source quality", x: R(PH_LEAN.note) }, links(["Sources", "来源"], PH_LEAN.sources), links(["Scholarly references", "学术参考文献"], PH_LEAN.refs)], related: PH_LEAN.related.slice() };
   T["modern-agile"] = { group: "philosophy", title: R(PH_MA.title), tagline: R(PH_MA.tagline), sections: [
-    ...body(PH_MA), list(PH_MA.principles), { t: "ma-lab", h: lang ? "试一试：现代敏捷轮盘" : "Try it: the Modern Agile wheel" }, list(PH_MA.why), list(PH_MA.how, "steps"), list(PH_MA.vs), mkDD(PH_MA.dos, PH_MA.donts),
+    ...body(PH_MA), { t: "ma-lab", h: lang ? "四条原则" : "The four principles" }, list(PH_MA.why), list(PH_MA.vs), mkDD(PH_MA.dos, PH_MA.donts),
     { t: "note", h: lang ? "来源质量" : "Source quality", x: R(PH_MA.note) }, links(["Sources", "来源"], PH_MA.sources)], related: PH_MA.related.slice() };
   /* Scrum and Kanban keep only their own framework */
   sc.title = R(PH_SCRUM.title); sc.sections[0].x = R(PH_SCRUM.intro); sc.sections.push(links(["Sources", "来源"], PH_SCRUM.sources)); sc.related = [...new Set([...PH_SCRUM.related, ...(sc.related || [])])].filter(r => r !== "dependencies");
-  sc.sections.splice(1, 4, { t: "scrum-lab", h: lang ? "试一试：Scrum 框架" : "Try it: the Scrum framework" }); /* accountabilities, events, artifacts, pillars and values now live in the tool */
+  sc.sections.splice(1, 4, { t: "scrum-lab", h: lang ? "Scrum 框架" : "The Scrum framework" }); /* accountabilities, events, artifacts, pillars and values now live in the tool */
+  kb.sections.splice(1, 3, { t: "kanban-lab", h: lang ? "软件开发中的看板" : "Kanban in the software life cycle" }); /* practices, flow metrics and classes of service now live in the tool */
   kb.title = R(PH_KANBAN.title); kb.sections[0].x = R(PH_KANBAN.intro); kb.sections.push(links(["Sources", "来源"], PH_KANBAN.sources), links(["Scholarly references", "学术参考文献"], PH_KANBAN.refs)); kb.related = [...new Set([...PH_KANBAN.related, ...(kb.related || [])])].filter(r => r !== "dependencies");
   ["safe", "waterfall", "pmbok"].forEach(id => { if (T[id] && T[id].related) ["agile", "lean"].forEach(r => { if (!T[id].related.includes(r) && (id !== "pmbok" || r === "agile")) T[id].related.push(r); }); });
 }

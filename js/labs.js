@@ -20,43 +20,37 @@ const PIL_DOTS = [
 const piQuad = (p, i) => (p > 5 ? "H" : "L") + (i > 5 ? "H" : "L");
 function piLabHTML(s) {
   const quad = k => QUADS.find(q => q.k === k);
-  const dot = (d, n) => `<button type="button" class="pil-dot ${d[3] === "Supporter" ? "sup" : d[3] === "Resistor" ? "res" : ""}" data-pil-dot="${n}" style="left:${d[2] * 10}%;bottom:${d[1] * 10}%" aria-pressed="false"><span>${esc(d[0][LANG === "zh" ? 1 : 0])}</span></button>`;
-  const slider = (k, name, v) => `<label class="pil-sl">${esc(name)} <output>${v}</output><input type="range" min="0" max="10" step="1" value="${v}" data-pil-sl="${k}" aria-label="${esc(name)}"></label>`;
+  const slider = (k, name) => `<label class="pil-sl">${esc(name)} <output></output><input type="range" min="0" max="10" step="1" data-pil-sl="${k}" aria-label="${esc(name)}"></label>`;
   return `<section class="block"><h2>${esc(s.h)}</h2><div data-lab-page="power-interest"><p class="sec-sub">${L("pil.hint")}</p>
   <div class="pil">
     <div class="pil-plot" role="group" aria-label="${tr("Power–interest matrix")}">
-      ${["HL", "HH", "LL", "LH"].map(k => `<button type="button" class="pil-q pil-q-${k}" data-pil-q="${k}" aria-pressed="false"><b>${esc(quad(k).name)}</b></button>`).join("")}
-      ${PIL_DOTS.map(dot).join("")}
-      <span class="pil-you" style="left:50%;bottom:50%" aria-hidden="true">${esc(L("pil.you"))}</span>
+      ${["HL", "HH", "LL", "LH"].map(k => `<button type="button" class="pil-q pil-q-${k}" data-pil-q="${k}" aria-pressed="false"><b>${esc(quad(k).name)}</b></button>`).join("")}<span id="pil-dots"></span>
       <span class="pil-ax pil-ay">${tr("Power: low to high")}</span><span class="pil-ax pil-ax2">${tr("Interest: low to high")}</span>
     </div>
     <div class="pil-side">
-      <div class="pil-sliders"><b>${esc(L("pil.you"))}</b>${slider("p", L("pil.power"), 5)}${slider("i", L("pil.interest"), 5)}</div>
+      <div class="pil-sliders"><b class="ii-sel"></b>${slider("p", L("pil.power"))}${slider("i", L("pil.interest"))}
+        <button type="button" class="btn-t sl-reset" data-pil-reset>${esc(SL("ii.reset"))}</button></div>
       <div class="pil-panel" aria-live="polite"></div>
     </div>
   </div></div></section>`;
 }
-function piLabShow(box, sel) {
-  const panel = box.querySelector(".pil-panel");
-  const quad = k => QUADS.find(q => q.k === k);
-  let k, head, extra = "";
-  if (sel && sel[0] === "d") {
-    const d = PIL_DOTS[+sel.slice(1)];
-    k = piQuad(d[1], d[2]);
-    head = `${esc(d[0][LANG === "zh" ? 1 : 0])}`;
-    extra = `<p class="pil-meta">${esc(L("pil.power"))}: ${d[1]} · ${esc(L("pil.interest"))}: ${d[2]} · ${esc(L("pil.attitude"))}: ${esc({ Supporter: ["Supporter", "支持者"], Neutral: ["Neutral", "中立者"], Resistor: ["Resistor", "反对者"] }[d[3]][LANG === "zh" ? 1 : 0])}</p>`;
-  } else if (sel && sel[0] === "q") { k = sel.slice(1); head = ""; }
-  else {
-    const p = +box.querySelector('[data-pil-sl="p"]').value, i = +box.querySelector('[data-pil-sl="i"]').value;
-    k = piQuad(p, i); head = esc(L("pil.you"));
-    extra = `<p class="pil-meta">${esc(L("pil.power"))}: ${p} · ${esc(L("pil.interest"))}: ${i}</p>`;
-  }
-  panel.innerHTML = `${head ? `<h3>${head}</h3>` : ""}${extra}<p class="pil-quad"><b>${esc(quad(k).name)}</b>: ${esc(quad(k).desc)}</p><p><b>${esc(L("pil.eng"))}</b><br>${esc(L("pil." + k))}</p>`;
-  box.querySelectorAll(".pil-q").forEach(b => { const on = sel === "q" + b.dataset.pilQ; b.setAttribute("aria-pressed", String(on)); });
-  box.querySelectorAll(".pil-q").forEach(b => b.classList.toggle("on", b.dataset.pilQ === k));
-  box.querySelectorAll(".pil-dot").forEach(b => b.setAttribute("aria-pressed", String(sel === "d" + b.dataset.pilDot)));
+const attName = a => ({ Supporter: ["Supporter", "支持者"], Neutral: ["Neutral", "中立者"], Resistor: ["Resistor", "反对者"] }[a][LANG === "zh" ? 1 : 0]);
+function piLabShow(box) {
+  const S = box.__p, panel = box.querySelector(".pil-panel"), quad = k => QUADS.find(q => q.k === k), d = S.dots[S.sel];
+  const k = S.q || piQuad(d.p, d.i), nm = esc(d.n[LANG === "zh" ? 1 : 0]);
+  box.querySelector("#pil-dots").outerHTML = `<span id="pil-dots">${S.dots.map((x, n) => `<button type="button" class="pil-dot${x.att === "Supporter" ? " sup" : x.att === "Resistor" ? " res" : ""}${n === S.dots.length - 1 ? " you" : ""}${!S.q && n === S.sel ? " on" : ""}" data-pil-dot="${n}" style="left:${x.i * 10}%;bottom:${x.p * 10}%" aria-pressed="${!S.q && n === S.sel}"><span>${esc(x.n[LANG === "zh" ? 1 : 0])}</span></button>`).join("")}</span>`;
+  box.querySelector(".ii-sel").textContent = d.n[LANG === "zh" ? 1 : 0];
+  [["p", d.p], ["i", d.i]].forEach(([c, v]) => { const el = box.querySelector(`[data-pil-sl="${c}"]`); el.value = v; el.parentNode.querySelector("output").textContent = v; });
+  const moved = !S.q && piQuad(d.p, d.i) !== piQuad(d.p0, d.i0) ? `<p class="pil-meta">${esc(SL("ii.moved", { q: quad(piQuad(d.p0, d.i0)).name }))}</p>` : "";
+  panel.innerHTML = `${S.q ? "" : `<h3>${nm}</h3><p class="pil-meta">${esc(L("pil.power"))}: ${d.p} · ${esc(L("pil.interest"))}: ${d.i}${d.att ? ` · ${esc(L("pil.attitude"))}: ${esc(attName(d.att))}` : ""}</p>`}<p class="pil-quad"><b>${esc(quad(k).name)}</b>: ${esc(quad(k).desc)}</p><p><b>${esc(L("pil.eng"))}</b><br>${esc(L("pil." + k))}</p>${moved}`;
+  box.querySelectorAll(".pil-q").forEach(b => { b.setAttribute("aria-pressed", String(S.q === b.dataset.pilQ)); b.classList.toggle("on", b.dataset.pilQ === k); });
 }
-function piLabInit(box) { piLabShow(box, ""); }
+function piLabInit(box) {
+  const dots = PIL_DOTS.map(d => ({ n: d[0], p: d[1], i: d[2], p0: d[1], i0: d[2], att: d[3] }));
+  dots.push({ n: SLAB["ii.you"], p: 5, i: 5, p0: 5, i0: 5, att: null });
+  box.__p = { dots, sel: dots.length - 1, q: null };
+  piLabShow(box);
+}
 
 /* ----- RACI lab (merged with the letters; switch between RACI and its variants) ----- */
 const RACI_RULES = {
@@ -85,10 +79,10 @@ function raciLabHTML(s) {
 }
 function raciInfo(lab, v) {
   const row = (k, x) => (x ? `<dt>${esc(L(k))}</dt><dd>${esc(x)}</dd>` : "");
-  lab.querySelector(".raci-vinfo").innerHTML = `<h3>${esc(v.name)}</h3>
-    <ul class="raci-letters">${v.letters.map(([k, n, d]) => `<li><b class="rc rc-${/^[A-Z]$/.test(k) ? k : "o"}">${esc(k)}</b><span><strong>${esc(n)}</strong>: ${esc(d)}</span></li>`).join("")}</ul>
-    <dl>${row("raci.rule", v.rule)}${row("raci.changes", v.changes)}${row("raci.useWhen", v.useWhen)}${row("raci.caveat", v.caveat)}</dl>
-    ${v.sources && v.sources.length ? `<p class="raci-src"><b>${esc(L("raci.sources"))}</b> ${v.sources.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${NEWTAB}</a>`).join(" · ")}</p>` : ""}`;
+  const more = row("raci.changes", v.changes) + row("raci.useWhen", v.useWhen) + row("raci.caveat", v.caveat);
+  lab.querySelector(".raci-vinfo").innerHTML = `<ul class="raci-letters">${v.letters.map(([k, n, d]) => `<li><b class="rc rc-${/^[A-Z]$/.test(k) ? k : "o"}">${esc(k)}</b><span><strong>${esc(n)}</strong>: ${esc(d)}</span></li>`).join("")}</ul>
+    ${v.rule ? `<p class="raci-rule"><b>${esc(L("raci.rule"))}</b> ${esc(v.rule)}</p>` : ""}
+    <details class="raci-more"><summary>${esc(L("raci.more"))}</summary><dl>${more}</dl>${v.sources && v.sources.length ? `<p class="raci-src"><b>${esc(L("raci.sources"))}</b> ${v.sources.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${NEWTAB}</a>`).join(" · ")}</p>` : ""}</details>`;
 }
 function raciDraw(box, m, v) {
   const lab = box.querySelector(".raci-lab"); lab.__m = m; lab.__v = v;
@@ -227,6 +221,8 @@ function labsInit(root) {
   if (typeof labs3Init === "function") labs3Init(root);
   if (typeof philoInit === "function") philoInit(root);
   if (typeof scoInit === "function") scoInit(root);
+  if (typeof vmInit === "function") vmInit(root);
+  if (typeof kbInit === "function") kbInit(root);
   root.querySelectorAll(".pil").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; piLabInit(b); } });
   root.querySelectorAll(".raci-lab").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; raciInit(b); } });
   root.querySelectorAll(".rx").forEach(el => { if (!el.__i) { el.__i = 1; rxInit(el); } });
@@ -235,7 +231,11 @@ function labsInit(root) {
 document.addEventListener("click", e => {
   const t = e.target.closest && e.target.closest("button"); if (!t) return;
   const pil = t.closest("[data-lab-page=power-interest]");
-  if (pil && (t.dataset.pilDot != null || t.dataset.pilQ)) { piLabShow(pil, t.dataset.pilDot != null ? "d" + t.dataset.pilDot : "q" + t.dataset.pilQ); return; }
+  if (pil && (t.dataset.pilDot != null || t.dataset.pilQ || t.dataset.pilReset != null)) {
+    const S = pil.__p;
+    if (t.dataset.pilDot != null) { S.sel = +t.dataset.pilDot; S.q = null; } else if (t.dataset.pilReset != null) { S.dots.forEach(d => { d.p = d.p0; d.i = d.i0; }); S.q = null; } else S.q = t.dataset.pilQ;
+    piLabShow(pil); if (t.dataset.pilDot != null) { const b = pil.querySelector(`[data-pil-dot="${S.sel}"]`); if (b && b.focus) b.focus(); } return;
+  }
   if (t.classList.contains("rc") && t.dataset.r != null) {
     const lab = t.closest(".raci-lab"), m = lab.__m, v = lab.__v, r = +t.dataset.r, c = +t.dataset.c;
     const cycle = v.letters.map(l => l[0]).concat([""]), i = cycle.indexOf(m.rows[r][c]);
@@ -268,7 +268,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("input", e => {
   const s = e.target.closest && e.target.closest("[data-pil-sl]");
-  if (s) { s.parentNode.querySelector("output").textContent = s.value; const box = s.closest("[data-lab-page]"); const p = +box.querySelector('[data-pil-sl="p"]').value, i = +box.querySelector('[data-pil-sl="i"]').value; const you = box.querySelector(".pil-you"); you.style.left = i * 10 + "%"; you.style.bottom = p * 10 + "%"; piLabShow(box, ""); }
+  if (s) { const box = s.closest("[data-lab-page]"), S = box.__p; S.dots[S.sel][s.dataset.pilSl] = +s.value; S.q = null; piLabShow(box); const again = box.querySelector(`[data-pil-sl="${s.dataset.pilSl}"]`); if (again && again.focus) again.focus(); }
 });
 document.addEventListener("change", e => {
   const sv = e.target.closest && e.target.closest("[data-raci-sel]");

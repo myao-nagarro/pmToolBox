@@ -5,9 +5,9 @@
    from the page itself, so they always agree with it. */
 const LAB = {
   /* section headings */
-  "pi.h": ["Try it: place stakeholders", "试一试：为干系人定位"],
-  "rapid.h": ["Try it: build and check a RAPID matrix", "试一试：搭建并检查一张 RAPID 矩阵"],
-  "raid.h": ["Try it: start an entry and rate a risk", "试一试：起草一条记录并为风险评级"],
+  "pi.h": ["Place stakeholders", "为干系人定位"],
+  "rapid.h": ["Build and check a RAPID matrix", "搭建并检查一张 RAPID 矩阵"],
+  "raid.h": ["Start an entry and rate a risk", "起草一条记录并为风险评级"],
   /* power–interest */
   "pil.hint": ["Select a stakeholder dot or a quadrant, or move the sliders to place your own stakeholder.", "选择一个干系人圆点或象限，或拖动滑块来为你自己的干系人定位。"],
   "pil.power": ["Power", "权力"], "pil.interest": ["Interest", "关注度"], "pil.you": ["Your stakeholder", "你的干系人"],
@@ -20,7 +20,7 @@ const LAB = {
   /* RACI */
   "raci.hint": ["Pick a variant, then click a cell to cycle through its letters. The checks follow that variant’s rule.", "先选择一个变体，再点击单元格循环切换其字母。检查结果遵循该变体的规则。"],
   
-  "raci.variant": ["Variant", "变体"], "raci.rule": ["Main rule", "主要规则"], "raci.changes": ["What it changes", "与 RACI 的区别"], "raci.useWhen": ["Useful when", "适用场景"], "raci.caveat": ["Caution", "注意"], "raci.sources": ["Sources:", "来源："],
+  "raci.variant": ["Variant", "变体"], "raci.more": ["What it changes, when to use it, sources", "区别、适用场景与来源"], "raci.rule": ["Main rule", "主要规则"], "raci.changes": ["What it changes", "与 RACI 的区别"], "raci.useWhen": ["Useful when", "适用场景"], "raci.caveat": ["Caution", "注意"], "raci.sources": ["Sources:", "来源："],
   "raci.noOne": ["“{r}” has no {l} ({k}); every row needs exactly one.", "“{r}”没有{l}（{k}）；每行都应有且仅有一个。"],
   "raci.manyOne": ["“{r}” has {n} × {l} ({k}); keep exactly one.", "“{r}”有 {n} 个{l}（{k}）；应只保留一个。"],
   "raci.noMin": ["“{r}” has no {l} ({k}): nobody will do the work.", "“{r}”没有{l}（{k}）：没有人会做这项工作。"],

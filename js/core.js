@@ -126,6 +126,8 @@ function sec(s){
     case "ma-lab": return maHTML(s);
     case "lean-lab": return leanHTML(s);
     case "scrum-lab": return scHTML(s);
+    case "kanban-lab": return kbHTML(s);
+    case "vmodel-lab": return vmHTML(s);
     case "reg-lab": return regHTML(s);
     case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
     case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;

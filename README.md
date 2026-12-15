@@ -59,7 +59,9 @@ js/labs-stakeholder.js     Labs for the Influence–impact matrix (placement) an
 js/skilltree.js            Learn page: pick a role (class), then follow its build tree of topics (three panels joined by prerequisite lines; later topics stay hidden until unlocked); no skill points; progress in localStorage
 js/data/philosophy.js      The Philosophy category: Agile and Lean pages; moves the philosophy parts out of Scrum and Kanban, which keep only their framework (applied to both languages)
 js/labs-philosophy.js    Interactive tools for the Philosophy pages: the agile cycle (Agile), the five Lean principles ring (Lean) and the Modern Agile wheel (Modern Agile); steps are numbered and colour-coded on the wheel
-js/labs-scrum.js         Scrum page: the Scrum framework as a clickable diagram (15 elements, pillars and values, filters, walk-through of a Sprint); the page’s former accountability, event, artifact and values lists live in it
+js/labs-scrum.js         Scrum page: the Scrum framework as a clickable diagram (15 elements, role highlight, filters, walk-through of a Sprint, animated backlog items) and the pillars and values map; the page’s former lists live in it
+js/labs-vmodel.js        V-Model page: the V diagram with definitions, filters, a walk down and up the V; absorbs the page’s former role, level, step and artefact lists
+js/labs-kanban.js        Kanban page: a software team’s board as a live simulation (WIP limits, pull slots, expedite and blocked items, flow measures, cumulative flow) with clickable elements; absorbs the practice, metric and class-of-service lists
 js/data/vmodel.js        V-Model page (Frameworks), Waterfall rebuilt as a Philosophy page, V-Model column in the role map and comparison, glossary terms
 js/data/timeline.js      Origin year and (author, year) citation per Philosophy, Framework and Methods and Tools page, plus supporting sources
 js/timeline.js           Timeline page: vertical, colour-coded timeline whose marks link to the pages; the title citation opens it at that page’s mark
