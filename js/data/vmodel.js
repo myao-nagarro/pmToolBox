@@ -1,8 +1,8 @@
 "use strict";
 /* ---------- Waterfall as a philosophy, and the V-Model framework ----------
    The Waterfall page moves to the Philosophy category and is rebuilt on the Agile page's pattern (what, why, how, dos and don'ts,
-   frameworks that apply it, sources). Its roles and artefacts move to the new V-Model page in Frameworks, which follows the Scrum page's
-   pattern (roles, the structure, artefacts, principles, anti-patterns, sources). Applied to English data at load and to Chinese in i18n-apply.js.
+   frameworks that apply it, sources). Its roles and artifacts move to the new V-Model page in Frameworks, which follows the Scrum page's
+   pattern (roles, the structure, artifacts, principles, anti-patterns, sources). Applied to English data at load and to Chinese in i18n-apply.js.
    Texts are pairs [English, Chinese] (class PhPair from philosophy.js). Explanations are this toolbox's own summary of the commonly taught
    description; the sources were chosen as primary or well known, and their links or DOIs were checked to resolve. */
 const PW = {
@@ -84,7 +84,7 @@ const PV = {
     [ph("Skipping levels under schedule pressure", "进度紧张时跳过层级"), ph("Cutting unit or integration testing pushes defects up to acceptance, where they cost more.", "削减单元或集成测试，会把缺陷推到验收阶段，那里的代价更高。")],
     [ph("No traceability", "没有可追溯性"), ph("Nobody can show which requirement a test covers, or which tests a change affects.", "没有人能说明某项测试覆盖了哪项需求，或某项变更影响了哪些测试。")],
     [ph("Left-arm documents nobody reviews", "无人评审的左臂文档"), ph("Tests built on an unreviewed specification may check the wrong thing.", "基于未经评审的规格说明所设计的测试，可能检查的是错误的东西。")]] },
-  note: ph("The pairing of phases with test levels is the commonly taught description of the V-model, for example in the ISTQB glossary and in systems engineering guides such as NASA’s. The number and names of the levels vary between sources. The roles, key artefacts and principles are in the diagram above and came from the Waterfall page. The anti-patterns are this toolbox’s own judgement.",
+  note: ph("The pairing of phases with test levels is the commonly taught description of the V-model, for example in the ISTQB glossary and in systems engineering guides such as NASA’s. The number and names of the levels vary between sources. The roles, key artifacts and principles are in the diagram above and came from the Waterfall page. The anti-patterns are this toolbox’s own judgment.",
     "把阶段与测试层级配对，是 V 模型的常见教学描述，例如 ISTQB 术语表和 NASA 等系统工程指南中都是如此。不同来源中层级的数量和名称有所不同。本页的角色、主要工件和原则都在上方的图中，最初来自瀑布页面。反模式是本工具箱自己的判断。"),
   sources: [
     [ph("NASA Systems Engineering Handbook", "NASA 系统工程手册"), ph("NASA’s guide to the systems engineering life cycle, which shows development decomposed on one side and verification and validation on the other.", "NASA 关于系统工程生命周期的指南，其中一侧是逐级分解的开发，另一侧是验证与确认。"), "https://www.nasa.gov/reference/systems-engineering-handbook/"],
@@ -128,7 +128,7 @@ function applyVModel(T, CMP, lang) {
   rm.cols[0] = R(PV_ROLEMAP.label); rm.links[0] = "v-model";
   rm.rows.forEach((r, i) => { r[2] = R(PV_ROLEMAP.rows[i]); });
   T["role-map"].related = T["role-map"].related.map(x => x === "waterfall" ? "v-model" : x);
-  const [intro, phases, principles, roles, artefacts, compare, variants, raid, limits, fits, misread, sources] = w.sections;
+  const [intro, phases, principles, roles, artifacts, compare, variants, raid, limits, fits, misread, sources] = w.sections;
   const dd = (dos, donts) => ({ t: "dd", h: lang ? "应做与不应做" : "Dos and don’ts", dos: R(dos), donts: R(donts) });
   const list = (s, kind) => ({ t: kind || "list", h: R(s.h), i: R(s.i) });
   /* Waterfall: the philosophy */

@@ -1,11 +1,11 @@
 /* Service worker: cache the app shell so PM Toolbox works offline.
    Bump CACHE when files change so clients pick up the new version. */
-const CACHE = "pm-toolbox-v111";
+const CACHE = "pm-toolbox-v133";
 const FILES = [
   "./", "./index.html", "./css/styles.css", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./js/version.js", "./js/data/topics.js", "./js/data/glossary.js", "./js/data/glossary-examples.js",
-  "./js/data/glossary-concepts.js", "./js/data/compare.js", "./js/data/practices.js", "./js/data/logos.js", "./js/data/raci-rapid.js", "./js/data/waterfall.js", "./js/data/raid-log.js", "./js/data/power-interest.js", "./js/data/salience.js", "./js/data/pm-tools-3.js", "./js/data/stakeholder-labs.js", "./js/data/guide.js", "./js/ui-extras.js", "./js/diagram.js", "./js/labs.js", "./js/orgchart.js", "./js/skilltree.js", "./js/labs-stakeholder.js", "./js/labs-philosophy.js", "./js/xref.js", "./js/terms.js", "./js/data/tools-lab.js",
-  "./js/i18n.js", "./js/data/glossary-extra.js", "./js/data/philosophy.js", "./js/data/vmodel.js", "./js/data/timeline.js", "./js/timeline.js", "./js/labs-scrum.js", "./js/labs-vmodel.js", "./js/labs-kanban.js", "./js/glossary-init.js", "./js/i18n-apply.js", "./js/i18n/zh-ui.js", "./js/i18n/zh-topics.js", "./js/i18n/zh-glossary.js", "./js/i18n/zh-glossary-extra.js", "./js/i18n/zh-compare.js",
+  "./js/data/glossary-concepts.js", "./js/data/compare.js", "./js/data/practices.js", "./js/data/logos.js", "./js/data/raci-rapid.js", "./js/data/waterfall.js", "./js/data/raid-log.js", "./js/data/power-interest.js", "./js/data/salience.js", "./js/data/pm-tools-3.js", "./js/data/stakeholder-labs.js", "./js/data/guide.js", "./js/ui-extras.js", "./js/diagram.js", "./js/labs.js", "./js/orgchart.js", "./js/labs-stakeholder.js", "./js/labs-philosophy.js", "./js/xref.js", "./js/terms.js", "./js/data/tools-lab.js",
+  "./js/i18n.js", "./js/data/glossary-extra.js", "./js/data/philosophy.js", "./js/data/vmodel.js", "./js/data/stagegate.js", "./js/data/ainative.js", "./js/data/prince2.js", "./js/labs-prince2.js", "./js/data/timeline.js", "./js/timeline.js", "./js/labs-scrum.js", "./js/labs-vmodel.js", "./js/labs-kanban.js", "./js/glossary-init.js", "./js/i18n-apply.js", "./js/i18n/zh-ui.js", "./js/i18n/zh-topics.js", "./js/i18n/zh-glossary.js", "./js/i18n/zh-glossary-extra.js", "./js/i18n/zh-compare.js",
   "./js/core.js", "./js/glossary.js", "./js/views.js", "./js/mindmap.js", "./js/router.js"
 ];
 self.addEventListener("install", e => {

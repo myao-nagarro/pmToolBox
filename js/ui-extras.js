@@ -6,7 +6,7 @@
   const f=$("#siteFoot");if(!f)return;
   const u=updatedText();
   f.innerHTML=`<div class="foot-in"><div class="foot-brand"><strong>${tr("PM Toolbox")}</strong><span>${tr("A research-backed reference to project management frameworks, tools and practice.")}</span>${u?`<span class="foot-date">${esc(tr("Updated {d}",{d:u}))}</span>`:""}</div>
-  <nav class="foot-links" aria-label="${tr("Site information")}"><a href="#about">${tr("About and method")}</a><a href="#paths">${tr("Learning paths")}</a><a href="#practices">${tr("Best practices")}</a><a href="#glossary">${tr("Glossary")}</a><a href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a></nav>
+  <nav class="foot-links" aria-label="${tr("Site information")}"><a href="#about">${tr("About and method")}</a><a href="#practices">${tr("Best practices")}</a><a href="#glossary">${tr("Glossary")}</a><a href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a></nav>
   <p class="foot-contact"><span>${tr("Contact")}:</span> <strong>${esc(CONTACT.name)}</strong> · <a href="${CONTACT.linkedin}" target="_blank" rel="noopener">LinkedIn${NEWTAB}</a> · <a href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a></p>
   <p class="foot-note">${tr("Summaries are paraphrased and are not endorsed by the organizations or standards bodies mentioned. PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners.")}</p></div>`;
 })();
@@ -58,7 +58,7 @@ function sugIndex(){
   if(SUG)return SUG;
   SUG=[];
   Object.entries(TOPICS).forEach(([id,t])=>SUG.push({kind:"topic",label:t.title,hint:groupPath(t.group),href:"#"+id,key:(t.title+" "+t.tagline).toLowerCase(),title:t.title.toLowerCase()}));
-  [["glossary","Glossary"],["map","Mindmap"],["timeline","Timeline"],["compare","Compare frameworks"],["practices","Best practices"],["paths","Learning paths"],["about","About"]].forEach(([h,l])=>SUG.push({kind:"page",label:tr(l),hint:tr("Page"),href:"#"+h,key:tr(l).toLowerCase(),title:tr(l).toLowerCase()}));
+  [["glossary","Glossary"],["map","Mindmap"],["timeline","Timeline"],["compare","Compare frameworks"],["practices","Best practices"],["about","About"]].forEach(([h,l])=>SUG.push({kind:"page",label:tr(l),hint:tr("Page"),href:"#"+h,key:tr(l).toLowerCase(),title:tr(l).toLowerCase()}));
   GL_ORDER.forEach(fw=>GLOSSARY[fw].terms.forEach(g=>SUG.push({kind:"term",label:g[0],hint:TOPICS[fw].title.replace(/®/g,""),href:"#glossary",term:g[0],key:g[0].toLowerCase(),title:g[0].toLowerCase()})));
   return SUG;
 }

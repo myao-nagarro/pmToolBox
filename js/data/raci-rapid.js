@@ -1025,7 +1025,7 @@ const RACI_PAGE = {
     [
      "SAFe",
      "Roles are defined per level: team, ART, solution and portfolio. One of its principles is to decentralize decision-making.",
-     "Partial: useful for cross-ART work and governance, not a SAFe artefact."
+     "Partial: useful for cross-ART work and governance, not a SAFe artifact."
     ],
     [
      "Kanban",
@@ -1141,7 +1141,7 @@ const RACI_PAGE = {
     ],
     [
      "Design and Validation of a RACI Matrix for Responsibility Management in Matrix Project Organisations",
-     "Design-science study implementing a RACI matrix in three portfolios of one international delivery organisation (2023-2024); we saw only the abstract, so findings and limits are unchecked, and one organisation limits generalization. Michałek (2026), Proceedings of the 34th International Conference on Information Systems Development.",
+     "Design-science study implementing a RACI matrix in three portfolios of one international delivery organization (2023-2024); we saw only the abstract, so findings and limits are unchecked, and one organization limits generalization. Michałek (2026), Proceedings of the 34th International Conference on Information Systems Development.",
      "https://doi.org/10.62036/isd.2026.118"
     ]
    ]

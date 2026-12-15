@@ -1,62 +1,8 @@
 "use strict";
-/* ---------- Guided content: learning paths, key takeaways and the About page ----------
+/* ---------- Guided content: key takeaways and the About page ----------
    Every text is an [English, 简体中文] pair; pick() returns the current language. */
 const pick = p => (LANG === "zh" ? p[1] : p[0]);
 
-/* Learning paths: where to start for each role. Each step is [topic id or view, why it matters here]. */
-const PATHS = [
-  { id: "pm", name: ["Project manager", "项目经理"],
-    blurb: ["Run a project with a clear method, controlled uncertainty and agreed ownership.", "用清晰的方法、受控的不确定性和明确的责任来管理项目。"],
-    steps: [
-      ["waterfall", ["Understand the sequential baseline most other methods react to.", "了解其他方法所针对的顺序式基线。"]],
-      ["v-model", ["See how a sequential project pairs each design phase with a test level, so checking starts early.", "了解顺序式项目如何把每个设计阶段与测试层级配对，使检查尽早开始。"]],
-      ["pmbok", ["Learn PMI’s principles and performance domains and how to tailor them.", "学习 PMI 的原则和绩效域，以及如何裁剪。"]],
-      ["raid-log", ["Set up the one list that tracks risks, assumptions, issues and dependencies.", "建立一张跟踪风险、假设、问题项和依赖的清单。"]],
-      ["raci", ["Make ownership of every activity and deliverable explicit.", "让每项活动和可交付成果的责任一目了然。"]],
-      ["power-interest", ["Decide how much attention each stakeholder needs.", "判断每位干系人需要多少关注。"]],
-      ["stakeholder-salience", ["Rank stakeholders by power, legitimacy and urgency, and spot the dangerous and definitive ones.", "按权力、合法性和紧迫性为干系人排序，找出危险型和确定型干系人。"]],
-      ["influence-impact", ["Sort stakeholders by active involvement and ability to change the plan.", "按参与程度和改变计划的能力为干系人分类。"]],
-      ["stakeholder-register", ["Record every stakeholder, current and desired engagement, and who acts.", "记录每位干系人、当前与期望的参与程度，以及由谁行动。"]],
-      ["compare", ["Compare frameworks side by side before you choose or blend them.", "在选择或组合框架之前，先并排比较。"]]] },
-  { id: "pmo", name: ["PMO and governance", "PMO 与治理"],
-    blurb: ["Set up governance, reporting and benefits tracking across many projects.", "在众多项目之间建立治理、报告和效益跟踪。"],
-    steps: [
-      ["pmo-governance", ["See how stage gates, tolerances and escalation fit together.", "了解阶段关口、容差和升级上报如何配合。"]],
-      ["business-justification", ["Keep every project tied to a business case and benefits.", "让每个项目都与商业论证和效益挂钩。"]],
-      ["strategic-cascade", ["Cascade strategy into portfolios, programmes and projects.", "把战略逐层分解为项目组合、项目集和项目。"]],
-      ["kpi", ["Choose the few measures that show delivery and benefits on track.", "选出少数能反映交付和效益进展的度量。"]],
-      ["raid-log", ["Standardize one RAID log (risks, assumptions, issues, dependencies) across projects.", "在各项目中统一使用一张 RAID 日志（风险、假设、问题项、依赖）。"]],
-      ["role-map", ["Translate roles between frameworks when teams mix methods.", "当团队混用方法时，在各框架之间对应角色。"]]] },
-  { id: "agile", name: ["Scrum Master and Product Owner", "Scrum Master 与产品负责人"],
-    blurb: ["Deliver value in short cycles and keep work flowing.", "以短周期交付价值，并保持工作流动。"],
-    steps: [
-      ["agile", ["Start with the philosophy: the values and principles that Scrum and Kanban put into practice.", "从理念入手：Scrum 和看板所落实的价值观与原则。"]],
-      ["modern-agile", ["Four short principles to keep in mind in everyday decisions.", "四条简短的原则，可在日常决策中随时记起。"]],
-      ["lean", ["Learn to see waste and flow, the thinking behind Kanban.", "学会发现浪费、看清流动，这是看板背后的思想。"]],
-      ["scrum", ["The accountabilities, events and artifacts behind Scrum.", "Scrum 背后的责任、事件和工件。"]],
-      ["kanban", ["Visualize work, limit work in progress and manage flow.", "可视化工作、限制在制品并管理流动。"]],
-      ["okr", ["Link team goals to measurable results.", "把团队目标与可衡量的结果联系起来。"]],
-      ["raid-log", ["Track risks, assumptions, issues and dependencies between teams in one shared log.", "用一张共享日志跟踪风险、假设、问题项和团队之间的依赖。"]],
-      ["rapid", ["Clarify who recommends, agrees and decides.", "明确谁来建议、谁来同意、谁来决定。"]],
-      ["practices", ["See how well-known organizations adopt and blend frameworks.", "了解知名组织如何采用和组合框架。"]]] },
-  { id: "program", name: ["Programme manager", "项目集经理"],
-    blurb: ["Coordinate many teams, dependencies and decisions towards one outcome.", "协调众多团队、依赖和决策，朝同一个成果推进。"],
-    steps: [
-      ["safe", ["Align many agile teams on one solution.", "让众多敏捷团队围绕一个解决方案对齐。"]],
-      ["raid-log", ["Keep one shared log of risks, assumptions, issues and dependencies.", "维护一张共享的风险、假设、问题项和依赖日志。"]],
-      ["rapid", ["Assign decision rights so decisions do not stall.", "分配决策权，避免决策停滞。"]],
-      ["pmo-governance", ["Know the governance the programme reports into.", "了解项目集所汇报的治理机制。"]],
-      ["strategic-cascade", ["Keep the programme aligned with strategy.", "让项目集与战略保持一致。"]]] },
-  { id: "exec", name: ["Executive and sponsor", "管理层与发起人"],
-    blurb: ["Know what to ask for, what to decide and what good looks like.", "了解该提什么要求、做哪些决定、什么才算好。"],
-    steps: [
-      ["business-justification", ["What a sound business case and benefits chain look like.", "合理的商业论证和效益链是什么样子。"]],
-      ["strategic-cascade", ["How strategy turns into funded work.", "战略如何转化为获得资金支持的工作。"]],
-      ["okr", ["Set direction with a few ambitious, measurable goals.", "用少数有雄心且可衡量的目标来指引方向。"]],
-      ["kpi", ["The measures that show whether delivery is healthy.", "反映交付是否健康的度量。"]],
-      ["pmo-governance", ["Where you decide at gates and on exceptions.", "你在阶段关口和例外情况下的决策点。"]],
-      ["practices", ["How leading organizations run projects, and where evidence is thin.", "领先组织如何管理项目，以及哪些证据较薄弱。"]]] }
-];
 
 /* Key takeaways for the core pages (three each). */
 const TAKEAWAYS = {
@@ -72,6 +18,14 @@ const TAKEAWAYS = {
     ["Business justification is checked at every stage, and the project stops if the case no longer holds.", "每个阶段都会复核商业论证；论证不再成立，项目就应停止。"],
     ["Management stages with tolerances let the Project Board delegate and be involved only by exception.", "带容差的管理阶段让项目委员会可以授权，只在出现例外时介入。"],
     ["The Project Board combines the Executive, Senior User and Senior Supplier; roles are defined, not left to custom.", "项目委员会由执行人、高级用户和高级供应商组成；角色有明确定义，而不是依靠惯例。"]],
+  "ai-native": [
+    ["AI native has no standard definition; it means a system or way of working built around AI, so that without AI it loses its main value.", "AI 原生没有统一的定义；它指围绕 AI 构建的系统或工作方式，拿掉 AI 后就失去其主要价值。"],
+    ["Start with one consequential workflow, a named owner, a baseline and guardrails; people keep the approvals and the accountability.", "从一个重要的流程、一位明确的负责人、一条基线和一套护栏开始；审批和问责仍由人承担。"],
+    ["Most guidance is from vendors; independent evidence is mixed, with review capacity, automation bias and drift as the recurring risks.", "大多数指导来自厂商；独立证据结论不一，评审能力、自动化偏见和漂移是反复出现的风险。"]],
+  "stage-gate": [
+    ["Stage-Gate divides a new-product project into stages of work, each ending in a gate where gatekeepers decide to go, kill, hold or recycle.", "Stage-Gate 把新产品项目分成若干工作阶段，每个阶段以一个关口结束，由决策者决定继续、终止、搁置或返工。"],
+    ["Money is committed step by step, so weak projects can stop early; gates check readiness and business value against agreed criteria.", "资金分步投入，薄弱项目可以尽早终止；关口依据商定的标准检查准备度和商业价值。"],
+    ["Gates that nobody fails become paperwork; later versions add flexibility and agile sprints inside the stages.", "无人否决的关口会沦为文书工作；后来的版本加入了灵活性和阶段内的敏捷冲刺。"]],
   "v-model": [
     ["The V-model pairs each development phase on the left of a V with a matching test level on the right.", "V 模型把 V 字左侧的每个开发阶段与右侧相应的测试层级配对。"],
     ["Tests are planned when the matching requirement or design is written, so gaps appear early.", "测试在编写对应的需求或设计时就开始规划，因此缺口会尽早显现。"],
@@ -137,7 +91,7 @@ const ABOUT = {
          "PM 工具箱是一个免费、独立的项目管理框架、工具和实践参考，面向项目经理、PMO 人员、Scrum Master、产品负责人、项目集经理和发起人。"],
   sections: [
     { h: ["How to use it", "如何使用"],
-      p: [["Start from a learning path for your role, browse a category in the sidebar, or search for a term. Use Compare to see frameworks side by side, the Mind map to explore how topics connect, and Best practices to see how well-known organizations adopt frameworks.", "从适合你角色的学习路径开始，也可以在侧边栏浏览分类或搜索术语。用“对比”并排查看框架，用“思维导图”探索主题之间的联系，用“最佳实践”了解知名组织如何采用框架。"]] },
+      p: [["Browse a category in the sidebar, or search for a term. Use Compare to see frameworks side by side, the Mind map to explore how topics connect, and Best practices to see how well-known organizations adopt frameworks.", "可以在侧边栏浏览分类或搜索术语。用“对比”并排查看框架，用“思维导图”探索主题之间的联系，用“最佳实践”了解知名组织如何采用框架。"]] },
     { h: ["How the content is built", "内容如何形成"],
       p: [["Summaries are paraphrased from the official publications and cite their sources; they are not the official wording. Pages that describe organizations use only public material and say where the evidence is thin. Where a claim could not be verified, the page says so instead of guessing.", "摘要是对官方出版物的意译并注明来源，并非官方原文。介绍各组织的页面只使用公开资料，并说明哪些证据较薄弱。无法核实的说法，页面会如实说明，而不是猜测。"],
          ["Chinese pages are translations of the English pages and keep the same structure and sources.", "中文页面翻译自英文页面，结构和来源保持一致。"]] },

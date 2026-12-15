@@ -10,8 +10,8 @@ No backend, no build step, no tracking. Everything runs in the browser.
 - **Mind map**: a collapsed tree of every topic, section and glossary term. Hover over a node (or focus it with the keyboard) to open its branch; moving to another node collapses the first. Nodes are laid out in columns from their measured sizes, so they never overlap. Click a node for its details, source, example and cross-references (terms that share a name or refer to each other).
 - **Glossary**: 285 terms across 13 glossaries, each with a paraphrased definition, a source reference and an example. You can filter by text or framework.
 - **Search** with suggestions as you type (topics, glossary terms and pages; arrow keys and Enter) and full-text results on Enter.
-- **Orientation and trust**: role-based learning paths, an About and method page, key takeaways on the core pages, reading time, last-updated date and source counts on every page, evidence labels on every source link (a guide to the kind of source, not a quality score), copy-link and cite actions, a footer with feedback links, a skip link, 44px touch targets on touch screens and a print stylesheet. See `UX-AUDIT.md` for the audit behind these changes.
-- **Best practices**: 17 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco and SAP): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
+- **Orientation and trust**: an About and method page, key takeaways on the core pages, reading time, last-updated date and source counts on every page, evidence labels on every source link (a guide to the kind of source, not a quality score), copy-link and cite actions, a footer with feedback links, a skip link, 44px touch targets on touch screens and a print stylesheet. See `UX-AUDIT.md` for the audit behind these changes.
+- **Best practices**: 18 organizations (from Accenture to Toyota, including Anthropic, Samsung, Cisco, SAP and Spotify): how they adopt PM frameworks, strategies, dos and don'ts, sources, and a "Scholarly references" list per organization. References are included only if their title, authors and venue were seen in a source; where none was found the page says so.
 - **English and 简体中文**: the language button in the header switches the whole site. The first visit follows the browser language; the choice is remembered. English text uses Source Sans (Pro), Chinese uses Source Han Sans (loaded as Noto Sans SC from Google Fonts, same design).
 - **Navigation on long pages**: a sticky “On this page” bar shows the section being read with a progress line and a jump menu; closed sections open by themselves, with a smooth animation, as the reader reaches them (nothing is closed for you, and reduced-motion settings are respected).
 - **Offline**: installable as a PWA when served over HTTPS.
@@ -54,15 +54,18 @@ js/data/waterfall.js       Waterfall model page and glossary, its columns in the
 js/i18n.js, js/i18n-apply.js   tr() for interface text; overlays the Chinese data onto the English data
 js/i18n/zh-*.js            Simplified Chinese: interface strings (zh-ui), topics, glossary, comparison table
 js/glossary-init.js        Merges glossary parts and adds Glossary sections (runs before the overlay)
-js/data/guide.js           Learning paths, key takeaways and the About page text ([English, Chinese] pairs)
+js/data/guide.js           Key takeaways and the About page text ([English, Chinese] pairs)
 js/labs-stakeholder.js     Labs for the Influence–impact matrix (placement) and the Stakeholder register (editable register with checks and field guide)
-js/skilltree.js            Learn page: pick a role (class), then follow its build tree of topics (three panels joined by prerequisite lines; later topics stay hidden until unlocked); no skill points; progress in localStorage
 js/data/philosophy.js      The Philosophy category: Agile and Lean pages; moves the philosophy parts out of Scrum and Kanban, which keep only their framework (applied to both languages)
 js/labs-philosophy.js    Interactive tools for the Philosophy pages: the agile cycle (Agile), the five Lean principles ring (Lean) and the Modern Agile wheel (Modern Agile); steps are numbered and colour-coded on the wheel
-js/labs-scrum.js         Scrum page: the Scrum framework as a clickable diagram (15 elements, role highlight, filters, walk-through of a Sprint, animated backlog items) and the pillars and values map; the page’s former lists live in it
-js/labs-vmodel.js        V-Model page: the V diagram with definitions, filters, a walk down and up the V; absorbs the page’s former role, level, step and artefact lists
+js/labs-scrum.js         Scrum page: the Scrum framework as a clickable diagram (15 elements, role highlight, filters, animated backlog items) and the pillars and values map; the page’s former lists live in it
+js/labs-vmodel.js        V-Model page: compact V diagram (straight lines, side-by-side details panel) with definitions, filters and Next/Previous through the levels; absorbs the page’s former role, level, step and artifact lists
 js/labs-kanban.js        Kanban page: a software team’s board as a live simulation (WIP limits, pull slots, expedite and blocked items, flow measures, cumulative flow) with clickable elements; absorbs the practice, metric and class-of-service lists
 js/data/vmodel.js        V-Model page (Frameworks), Waterfall rebuilt as a Philosophy page, V-Model column in the role map and comparison, glossary terms
+js/data/stagegate.js     Stage-Gate page (Frameworks), comparison row, glossary terms
+js/data/ainative.js      AI native page (Methods and Tools): definitions, building blocks, how to apply it, evidence, dos and don’ts, vendor and independent sources
+js/data/prince2.js         PRINCE2 page restructure: processes, roles and the tolerance note move into the diagram; Sources added
+js/labs-prince2.js       PRINCE2 page: interactive process diagram with 41 activities and a role view (who leads, takes part, is informed)
 js/data/timeline.js      Origin year and (author, year) citation per Philosophy, Framework and Methods and Tools page, plus supporting sources
 js/timeline.js           Timeline page: vertical, colour-coded timeline whose marks link to the pages; the title citation opens it at that page’s mark
 js/xref.js               Internal references: the first mention of another page’s name in a section becomes a link (English and Chinese)

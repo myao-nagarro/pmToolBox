@@ -169,12 +169,12 @@ test("cross-references are symmetric", async () => {
 test("best practices: ten organizations, filterable overview, sourced pages, TOGAF title", async () => {
   const { w, d, data, errors } = await loadApp("practices");
   const ids = Object.keys(data("TOPICS")).filter(k => data("TOPICS")[k].group === "bestpractices");
-  assert.equal(ids.length, 17);
+  assert.equal(ids.length, 18);
   assert.ok(!ids.includes("bp-pmalliance"));
-  assert.equal(d.querySelectorAll(".bp-card").length, 17);
+  assert.equal(d.querySelectorAll(".bp-card").length, 18);
   assert.ok(d.querySelectorAll(".bp-card .org-mark svg").length >= 9, "logos shown");
   for (const gone of ["bp-deloitte", "bp-capgemini", "bp-amd", "bp-bytedance", "bp-nvidia", "bp-palantir", "bp-spacex", "bp-tesla", "bp-micron"]) assert.ok(!ids.includes(gone));
-  for (const added of ["bp-tencent", "bp-alibaba", "bp-oracle", "bp-meta", "bp-anthropic", "bp-samsung", "bp-cisco", "bp-sap"]) assert.ok(ids.includes(added));
+  for (const added of ["bp-spotify", "bp-tencent", "bp-alibaba", "bp-oracle", "bp-meta", "bp-anthropic", "bp-samsung", "bp-cisco", "bp-sap"]) assert.ok(ids.includes(added));
   d.querySelector('.theme[data-theme="SAFe / scaling"]').click();
   const n = d.querySelectorAll(".bp-card").length;
   assert.ok(n > 0 && n < 17);
@@ -322,7 +322,7 @@ test("best practices: every organization lists scholarly references (or says non
   const { w, d, data } = await loadApp("practices");
   const T = data("TOPICS");
   const ids = Object.keys(T).filter(k => T[k].group === "bestpractices");
-  assert.equal(ids.length, 17);
+  assert.equal(ids.length, 18);
   for (const id of ids) {
     const refs = T[id].sections.find(s => s.t === "links" && s.h === "Scholarly references");
     assert.ok(refs && refs.i.length >= 1, `${id} has no Scholarly references section`);
@@ -408,7 +408,7 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   assert.equal(T.raci.title, "RACI matrix");
   assert.equal(T.rapid.title, "RAPID matrix");
   assert.equal(T["power-interest"].title, "Power–interest matrix");
-  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience,influence-impact,stakeholder-register");
+  assert.equal(Object.keys(T).filter(k => T[k].group === "tools").join(), "raid-log,raci,rapid,power-interest,stakeholder-salience,influence-impact,stakeholder-register,ai-native");
   assert.equal(data("GROUPS").map(x => x.id).join(), "philosophy,frameworks,people,tools,bestpractices,concepts");
   assert.equal(Object.keys(T).filter(k => T[k].group === "people").join(), "role-map");
   for (const gone of ["risk", "assumptions", "issues", "dependencies", "raid-map"]) assert.ok(!T[gone], gone + " removed");
@@ -416,9 +416,9 @@ test("PM Tools: RAID log and the RACI, RAPID and Power–interest matrices sit d
   Object.entries(T).forEach(([id, x]) => (x.related || []).forEach(r => assert.ok(T[r], `${id} links to missing ${r}`)));
   const tools = d.querySelector("#grp-tools");
   assert.ok(!tools.querySelector("li.sub"), "no nested RAID group");
-  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
+  assert.equal([...tools.querySelectorAll(":scope > li > a")].map(a => a.textContent).join(), "AI native,Influence–impact matrix,Power–interest matrix,RACI matrix,RAID log,RAPID matrix,Stakeholder register,Stakeholder Salience Model");
   const card = [...d.querySelectorAll(".index .card")].find(c => /Methods and Tools/.test(c.querySelector("h2").textContent));
-  assert.equal(card.querySelectorAll(".tiles a").length, 7);
+  assert.equal(card.querySelectorAll(".tiles a").length, 8);
   assert.ok(!card.querySelector(".subcard"));
 });
 test("RAID log page: why, what and how, with sources and scholarly references, first in RAID", async () => {
@@ -475,23 +475,14 @@ test("Chinese: Meta is listed as plain Meta", async () => {
   assert.equal(data("TOPICS")["bp-meta"].title, "Meta");
 });
 
-test("orientation and trust: purpose line, role paths, About page, footer, skip link", async () => {
+test("orientation and trust: purpose line, About page, footer, skip link", async () => {
   const { w, d, data, errors } = await loadApp();
-  assert.ok(d.querySelector(".intro .roles a"), "role entry points on the landing page");
-  assert.equal(d.querySelectorAll(".roles a").length, data("PATHS").length);
   assert.ok(d.querySelector("#siteFoot a[href='#about']") && d.querySelector("#siteFoot a[href$='issues']"), "footer links");
   assert.ok(d.querySelector("#siteFoot .foot-date"), "updated date in the footer");
   assert.ok(d.querySelector("a.skip"), "skip link");
-  assert.ok(d.querySelector(".top-nav a[href='#paths']"), "Learn in the main navigation");
   await go(w, "about");
   assert.match(d.querySelector("main h1").textContent, /About PM Toolbox/);
   assert.ok(d.querySelectorAll(".about .ev").length >= 6, "evidence legend");
-  await go(w, "paths:agile");
-  assert.ok(d.querySelector(".st[data-cls=agile]"), "the skill tree of the selected class opens");
-  await go(w, "paths");
-  assert.equal(d.querySelectorAll(".st-class").length, 5, "five classes to choose from");
-  const T = data("TOPICS");
-  for (const p of data("PATHS")) for (const [id] of p.steps) assert.ok(T[id] || ["compare", "practices"].includes(id), `${p.id}: unknown step ${id}`);
   assert.deepEqual(errors, []);
 });
 
@@ -532,9 +523,6 @@ test("Chinese: new pages and interface text are translated", async () => {
   const { w, d, data, errors } = await loadApp("", "zh-CN");
   assert.match(d.querySelector(".intro").textContent, /有研究依据/);
   assert.match(d.querySelector("#siteFoot").textContent, /关于与方法/);
-  await go(w, "paths");
-  assert.match(d.querySelector("main h1").textContent, /学习路径/);
-  assert.ok(/[㐀-鿿]/.test(d.querySelector(".st-class .st-cblurb").textContent));
   await go(w, "about");
   assert.match(d.querySelector("main h1").textContent, /关于 PM 工具箱/);
   await go(w, "scrum");
@@ -579,7 +567,6 @@ test("Stakeholder Salience Model: what, why, how, examples, dos and don'ts, with
   assert.ok(t.sections.find(s => s.h === "Scholarly references").i.length >= 5);
   assert.ok(d.querySelectorAll(".takeaways li").length === 3, "key takeaways");
   assert.ok(T["power-interest"].related.includes("stakeholder-salience"), "linked from the power-interest page");
-  assert.ok(data("PATHS").find(p => p.id === "pm").steps.some(s => s[0] === "stakeholder-salience"), "in the project manager path");
   assert.deepEqual(errors, []);
 });
 
@@ -1037,67 +1024,6 @@ test("Chinese: the org chart uses the Chinese role names and labels", async () =
   assert.deepEqual(errors, []);
 });
 
-test("Learn: pick a class, then follow its build tree (prerequisites, no skill points)", async () => {
-  const { w, d, data, errors } = await loadApp("paths");
-  const click = el => el.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
-  assert.match(d.querySelector("main h1").textContent, /Learning paths/);
-  const classes = [...d.querySelectorAll(".st-class")];
-  assert.equal(classes.length, 5);
-  assert.ok(classes.every(c => /New: nothing learned yet/.test(c.textContent)));
-  await go(w, "paths:pm");
-  const tree = d.querySelector(".st");
-  assert.equal(tree.dataset.cls, "pm");
-  const T = data("TOPICS"), trees = data("SKILL_TREES");
-  for (const [cls, branches] of Object.entries(trees)) for (const [, skills] of branches) for (const s of skills) {
-    assert.ok(T[s[0]] || ["practices", "compare"].includes(s[0]), `${cls}: unknown topic ${s[0]}`);
-    s[3].forEach(p => assert.ok(skills.some(x => x[0] === p), `${cls}: ${s[0]} needs ${p} in the same panel`));
-  }
-  assert.equal(tree.querySelectorAll(".st-br").length, 3);
-  assert.deepEqual([...tree.querySelectorAll(".st-br h3")].map(h => h.textContent), ["Concepts and frameworks", "Tools and methods", "Best practices"]);
-  assert.equal(tree.querySelectorAll(".st-n").length, 5, "only the first-level topics show; locked ones stay hidden");
-  assert.equal(tree.querySelector(".st-lock"), null, "no padlocks");
-  assert.equal(tree.querySelector(".st-pts"), null, "no skill points");
-  const n = id => d.querySelector(`[data-st-n="${id}"]`);
-  assert.ok(n("waterfall").classList.contains("st-available") && n("pmbok").classList.contains("st-available"));
-  assert.equal(n("prince2"), null, "a locked topic is not shown");
-  /* first click selects, a second click on the selected topic learns it */
-  click(n("waterfall"));
-  assert.ok(d.querySelector(".st-panel a[href='#waterfall']"), "open the topic");
-  assert.ok(n("waterfall").classList.contains("st-available"), "one click only selects");
-  click(n("waterfall"));
-  assert.ok(n("waterfall").classList.contains("st-learned"));
-  assert.equal(n("prince2"), null, "needs both prerequisites");
-  click(n("pmbok")); click(d.querySelector("[data-st-act=learn]"));
-  assert.ok(n("prince2").classList.contains("st-available"), "the next topic appears");
-  assert.equal(d.querySelectorAll(".st-ln.on").length, 3, "lit lines from learned prerequisites (to PRINCE2 and to the V-Model)");
-  click(n("prince2")); click(n("prince2"));
-  /* a topic with a learned follower cannot be unlearned */
-  click(n("waterfall"));
-  assert.equal(d.querySelector("[data-st-act=unlearn]"), null);
-  click(n("prince2")); click(d.querySelector("[data-st-act=unlearn]"));
-  assert.ok(n("prince2").classList.contains("st-available"));
-  /* progress persists and shows on the class card */
-  await go(w, "paths");
-  assert.match(d.querySelector('[data-st-class="pm"]').textContent, /2 of 15 topics learned/);
-  await go(w, "paths:pm");
-  click(d.querySelector("[data-st-reset]"));
-  assert.ok(n("waterfall").classList.contains("st-learned"), "first click only arms the reset");
-  click(d.querySelector("[data-st-reset]"));
-  assert.ok(n("waterfall").classList.contains("st-available"));
-  assert.deepEqual(errors, []);
-});
-
-test("Chinese: the class picker and build tree are translated", async () => {
-  const { w, d, errors } = await loadApp("paths", "zh-CN");
-  assert.match(d.querySelector(".st-pick h2").textContent, /选择你的职业/);
-  assert.match(d.querySelector(".st-class").textContent, /尚未学习任何主题/);
-  await go(w, "paths:agile");
-  assert.match(d.querySelector(".st-lvl small").textContent, /已学会 0\/\d+ 个主题/);
-  d.querySelector("[data-st-n=agile]").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
-  assert.match(d.querySelector(".st-panel").textContent, /再点一次该主题/);
-  assert.deepEqual(errors, []);
-});
-
 test("Org chart: every node has a person or group icon and a context badge", async () => {
   const { w, d, data, errors } = await loadApp("role-map");
   const box = d.querySelector(".oc");
@@ -1139,7 +1065,7 @@ test("Org chart: the Chinese chart has the same icons (one person or group) as t
 test("Chinese and English pages have the same structure on every page (English is the source of truth)", async () => {
   const sigOf = el => { const walk = n => n.nodeType !== 1 ? "" : (n.tagName === "SCRIPT" || n.tagName === "STYLE" || n.classList.contains("tt") || n.classList.contains("xref") || n.tagName === "tspan" ? "" : "<" + n.tagName.toLowerCase() + (n.className && typeof n.className === "string" ? "." + n.className.trim().split(/\s+/).filter(c => !/^(on|cur)$/.test(c)).join(".") : "") + ">" + [...n.children].map(walk).join("")); return walk(el); };
   const en = await loadApp("", "en"), zh = await loadApp("", "zh-CN");
-  const ids = Object.keys(en.data("TOPICS")).concat(["home", "paths", "paths:pm", "paths:agile", "practices", "compare", "about", "mindmap", "glossary"]);
+  const ids = Object.keys(en.data("TOPICS")).concat(["home", "practices", "compare", "about", "mindmap", "glossary"]);
   const bad = [];
   for (const id of ids) {
     await go(en.w, id); await go(zh.w, id);
@@ -1196,7 +1122,7 @@ test("Philosophy category: φ icon, Agile and Lean pages, and Scrum and Kanban h
   assert.ok(first.querySelector("svg.ic path") && !first.querySelector("svg.ic text"), "the φ icon is a drawn path like the other icons");
   assert.deepEqual([...first.querySelectorAll("ul a")].map(a => a.textContent), ["Agile", "Lean", "Modern Agile", "Waterfall model"]);
   const fw = [...d.querySelectorAll("#side > .grp")][1];
-  assert.deepEqual([...fw.querySelectorAll("ul a")].map(a => a.textContent).sort(), ["Kanban", "PMI / PMBOK® Guide", "PRINCE2®", "SAFe®", "Scrum", "V-Model"].sort());
+  assert.deepEqual([...fw.querySelectorAll("ul a")].map(a => a.textContent).sort(), ["Kanban", "PMI / PMBOK® Guide", "PRINCE2®", "SAFe®", "Scrum", "Stage-Gate", "V-Model"].sort());
   for (const id of ["agile", "lean"]) {
     assert.equal(T[id].group, "philosophy");
     const heads = T[id].sections.map(s => s.h).filter(Boolean);
@@ -1268,10 +1194,10 @@ test("Waterfall is a philosophy page and the V-Model is its framework, each on t
   const vh = T["v-model"].sections.map(s => s.h).filter(Boolean);
   for (const h of ["The V-model", "Variations", "When it fits", "Common anti-patterns", "Sources", "Scholarly references", "Glossary"]) assert.ok(vh.includes(h), "V-Model: " + h);
   assert.ok(T["v-model"].sections.some(s => s.t === "vmodel-lab"));
-  assert.ok(!vh.some(h => /^(Roles|Phases and matching test levels|How a project moves through the V|Principles|Key artefacts)$/.test(h)), "absorbed into the tool");
+  assert.ok(!vh.some(h => /^(Roles|Phases and matching test levels|How a project moves through the V|Principles|Key artifacts)$/.test(h)), "absorbed into the tool");
   const wh = T.waterfall.sections.map(s => s.h).filter(Boolean);
   for (const h of ["Why it exists", "How to apply it", "Principles and characteristics", "Frameworks and practices that apply it", "Dos and don’ts", "Sources"]) assert.ok(wh.includes(h), "Waterfall: " + h);
-  assert.ok(!wh.includes("Roles") && !wh.includes("Key artefacts"), "roles and artefacts moved to the V-Model");
+  assert.ok(!wh.includes("Roles") && !wh.includes("Key artifacts"), "roles and artefacts moved to the V-Model");
   assert.ok(T.waterfall.related.includes("v-model") && T["v-model"].related.includes("waterfall"));
   for (const id of ["waterfall", "v-model"]) assert.ok(T[id].sections.find(s => s.h === "Sources").i.every(x => /^https:/.test(x[2]) || x[2] === ""), id + " sources");
   assert.ok(data("COMPARE").some(r => r[1] === "v-model"), "comparison row");
@@ -1312,7 +1238,7 @@ test("Origin years on Philosophy, Frameworks and Methods and Tools pages, and th
     const years = items.map(li => parseInt(li.querySelector(".tl-year").textContent.replace(/\D*(\d{4}|\d{2}\D*)/, "$1")) || 0);
     assert.ok(items.every(li => li.querySelector("a.tl-card").getAttribute("href").startsWith("#")));
     assert.deepEqual(new Set(items.map(li => li.dataset.g)), new Set(["philosophy", "frameworks", "tools"]));
-    assert.equal(d.querySelectorAll(".tl-none li").length, 0);
+    assert.equal(d.querySelectorAll(".tl-none li").length, 1, "only AI native has no agreed origin year");
     await go(w, "#scrum");
     const c = d.querySelector(".title-row .cite");
     assert.equal(c.getAttribute("href"), "#timeline:scrum");
@@ -1392,7 +1318,7 @@ test("V-Model page: the V diagram absorbs roles, levels, steps, principles and a
     assert.match(box.querySelector(".vm-panel").textContent, lang ? /验收证书/ : /Acceptance certificate/);
     box.querySelector(".vm-rel").click();
     assert.ok(box.querySelector(".vm-el[aria-pressed='true']"));
-    box.querySelector('[data-vm-go]').click();
+    assert.equal(box.querySelector('[data-vm-go]'), null, "no separate start button");
     assert.match(box.querySelector(".vm-panel h3").textContent, lang ? /需求/ : /Requirements/);
     for (let i = 0; i < 8; i++) box.querySelector("[data-vm-move='1']").click();
     assert.match(box.querySelector(".vm-panel h3").textContent, lang ? /验收/ : /Acceptance testing/);
@@ -1452,4 +1378,79 @@ test("Kanban page: software-life-cycle board replaces the practice, metric and c
     assert.deepEqual(errors, []);
     w.close();
   }
+});
+
+test("Stage-Gate is a framework page with sources, scholarly references, glossary, comparison and timeline entries, in both languages", async () => {
+  const { d, data, errors } = await loadApp("stage-gate");
+  const T = data("TOPICS");
+  assert.equal(T["stage-gate"].group, "frameworks");
+  const h = T["stage-gate"].sections.map(s => s.h).filter(Boolean);
+  for (const x of ["Stages and gates", "How a gate works", "Variations and evolution", "When it fits", "Common anti-patterns", "Source quality", "Sources", "Scholarly references", "Glossary"]) assert.ok(h.includes(x), x);
+  for (const name of ["Sources", "Scholarly references"]) assert.ok(T["stage-gate"].sections.find(s => s.h === name).i.every(x => /^https:/.test(x[2])), name);
+  assert.ok(data("COMPARE").some(r => r[1] === "stage-gate"));
+  assert.ok(data("GLOSSARY")["stage-gate"].terms.length >= 6);
+  assert.ok(data("ORIGIN")["stage-gate"] && T.waterfall.related.includes("stage-gate"));
+  assert.match(d.querySelector("main h1").textContent, /Stage-Gate/);
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("stage-gate", "zh-CN");
+  assert.ok(zh.data("TOPICS")["stage-gate"].sections.some(s => s.h === "阶段与关口"));
+  assert.ok(zh.data("COMPARE").some(r => r[1] === "stage-gate"));
+  assert.deepEqual(zh.errors, []);
+});
+
+test("AI native is a Methods and Tools page with what, why, how, dos and don’ts, sources and scholarly references, in both languages", async () => {
+  const { d, data, errors } = await loadApp("ai-native");
+  const T = data("TOPICS");
+  assert.equal(T["ai-native"].group, "tools");
+  const h = T["ai-native"].sections.map(s => s.h).filter(Boolean);
+  for (const x of ["What it is", "Why teams pursue it", "How to apply it", "What the evidence says", "Dos and don’ts", "Source quality", "Sources", "Scholarly references", "Glossary"]) assert.ok(h.includes(x), x);
+  const src = T["ai-native"].sections.find(s => s.h === "Sources").i.map(x => x[2]);
+  for (const u of ["https://www.ibm.com/think/topics/ai-native", "https://www.cisco.com/site/us/en/learn/topics/artificial-intelligence/ai-native.html", "https://openai.com/index/ai-native-company-workflows/", "https://claude.com/resources/articles/the-ai-native-sdlc-playbook", "https://assets.claude.com/5f640b0ae71b855ddd9989d43952da707f62866f.pdf", "https://assets.claude.com/503ee04b4aa55a4db49a69b993463b6fa8dad6d8.pdf"]) assert.ok(src.includes(u), u);
+  assert.ok(src.every(u => /^https:/.test(u)));
+  assert.ok(data("GLOSSARY")["ai-native"].terms.length >= 6);
+  assert.match(d.querySelector("main h1").textContent, /AI native/);
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("ai-native", "zh-CN");
+  assert.ok(zh.data("TOPICS")["ai-native"].sections.some(s => s.h === "它是什么"));
+  assert.deepEqual(zh.errors, []);
+});
+
+test("PRINCE2 page: one interactive process and roles diagram replaces the separate process and role lists", async () => {
+  const { w, d, data, errors } = await loadApp("prince2");
+  const T = data("TOPICS");
+  const heads = T.prince2.sections.map(s => s.h).filter(Boolean);
+  assert.ok(T.prince2.sections.some(s => s.t === "prince2-lab"));
+  for (const h of ["Seven principles", "Seven practices", "When it fits", "Source quality", "Sources", "Glossary"]) assert.ok(heads.includes(h), h);
+  assert.ok(!heads.includes("Seven processes") && !heads.includes("Roles") && !heads.includes("Tolerances"), "absorbed into the diagram");
+  const box = d.querySelector(".p2"); assert.ok(box);
+  assert.equal(box.querySelectorAll(".p2-n").length, 7);
+  assert.equal(box.querySelectorAll(".p2-role").length, 8, "eight roles, no empty option");
+  assert.equal(box.querySelector('.p2-role[aria-pressed="true"]').dataset.p2r, "EX", "the Executive is selected by default");
+  assert.equal(box.querySelectorAll(".p2-mx tbody tr").length, 7, "RACI-like matrix: one row per process");
+  assert.equal(box.querySelectorAll(".p2-mx thead th[scope=col]").length, 4, "process, leads, takes part, informed");
+  assert.equal(box.querySelector('.p2-mx tbody tr:nth-child(2) td:nth-child(2)').textContent.includes("X"), true, "the Executive leads Directing a Project");
+  assert.equal(box.querySelector('.p2-mx tbody tr:nth-child(5) td.on'), null, "the Executive is not involved in product delivery");
+  box.querySelector('.p2-n[data-p2="IP"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.equal(box.querySelectorAll(".p2-act").length, 7, "Initiating a Project activities");
+  assert.match(box.querySelector(".p2-panel").textContent, /project initiation documentation/i);
+  assert.ok(box.querySelectorAll(".p2-bd.on").length >= 4, "role badges appear on the processes");
+  assert.equal(box.querySelector('.p2-n[data-p2="MP"]').classList.contains("lv-N"), true, "the Executive is not involved in product delivery");
+  box.querySelector('.p2-act[data-p2a="ip5"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.match(box.querySelector(".p2-panel").textContent, /Executive[\s\S]*Leads/);
+  box.querySelector("[data-p2-clear]").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.equal(box.querySelector('.p2-role[aria-pressed="true"]').dataset.p2r, "EX");
+  box.querySelector('.p2-role[data-p2r="TM"]').dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  assert.equal(box.querySelector('.p2-n[data-p2="MP"]').classList.contains("lv-L"), true, "the Team Manager leads product delivery");
+  const acts = data("P2_ACT"), procs = data("P2_PROC");
+  assert.equal(acts.length, 41);
+  for (const a of acts) { assert.ok(procs.some(p => p.id === a.proc)); assert.ok(Object.values(a.r).every(l => "LCI".includes(l)), a.id); assert.ok(Object.keys(a.r).every(r => data("P2_ROLES").some(x => x.id === r)), a.id); }
+  assert.ok(T.prince2.sections.find(s => s.h === "Sources").i.every(x => /^https:/.test(x[2])));
+  w.close();
+  assert.deepEqual(errors, []);
+  const zh = await loadApp("prince2", "zh-CN");
+  assert.ok(zh.data("TOPICS").prince2.sections.some(s => s.t === "prince2-lab"));
+  assert.equal(zh.d.querySelectorAll(".p2 .p2-n").length, 7);
+  assert.match(zh.d.querySelector(".p2").textContent, /启动项目/);
+  assert.deepEqual(zh.errors, []);
+  zh.w.close();
 });

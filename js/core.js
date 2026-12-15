@@ -34,7 +34,7 @@ function sideGroup(g){
   return `<section class="grp${g.parent?" sub":""}"${GROUP_VIEW[g.id]?` data-view="${GROUP_VIEW[g.id]}"`:""} style="--gc:var(--c-${g.id})"><h2><button class="grp-btn" aria-expanded="false" aria-controls="grp-${g.id}">${icon(g.id)}<span>${g.parent?"":`<b class="grp-n">${topGroups().indexOf(g)}.</b> `}${esc(g.name)}</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button></h2><ul id="grp-${g.id}" hidden>${own}${subs}</ul></section>`;
 }
 function buildSide(){
-  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#paths" data-nav="paths">${tr("Learning paths")}<small>${tr("Where to start for your role")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mindmap")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#timeline" data-nav="timeline">${tr("Timeline")}<small>${tr("When each concept began")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
+  side.innerHTML = topGroups().map(sideGroup).join("") + `<a class="side-link" href="#compare" data-nav="compare">${tr("Compare frameworks")}<small>${tr("Side by side")}</small></a><a class="side-link" href="#practices" data-nav="practices">${tr("Best practices overview")}<small>${tr("How leading organizations run projects")}</small></a><a class="side-link" href="#map" data-nav="map" data-mm="root">${tr("Mindmap")}<small>${tr("Navigate every concept and its links")}</small></a><a class="side-link" href="#timeline" data-nav="timeline">${tr("Timeline")}<small>${tr("When each concept began")}</small></a><a class="side-link" href="#glossary" data-nav="glossary">${tr("Glossary")}<small>${tr("Key terms per framework, with sources")}</small></a><a class="side-link" href="#about" data-nav="about">${tr("About")}<small>${tr("Method, sources and limits")}</small></a>`;
 }
 buildSide();
 /** Accordion: only one category is open at a time. */
@@ -64,7 +64,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNav();});
 const EV_RULES=[
   ["research",/(doi\.org|sciencedirect|sagepub|tandfonline|springer|emerald|ieee|acm\.org|arxiv|researchgate|semanticscholar|sloanreview|hbr\.org|hbs\.edu|gsb\.stanford|london\.edu|strathprints|ssrn|journals\.|mdpi|wiley|jstor|oup\.com|cambridge\.org|ntrs\.nasa|dblp|econbiz|econpapers|scholar|repository|eecg\.utoronto|usenix|aisnet|huji\.ac\.il)/i],
   ["gov",/(gov\.uk|\.gov(\/|$|\.)|nao\.org|nasa\.gov|europa\.eu|sec\.gov|llis\.nasa)/i],
-  ["company",/(microsoft\.com|google|withgoogle|sre\.google|dora\.dev|aws\.amazon|amazon\.com|aboutamazon|adobe\.com|alibabacloud|aliyun|atlassian\.com|cisco\.com|ibm\.com|meta\.com|fb\.com|oracle\.com|samsung|sap\.com|tencent|toyota|larksuite|anthropic\.com|accenture\.com|newsroom\.accenture)/i],
+  ["company",/(microsoft\.com|google|withgoogle|sre\.google|dora\.dev|aws\.amazon|amazon\.com|aboutamazon|adobe\.com|alibabacloud|aliyun|atlassian\.com|cisco\.com|ibm\.com|meta\.com|fb\.com|oracle\.com|samsung|sap\.com|tencent|toyota|spotify|backstage\.io|openai\.com|claude\.com|kpmg|thoughtworks|larksuite|anthropic\.com|accenture\.com|newsroom\.accenture)/i],
   ["standard",/(pmi\.org|apm\.org|peoplecert|axelos|iso\.org|scrumguides|scrum\.org|kanban\.guide|scaledagile|opengroup|agilemanifesto|whatmatters)/i],
   ["press",/(infoq|scmp|techwire|eweek|businessinsider|tmtpost|36kr|huxiu|besthub|medium\.com|forrester|crisp\.se|techwell|tomshardware|cleantechnica|slideshare|wikipedia|dzone|builtin|isixsigma|fortune|techcrunch|hackernoon|walrus|mosaicprojects)/i]
 ];
@@ -128,8 +128,9 @@ function sec(s){
     case "scrum-lab": return scHTML(s);
     case "kanban-lab": return kbHTML(s);
     case "vmodel-lab": return vmHTML(s);
+    case "prince2-lab": return p2HTML(s);
     case "reg-lab": return regHTML(s);
-    case "note": return `<aside class="note"><h3>${esc(s.h)}</h3><p>${esc(s.x)}</p></aside>`;
+    case "note": return `<aside class="note"><h2>${esc(s.h)}</h2><p>${esc(s.x)}</p></aside>`;
     case "pi": return `<section class="block"><h2>${tr("The grid")}</h2>${piGrid(null)}</section>`;
     case "gloss": return `<section class="block"><h2>${esc(tr(s.h))}</h2><p class="sec-sub">${tr("Key terms with their source. Definitions are paraphrased; follow the source for the official wording.")}</p>${glTable(s.fw,GLOSSARY[s.fw].terms)}<p class="gl-srch">${tr("Sources")}</p>${glSources(s.fw)}</section>`;
     case "rolemap": return orgHTML(s);

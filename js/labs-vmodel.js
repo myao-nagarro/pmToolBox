@@ -2,17 +2,17 @@
 /* ---------- V-Model page: the V as a clickable diagram ----------
    The drawing is this toolbox's own. The pairing of each left-arm document with a right-arm test level is the commonly taught description of the V-model
    (ISTQB glossary, NASA's systems engineering handbook, Forsberg and Mooz 1991); the number and names of the levels vary between sources.
-   The roles, artefacts, principles and the step-by-step route that used to be separate lists on the page live in this tool. */
+   The roles, artifacts, principles and the step-by-step route that used to be separate lists on the page live in this tool. */
 const VMP = p => p[LANG === "zh" ? 1 : 0];
 const VMT = {
-  hint: ["Select any box of the V, or a concept below it, to read its definition, who is involved and what it is checked against. Use Next to follow a project down the left arm, through the build and up the right arm. The drawing is this toolbox’s own; the pairing of documents and test levels is the commonly taught one.", "选择 V 形中的任意方框或下方的概念，查看它的定义、参与者以及检查依据。点击“下一步”，可以顺着左臂向下、经过构建、再沿右臂向上走完一个项目。图为本工具箱自绘；文档与测试层级的配对是常见的教学说法。"],
+  hint: ["Select a box or a concept to read its definition, who is involved and what it is checked against; use Next to follow a project down and up the V. The drawing is this toolbox’s own; the pairing of documents and tests is the commonly taught one.", "选择方框或概念，查看定义、参与者和检查依据；点击“下一步”可顺着 V 形走完一个项目。图为本工具箱自绘；文档与测试的配对是常见的教学说法。"],
   all: ["All", "全部"], f_left: ["Define and build", "定义与构建"], f_right: ["Check", "检查"], f_concept: ["Concepts", "概念"],
   arm_left: ["Left arm: define", "左臂：定义"], arm_right: ["Right arm: check", "右臂：检查"], arm_bottom: ["Bottom: build", "底部：构建"], arm_concept: ["Concept", "概念"],
   left: ["Define", "定义"], right: ["Check", "检查"],
   step: ["Step {n} of {t}", "第 {n} 步，共 {t} 步"], next: ["Next", "下一步"], prev: ["Previous", "上一步"], start: ["Follow a project through the V", "跟着项目走一遍 V"], clear: ["Clear selection", "取消选择"],
   related: ["Connected to", "相关元素"], pick: ["Select a box in the diagram to read about it.", "选择图中的一个方框，阅读它的说明。"], concepts: ["Concepts", "概念"],
   aria: ["V-model diagram. Each box is a button.", "V 模型图。每个方框都是一个按钮。"],
-  l_who: ["Who", "参与者"], l_art: ["Key artefacts", "主要工件"], l_pair: ["Paired with", "配对关系"], l_chk: ["Checked against", "检查依据"], l_plan: ["Planned", "何时规划"], l_rule: ["Good to know", "要点"], l_gates: ["At the gate", "在关口处"]
+  l_who: ["Who", "参与者"], l_art: ["Key artifacts", "主要工件"], l_pair: ["Paired with", "配对关系"], l_chk: ["Checked against", "检查依据"], l_plan: ["Planned", "何时规划"], l_rule: ["Good to know", "要点"], l_gates: ["At the gate", "在关口处"]
 };
 const VMS = (k, v) => { const s = VMP(VMT[k]); return v ? s.replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m)) : s; };
 /* arm: left | bottom | right | concept. Order of the first nine entries is the route of a project through the V. */
@@ -83,35 +83,37 @@ const VM_LEVELS = VM_EL.filter(e => e.arm !== "concept");
 const vmGroup = a => a === "concept" ? "concept" : a === "right" ? "right" : "left";
 const vmLbl = id => VMP(vmById(id).n);
 const vmEl = (id, inner) => { const e = vmById(id); return `<g class="vm-el vm-${e.arm}" data-vm="${id}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(VMP(e.n))}"><title>${esc(VMP(e.n))}</title>${inner}</g>`; };
-/* A box centred on (cx, cy); the label wraps to two lines when it is long. */
-const vmBox = (id, cx, cy, w) => {
-  const s = VMP(vmById(id).n), lines = scWrap(s, 15), h = 76;
-  return vmEl(id, `<rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="16"/>${scText(cx, cy, s, 15)}`);
+/* Compact V: nine boxes of the same size on straight lines. A line runs from the edge of one box to the edge of the next. */
+const VM_W = 120, VM_H = 48;
+const vmBox = (id, cx, cy) => { const s = VMP(vmById(id).n); return vmEl(id, `<rect x="${cx - VM_W / 2}" y="${cy - VM_H / 2}" width="${VM_W}" height="${VM_H}" rx="14"/>${vmTxt(cx, cy, s, 13)}`); };
+const vmTxt = (x, y, s, max) => { const lines = scWrap(s, max), y0 = y - (lines.length - 1) * 10; return `<text x="${x}" y="${y0}" text-anchor="middle" dominant-baseline="central">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 20 : 0}">${esc(l)}</tspan>`).join("")}</text>`; };
+/* A straight segment between two box centres, shortened to the box edges (plus a small gap). */
+const vmLine = (p, q, cls) => {
+  const dx = q[0] - p[0], dy = q[1] - p[1], t = Math.min(VM_W / 2 / Math.abs(dx || 1e-9), VM_H / 2 / Math.abs(dy || 1e-9)) , g = 5 / Math.hypot(dx, dy);
+  const a = [p[0] + dx * (t + g), p[1] + dy * (t + g)], z = [q[0] - dx * (t + g), q[1] - dy * (t + g)];
+  return `<path class="${cls}" d="M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${z[0].toFixed(1)} ${z[1].toFixed(1)}" marker-end="url(#vmAh)"/>`;
 };
-const vmArrow = d => `<path class="vm-ar" d="${d}" marker-end="url(#vmAh)"/>`;
 function vmHTML(s) {
-  const W = 196, L = { requirements: [170, 76], "system-spec": [310, 192], architecture: [450, 308], "detailed-design": [590, 424], implementation: [730, 540], "unit-test": [870, 424], "integration-test": [1010, 308], "system-test": [1150, 192], "acceptance-test": [1290, 76] };
+  const X = i => 70 + 95 * i, Y = r => 44 + 84 * r;
+  const L = { requirements: [X(0), Y(0)], "system-spec": [X(1), Y(1)], architecture: [X(2), Y(2)], "detailed-design": [X(3), Y(3)], implementation: [X(4), Y(4)], "unit-test": [X(5), Y(3)], "integration-test": [X(6), Y(2)], "system-test": [X(7), Y(1)], "acceptance-test": [X(8), Y(0)] };
+  /* Horizontal two-headed link between a left-arm box and its test, with the concept it stands for written on it. */
   const bridge = (a, b, concept, label) => {
-    const [x0, y] = L[a], [x1] = L[b], xa = x0 + W / 2 + 14, xb = x1 - W / 2 - 14, w = xb - xa, mid = (xa + xb) / 2;
-    return vmEl(concept, `<path class="vm-bridge" d="M${xa} ${y}L${xa + 24} ${y - 22}V${y - 9}H${xb - 24}V${y - 22}L${xb} ${y}L${xb - 24} ${y + 22}V${y + 9}H${xa + 24}V${y + 22}z"/>${w > 160 ? `<text class="vm-bl" x="${mid}" y="${y}" text-anchor="middle" dominant-baseline="central">${esc(label)}</text>` : ""}`);
+    const [x0, y] = L[a], [x1] = L[b], xa = x0 + VM_W / 2 + 6, xb = x1 - VM_W / 2 - 6, mid = (xa + xb) / 2, lw = label ? label.length * 9.5 + 22 : 0, wide = xb - xa > lw + 60;
+    return vmEl(concept, `<path class="vm-bridge" d="M${xa} ${y}H${xb}" marker-start="url(#vmAh)" marker-end="url(#vmAh)"/>${wide ? `<rect class="vm-bpill" x="${mid - lw / 2}" y="${y - 13}" width="${lw}" height="26" rx="13"/><text class="vm-bl" x="${mid}" y="${y}" text-anchor="middle" dominant-baseline="central">${esc(label)}</text>` : ""}`);
   };
   const lab = { verification: VMP(VMT_BR.verification), validation: VMP(VMT_BR.validation) };
-  const path = [["requirements", "system-spec"], ["system-spec", "architecture"], ["architecture", "detailed-design"], ["detailed-design", "implementation"], ["implementation", "unit-test"], ["unit-test", "integration-test"], ["integration-test", "system-test"], ["system-test", "acceptance-test"]]
-    .map(([a, b]) => { const [x0, y0] = L[a], [x1, y1] = L[b], dn = y1 > y0, sy = dn ? y0 + 38 : y0 - 38, ey = dn ? y1 - 38 : y1 + 38, sx = dn ? x0 : x0, ex = x1, m = (sy + ey) / 2; return vmArrow(`M${sx} ${sy}C${sx} ${m} ${ex} ${m} ${ex} ${ey}`); }).join("");
-  const svg = `<svg class="vm-svg" viewBox="0 0 1440 650" role="group" aria-label="${esc(VMS("aria"))}">
-    <defs><marker id="vmAh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="vm-ah"/></marker></defs>
-    <text class="vm-arm" x="30" y="30">${esc(VMS("arm_left"))}</text><text class="vm-arm" x="1410" y="30" text-anchor="end">${esc(VMS("arm_right"))}</text>
+  const order = ["requirements", "system-spec", "architecture", "detailed-design", "implementation", "unit-test", "integration-test", "system-test", "acceptance-test"];
+  const path = order.slice(1).map((id, i) => vmLine(L[order[i]], L[id], "vm-ar")).join("");
+  const svg = `<svg class="vm-svg" viewBox="0 0 902 414" role="group" aria-label="${esc(VMS("aria"))}">
+    <defs><marker id="vmAh" viewBox="0 0 12 12" refX="10.5" refY="6" markerWidth="7" markerHeight="7" markerUnits="strokeWidth" orient="auto-start-reverse"><path d="M1 1.2L11 6L1 10.8L3.6 6z" class="vm-ah"/></marker></defs>
+    <text class="vm-arm" x="8" y="14">${esc(VMS("arm_left"))}</text><text class="vm-arm" x="894" y="14" text-anchor="end">${esc(VMS("arm_right"))}</text>
     ${bridge("requirements", "acceptance-test", "validation", lab.validation)}${bridge("system-spec", "system-test", "verification", lab.verification)}${bridge("architecture", "integration-test", "verification", lab.verification)}${bridge("detailed-design", "unit-test", "verification", "")}
     ${path}
-    ${VM_LEVELS.map(e => vmBox(e.id, L[e.id][0], L[e.id][1], W)).join("")}
+    ${VM_LEVELS.map(e => vmBox(e.id, L[e.id][0], L[e.id][1])).join("")}
   </svg>`;
-  const chips = VM_EL.filter(e => e.arm === "concept").map(e => `<button type="button" class="chip vm-pv" data-vm="${e.id}" aria-pressed="false">${esc(VMP(e.n))}</button>`).join(" ");
-  const html = `<div class="vm-bar" role="group" aria-label="${esc(VMS("f_left"))}">
-      <div class="seg" role="group" aria-label="${esc(VMS("f_left"))}"><button type="button" class="vm-tab" data-vmf="all" aria-pressed="true">${esc(VMS("all"))}</button><button type="button" class="vm-tab" data-vmf="left" aria-pressed="false">${esc(VMS("f_left"))}</button><button type="button" class="vm-tab" data-vmf="right" aria-pressed="false">${esc(VMS("f_right"))}</button><button type="button" class="vm-tab" data-vmf="concept" aria-pressed="false">${esc(VMS("f_concept"))}</button></div>      
-      <button type="button" class="btn small tonal vm-go" data-vm-go>${esc(VMS("start"))}</button></div>
-    <div class="vm-wrap">${svg}</div>
-    <div class="vm-panel" aria-live="polite"></div>
-    <div class="vm-pvbox"><h3>${esc(VMS("concepts"))}</h3><p>${chips}</p></div>`;
+  const chips = VM_EL.filter(e => e.arm === "concept").map(e => `<button type="button" class="chip filter vm-pv" data-vm="${e.id}" aria-pressed="false">${esc(VMP(e.n))}</button>`).join("");
+  const bar = `<div class="vm-bar"><div class="seg vm-tabs" role="group" aria-label="${esc(VMS("f_left"))}"><button type="button" class="vm-tab" data-vmf="all" aria-pressed="true">${esc(VMS("all"))}</button><button type="button" class="vm-tab" data-vmf="left" aria-pressed="false">${esc(VMS("f_left"))}</button><button type="button" class="vm-tab" data-vmf="right" aria-pressed="false">${esc(VMS("f_right"))}</button><button type="button" class="vm-tab" data-vmf="concept" aria-pressed="false">${esc(VMS("f_concept"))}</button></div></div>`;
+  const html = `${bar}<div class="vm-grid"><div class="vm-left"><div class="vm-wrap">${svg}</div><div class="vm-pvbox"><span class="p2-rl">${esc(VMS("concepts"))}</span><div class="vm-chips">${chips}</div></div></div><div class="vm-panel" aria-live="polite"></div></div>`;
   return `<section class="block"><h2>${esc(s.h)}</h2><div data-lab-page="vmodel" class="vm"><p class="sec-sub">${esc(VMS("hint"))}</p>${html}</div></section>`;
 }
 const VMT_BR = { verification: ["Verification", "验证"], validation: ["Validation", "确认"] };

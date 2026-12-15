@@ -4,7 +4,7 @@
    that page, in both languages. A page never links to itself, and names are not linked inside headings, buttons, tables of terms,
    charts, labs or links. The explicit "Related" lists on each page remain the main way to browse between pages. */
 const XR_NAMES = {
-  waterfall: ["Waterfall model", "waterfall model", "Waterfall"], "v-model": ["V-Model", "V-model"], pmbok: ["PMBOK Guide", "PMBOK"], prince2: ["PRINCE2"],
+  waterfall: ["Waterfall model", "waterfall model", "Waterfall"], "v-model": ["V-Model", "V-model"], "stage-gate": ["Stage-Gate"], "ai-native": ["AI native", "AI-native"], pmbok: ["PMBOK Guide", "PMBOK"], prince2: ["PRINCE2"],
   scrum: ["Scrum"], kanban: ["Kanban"], safe: ["SAFe"], itil: ["ITIL"], togaf: ["TOGAF"], "modern-agile": ["Modern Agile"], agile: ["Agile Manifesto"],
   "power-interest": ["power–interest matrix", "Power–interest matrix"], "stakeholder-salience": ["Stakeholder Salience Model", "Salience Model"],
   "influence-impact": ["influence–impact matrix", "Influence–impact matrix"], "stakeholder-register": ["stakeholder register", "Stakeholder register"]

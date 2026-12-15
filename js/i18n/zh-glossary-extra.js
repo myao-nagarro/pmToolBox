@@ -78,4 +78,6 @@ const ZH_GL_EXTRA = {
     ["ROAM", "将风险归类为已解决（Resolved）、已认领（Owned）、已接受（Accepted）或已缓解（Mitigated）的方法。", "备用供应商签约后，该风险被标记为已缓解。"]
   ]
 };
+ZH_GL_EXTRA["stage-gate"] = PSG_GLOSS_ZH;
+ZH_GL_EXTRA["ai-native"] = PAI_GLOSS_ZH;
 Object.keys(ZH_GL_EXTRA).forEach(fw => { ZH_GL[fw] = (ZH_GL[fw] || []).concat(ZH_GL_EXTRA[fw]); });

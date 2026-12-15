@@ -6994,6 +6994,233 @@ Object.assign(ZH_TOPICS,{
 "pmo-governance"
 ]
 },
+"bp-spotify": {
+"group": "bestpractices",
+"title": "Spotify",
+"tagline": "自行选择工作方式的小队，通过“赌注”、黄金路径和每周发布节奏保持对齐。",
+"bp": {
+"hue": "#158A3E",
+"mark": "Sp",
+"headline": "对齐的自主，而非一套框架",
+"fw": {
+"Scrum / Agile": 2,
+"Kanban / flow": 1,
+"OKRs": 1,
+"DevOps / SRE": 1
+}
+},
+"sections": [
+{
+"t": "p",
+"x": "Spotify 最广为人知的，是 Henrik Kniberg 和 Anders Ivarsson 在 2012 年对其团队结构的描述：小队（squad）、部落（tribe）、分会（chapter）和公会（guild）。作者把它说成是一段“仍在进行中的旅程”的快照，而不是成型的框架；一位 Spotify 前员工则认为它在一定程度上只是理想。Spotify 自己公开的内容要朴素得多：各小队自行选择工作方式（Scrum、看板或二者混用）；公司层面的对齐曾采用一套称为 Spotify Rhythm 的“赌注与优先级”方法；工程团队提供“黄金路径”和 Backstage 作为有支持的默认选项；应用按每周一次的节奏发布。Spotify 并未公布一份关于其当前方法的官方描述。"
+},
+{
+"t": "table",
+"h": "框架及其采用方式",
+"head": [
+"框架或机制",
+"Spotify 如何使用",
+"依据"
+],
+"rows": [
+[
+"小队模式（2012 年的快照）",
+"小而自组织、有长期使命的小队，归入部落，并有分会和自愿参加的公会来共享技能。作者自己称之为快照，它并不是 Spotify 推行的框架。",
+"2012 年白皮书（SlideShare 副本）；一位前员工的批评"
+],
+[
+"由各小队自选 Scrum 或看板",
+"小队自行决定方法：有的用 Scrum，有的用看板，有的混用。Spotify Engineering 介绍过一个在敏捷教练帮助下严格按《Scrum 指南》实施的小队。",
+"2012 年白皮书；Spotify Engineering 博客（2021）"
+],
+[
+"Spotify Rhythm 与 DIBB",
+"通过“赌注”实现全公司对齐（按“数据、洞察、信念、赌注”的格式书写），依据公司目标排序，并展示在“现在、下一步、以后”看板上，团队看板与更高层的赌注相连。",
+"Kniberg 2016 年对一次演讲的总结；DIBB 细节来自第三方"
+],
+[
+"OKR",
+"Kniberg 在一条评论中说，Spotify 后来在 Rhythm 之外重新引入了 OKR。这只是一个非正式的单一来源，没有细节。",
+"Kniberg 2016 年文章下的评论（非正式）"
+],
+[
+"黄金路径与 Backstage",
+"一条有支持、有倾向性的软件构建和运行路线，工具集中在 Backstage，教程放在 TechDocs。团队可以离开这条路径，但会失去标准支持。",
+"Spotify Engineering 博客（2020）"
+],
+[
+"每周发布列车",
+"应用每周发布，由发布经理统筹，采用主干开发、功能开关、签核标准和分阶段推出。",
+"Spotify Engineering 博客（2025）"
+]
+]
+},
+{
+"t": "list",
+"h": "项目管理实践",
+"i": [
+[
+"小而自主的小队",
+"小队是小而自组织、有长期使命的团队，自行选择工作方式。"
+],
+[
+"由团队选择方法",
+"Scrum、看板或混合使用，想用框架的小队可得到敏捷教练的帮助。"
+],
+[
+"共享看板上的赌注",
+"赌注经过排序，按“现在、下一步、以后”展示，团队看板与公司层面的赌注相连。"
+],
+[
+"固定的每周发布节奏",
+"发布经理统筹每周一次的周期，设有明确的签核标准和分阶段推出。"
+],
+[
+"有支持的默认路径",
+"黄金路径为每类工作提供推荐路线，教程放在 TechDocs 中。"
+]
+]
+},
+{
+"t": "list",
+"h": "采用策略",
+"i": [
+[
+"对齐的自主",
+"团队与公司商定目标，再自行选择方法。"
+],
+[
+"教练支持的采用",
+"这个 Scrum 小队先做自我评估并与敏捷教练合作，先完整采用《Scrum 指南》，再做裁剪。"
+],
+[
+"默认选项，而非强制",
+"黄金路径让推荐路线成为最省力的那条，但团队可以退出，代价是失去标准支持。"
+],
+[
+"持续演进",
+"2012 年的描述称其文化是一段进行中的旅程，Rhythm 则被描述为对早期模式的后续替代。"
+]
+]
+},
+{
+"t": "dd",
+"h": "该做与不该做",
+"dos": [
+[
+"让团队选择 Scrum、看板或混合",
+"Spotify 的小队自行决定工作方式。"
+],
+[
+"先完整采用框架，再做裁剪",
+"Spotify 的 Scrum 案例就是这样做的。"
+],
+[
+"让推荐路径成为最省力的路径",
+"黄金路径在允许退出的同时减少了工具碎片化。"
+],
+[
+"按明确标准把关发布",
+"签核标准和分阶段推出让每周发布保持安全。"
+]
+],
+"donts": [
+[
+"不要把小队模式当作框架照搬",
+"作者自己称其为快照，一位前员工则说它部分只是理想。"
+],
+[
+"不要假定 2012 年的描述仍然有效",
+"公司此后已发生变化，而且该描述从来就不是官方方法。"
+],
+[
+"不要强制统一方法",
+"这种模式依赖团队自己选择。"
+],
+[
+"不要把一个小队的结果推广为全公司",
+"公开的 Scrum 案例只涉及一个小队。"
+]
+]
+},
+{
+"t": "steps",
+"h": "项目经理可以借鉴什么",
+"i": [
+[
+"商定目标，让团队选择方法",
+"商定成果和约束，而不是流程。"
+],
+[
+"按“现在、下一步、以后”展示赌注",
+"把每个团队的看板与其服务的更高层赌注连起来。"
+],
+[
+"提供有支持的默认路径",
+"写清楚，并让团队在知情的情况下选择退出。"
+]
+]
+},
+{
+"t": "note",
+"h": "来源质量",
+"x": "主要来源是 Spotify Engineering 关于 Scrum、黄金路径和发布的文章，以及 2012 年白皮书（阅读的是 SlideShare 上的副本，并非 Spotify 托管）。Henrik Kniberg 的文章出自白皮书合著者之手，并非 Spotify 官方渠道；批评意见只是一位前员工的看法。Spotify Rhythm 和 DIBB 的细节主要依据 2016 年一篇简短的演讲总结，以及只在搜索结果中见到的第三方博客。OKR 的说法只来自一条非正式评论。Spotify 没有公布一份关于其当前方法的官方描述，因此本页仅供参考。"
+},
+{
+"t": "links",
+"h": "来源",
+"i": [
+[
+"Scaling Agile @ Spotify（2012 年白皮书，SlideShare 副本）",
+"对小队、部落、分会和公会的描述；小队自选 Scrum 或看板；作者称其为快照。",
+"https://www.slideshare.net/slideshow/scalingagilespotify/15236965"
+],
+[
+"Failed #SquadGoals（Jeremiah Lee）",
+"一位前员工认为该模式只是理想，并未被广泛遵循。",
+"https://www.jeremiahlee.com/posts/failed-squad-goals/"
+],
+[
+"Achieving Team Purpose and Pride with Scrum（Spotify Engineering，2021）",
+"一个小队在敏捷教练的帮助下严格按书采用 Scrum。",
+"https://engineering.atspotify.com/2021/05/achieving-team-purpose-and-pride-with-scrum"
+],
+[
+"Spotify Rhythm（Henrik Kniberg，2016）",
+"对一次演讲的总结：赌注、DIBB 和“现在、下一步、以后”看板；评论中提到了 OKR。",
+"https://blog.crisp.se/2016/06/08/henrikkniberg/spotify-rhythm"
+],
+[
+"Spotify Engineering Culture 第一部分（Henrik Kniberg）",
+"文化视频的介绍；称其文化是一段进行中的旅程。",
+"https://blog.crisp.se/2014/03/27/henrikkniberg/spotify-engineering-culture-part-1"
+],
+[
+"How We Use Golden Paths to Solve Fragmentation（Spotify Engineering，2020）",
+"黄金路径与 Backstage，以及团队为何可以离开这条路径。",
+"https://engineering.atspotify.com/2020/8/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem"
+],
+[
+"How we release the Spotify app 第一部分（Spotify Engineering，2025）",
+"每周发布流程。",
+"https://engineering.atspotify.com/2025/4/how-we-release-the-spotify-app-part-1"
+],
+[
+"Phase Gates for High Alignment and High Autonomy（Leonardo De La Rocha，2022）",
+"Spotify 广告业务一位设计负责人的个人文章，讲述针对大型赌注的分关口评审；只涉及一个团队，并非全公司。",
+"https://delarocha.substack.com/p/phase-gates-for-high-alignment-and"
+]
+]
+},
+{"t": "links", "h": "学术参考文献", "i": [["Spotify Guilds: How to Succeed With Knowledge Sharing in Large-Scale Agile Organizations", "Smite、Moe、Levinta 和 Floryan（2019）。IEEE Software 36(2)。关于 Spotify 公会及其他知识共享社群的案例研究，聚焦大规模敏捷组织中的知识共享，而非整体项目管理方法。", "https://doi.org/10.1109/ms.2018.2886178"]]}
+],
+"related": [
+"scrum",
+"kanban",
+"agile",
+"okr"
+]
+},
 "bp-cisco": {
 "group": "bestpractices",
 "title": "思科",
@@ -7713,8 +7940,8 @@ Object.assign(ZH_TOPICS,{
 "Boehm 提出的风险驱动模型（1988），循环经历目标、风险分析、开发和评审，并把瀑布视为一种可能的结果。"
 ],
 [
-"阶段关口",
-"带关口的、决策驱动的流程，常见于产品开发，在各阶段之间进行继续或终止的评审。"
+"Stage-Gate（阶段—关口）",
+"由 Robert Cooper 为产品开发创立的、带关口的决策驱动流程，在各阶段之间做出继续、终止、搁置或返工的决定；其后续版本在阶段内部加入了敏捷冲刺。参见 Stage-Gate 页面。"
 ],
 [
 "水—Scrum—瀑布（water-scrum-fall）",

@@ -207,7 +207,7 @@ function raidTab(box, n) {
   box.querySelectorAll(".rdl-tab").forEach((b, k) => b.setAttribute("aria-pressed", String(k === n)));
   box.dataset.tab = n;
   box.querySelector(".rdl-card").innerHTML = `<dl class="rdl-dl"><dt>${esc(L("raid.records"))}</dt><dd>${esc(r[1])}</dd><dt>${esc(L("raid.fields"))}</dt><dd>${esc(r[2])}</dd><dt>${esc(L("raid.trigger"))}</dt><dd>${esc(r[3])}</dd></dl><div class="rdl-tpl"><b>${esc(L("raid.template"))}</b><q>${esc(L("raid.T" + n))}</q><button type="button" class="btn-t" data-rdl-copy>${esc(L("raid.copy"))}</button></div>`;
-  box.querySelector(".rdl-ex").innerHTML = `<h4>${esc(LR(n, "exTitle"))}</h4><dl class="rdl-entry">${LR(n, "ex").map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  box.querySelector(".rdl-ex").innerHTML = `<h3>${esc(LR(n, "exTitle"))}</h3><dl class="rdl-entry">${LR(n, "ex").map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   box.querySelector(".rdl-rate").innerHTML = raidGridHTML(n);
 }
 function raidRate(box, p, i) {
@@ -223,6 +223,7 @@ function labsInit(root) {
   if (typeof scoInit === "function") scoInit(root);
   if (typeof vmInit === "function") vmInit(root);
   if (typeof kbInit === "function") kbInit(root);
+  if (typeof p2Init === "function") p2Init(root);
   root.querySelectorAll(".pil").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; piLabInit(b); } });
   root.querySelectorAll(".raci-lab").forEach(el => { const b = el.closest("[data-lab-page]"); if (!b.__i) { b.__i = 1; raciInit(b); } });
   root.querySelectorAll(".rx").forEach(el => { if (!el.__i) { el.__i = 1; rxInit(el); } });

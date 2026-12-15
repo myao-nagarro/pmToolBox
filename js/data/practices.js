@@ -80,7 +80,7 @@ sections:[
 ["Agile principles","Small autonomous teams own one service end to end and can ship independently.","AWS executive insights on two-pizza teams"],
 ["DevOps","Teams run what they build, which AWS describes in its DevOps guidance.","AWS whitepaper"],
 ["Own mechanisms","Working backwards (a press release and FAQ before building), written narratives and single-threaded leaders.","Amazon and AWS publications; secondary summaries"],
-["Working Backwards (PR/FAQ), as studied","Researchers describe the PR/FAQ as a document of about six pages: a press release and FAQ for a product that does not yet exist, with metrics for how customer behaviour should change and the actions and resources needed. A 2024 case study tested the approach, with small teams and single-threaded leaders, at a large energy company and reports success factors and pitfalls.","Denning (2021) commentary; Ates and Suppayah (2024) peer-reviewed case study"],
+["Working Backwards (PR/FAQ), as studied","Researchers describe the PR/FAQ as a document of about six pages: a press release and FAQ for a product that does not yet exist, with metrics for how customer behavior should change and the actions and resources needed. A 2024 case study tested the approach, with small teams and single-threaded leaders, at a large energy company and reports success factors and pitfalls.","Denning (2021) commentary; Ates and Suppayah (2024) peer-reviewed case study"],
 ["Reviewing team design","Amazon Devices is reported to use organizational network analysis to inspect and audit team structures, and to keep evaluating organizational design for speed.","Inside Day 1 (written by Amazon authors, so not independent)"],
 ["Scrum, PMBOK, PRINCE2","No public evidence of a company-wide adoption.","Not documented"]]},
 {t:"list",h:"Project management practices",i:[
@@ -89,7 +89,7 @@ sections:[
 ["Working backwards","Write the customer-facing announcement first. If it doesn’t read well, the idea isn’t ready."],
 ["Written narratives","Read in silence at the start of key meetings instead of slides."],
 ["Reversible and irreversible decisions","Decide fast on reversible choices, slowly on irreversible ones."],
-["Metrics in the announcement","The PR/FAQ states how customer behaviour should change, and the actions and resources needed to get there."],
+["Metrics in the announcement","The PR/FAQ states how customer behavior should change, and the actions and resources needed to get there."],
 ["Audit the team structure","Check regularly whether team design still gives speed and focus; Amazon Devices reportedly uses organizational network analysis."]]},
 {t:"steps",h:"What a project manager can copy",i:[
 ["Name a single owner","For each initiative, one person whose main job is its success."],
@@ -314,7 +314,7 @@ const BP_EXTRA={
  dos:[["Match the method to the project’s uncertainty","Use a VUCA check: high volatility, uncertainty, complexity and ambiguity favour Agile; low favours waterfall."],["Keep OKRs few and ambitious","Three to five per team."],["Publish them openly","Visibility aligns teams."],["Agree error-budget rules in advance","So the response is automatic."],["Write blameless postmortems with owned actions","Include dates."]],
  donts:[["Treat Agile as a silver bullet","The Grow with Google article says it does not suit every project."],["Tie OKRs to pay or ratings","It encourages safe goals."],["Assume a Scrum mandate","None is documented; teams choose."],["Turn DORA measures into individual targets","Our reading: use them as team signals."],["Assign blame in postmortems","It stops people reporting problems."]]},
 "bp-amazon":{strat:[["Organize by ownership, not by project","Small teams own a service over time."],["Start from the customer announcement","Working backwards before building."],["Match decision depth to reversibility","Fast for reversible, careful for irreversible."],["Build it, run it","Teams operate what they launch."]],
- dos:[["Name a single owner","One leader whose focus is the goal."],["Put metrics in the announcement","State how customer behaviour should change, so the idea can be judged."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
+ dos:[["Name a single owner","One leader whose focus is the goal."],["Put metrics in the announcement","State how customer behavior should change, so the idea can be judged."],["Write the narrative or announcement first","Test the idea on paper."],["Right-size the team","Small enough to stay close."],["Label decisions as reversible or not","Set review depth accordingly."]],
  donts:[["Copy the model wholesale","AWS says it may not suit every unit."],["Assume it transfers unchanged","The 2024 case study applied Working Backwards outside Amazon and lists success factors and pitfalls."],["Build before the announcement reads well","The idea may not be ready."],["Rush irreversible decisions","Slow down when you can’t undo."],["Assume Amazon uses PMBOK or Scrum","No public evidence either way."]]},
 "bp-adobe":{strat:[["Let teams choose the method","Standardize reporting, not practice."],["Scale only when needed","Add program layers late."],["One system of work","Capture intake, resourcing and tracking together."]],
  dos:[["Separate method from reporting","Common measures over diverse methods."],["Add scaling layers late","When coordination is the bottleneck."],["Capture all work in one intake","Avoid hidden demand."],["Show capacity next to demand","Spot overload early."]],
@@ -502,7 +502,7 @@ sections:[
 ["Review code before it ships","Make it a standard step."]],
 donts:[
 ["Call it textbook continuous deployment","Commentators note changes are batched, not each pushed immediately."],
-["Ignore backward compatibility","Gating means old and new behaviour must coexist."],
+["Ignore backward compatibility","Gating means old and new behavior must coexist."],
 ["Assume the 2009–2017 process is current","Check Meta’s latest engineering posts."],
 ["Copy the pace without the tooling","Speed depends on automation and monitoring."]]},
 {t:"steps",h:"What a project manager can copy",i:[
@@ -1448,7 +1448,233 @@ Object.assign(TOPICS, {
    "pmbok",
    "raid-map"
   ]
- }
+ },
+"bp-spotify": {
+ "group": "bestpractices",
+ "title": "Spotify",
+ "tagline": "Squads that choose their own method, aligned by bets, golden paths and a weekly release train.",
+ "bp": {
+  "hue": "#158A3E",
+  "mark": "Sp",
+  "headline": "Aligned autonomy, not a framework",
+  "fw": {
+   "Scrum / Agile": 2,
+   "Kanban / flow": 1,
+   "OKRs": 1,
+   "DevOps / SRE": 1
+  }
+ },
+ "sections": [
+  {
+   "t": "p",
+   "x": "Spotify is best known for a 2012 description of its team structure by Henrik Kniberg and Anders Ivarsson: squads, tribes, chapters and guilds. Its authors presented it as a snapshot of a journey in progress, not a finished framework, and a former Spotify employee argues it was partly aspirational. What Spotify itself publishes is more modest: squads choose their own way of working (Scrum, Kanban or a mix), company-wide alignment has used a bets-and-priorities approach called Spotify Rhythm, engineering offers “golden paths” and Backstage as supported defaults, and the app ships on a weekly release cycle. Spotify does not publish one official description of its current method."
+  },
+  {
+   "t": "table",
+   "h": "Frameworks and how they are adopted",
+   "head": [
+    "Framework or mechanism",
+    "How Spotify uses it",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Squad model (2012 snapshot)",
+     "Small self-organizing squads with a long-term mission, grouped into tribes, with chapters and voluntary guilds for shared skills. Its own authors called it a snapshot, and it is not a framework Spotify prescribes.",
+     "2012 whitepaper (SlideShare copy); critique by a former employee"
+    ],
+    [
+     "Scrum or Kanban, chosen by each squad",
+     "Squads decide their own method: some run Scrum, some Kanban, some a mix. Spotify Engineering describes one squad that adopted the Scrum Guide by the book with the help of an agile coach.",
+     "2012 whitepaper; Spotify Engineering blog (2021)"
+    ],
+    [
+     "Spotify Rhythm and DIBB",
+     "Company-wide alignment through “bets” (written as Data, Insight, Belief, Bet), ranked against company goals and shown on a Now, Next, Later board, with team boards that link up to higher-level bets.",
+     "Kniberg’s 2016 summary of a talk; DIBB details are third-party"
+    ],
+    [
+     "OKRs",
+     "Kniberg says in a comment that Spotify later brought OKRs back alongside Rhythm. This is a single informal source with no detail.",
+     "Comment on Kniberg’s 2016 post (informal)"
+    ],
+    [
+     "Golden paths and Backstage",
+     "A supported, opinionated route for building and running software, with tools in Backstage and tutorials in TechDocs. Teams may leave the path but lose standard support.",
+     "Spotify Engineering blog (2020)"
+    ],
+    [
+     "Weekly release train",
+     "The app releases weekly under a Release Manager, with trunk-based development, feature flags, sign-off criteria and a staged rollout.",
+     "Spotify Engineering blog (2025)"
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "h": "Project management practices",
+   "i": [
+    [
+     "Small autonomous squads",
+     "A squad is a small, self-organizing team with a long-term mission that chooses its own way of working."
+    ],
+    [
+     "Method chosen by the team",
+     "Scrum, Kanban or a mix, with agile coaches helping squads that want a framework."
+    ],
+    [
+     "Bets on a shared board",
+     "Bets are ranked and shown Now, Next, Later, and team boards link up to company-level bets."
+    ],
+    [
+     "Fixed weekly release cadence",
+     "A Release Manager coordinates a weekly cycle with explicit sign-off criteria and a staged rollout."
+    ],
+    [
+     "Supported default paths",
+     "Golden paths give each kind of work a recommended route, with tutorials in TechDocs."
+    ]
+   ]
+  },
+  {
+   "t": "list",
+   "h": "Adoption strategy",
+   "i": [
+    [
+     "Aligned autonomy",
+     "Teams agree goals with the company and choose their own methods."
+    ],
+    [
+     "Coach-supported adoption",
+     "The Scrum squad first assessed itself and worked with an agile coach, and adopted the Scrum Guide before tailoring it."
+    ],
+    [
+     "Defaults, not mandates",
+     "Golden paths make the recommended route the easy one, but teams may opt out at the cost of standard support."
+    ],
+    [
+     "Keep evolving",
+     "The 2012 description called the culture a journey in progress, and Rhythm is described as a later replacement for earlier models."
+    ]
+   ]
+  },
+  {
+   "t": "dd",
+   "h": "Dos and don’ts",
+   "dos": [
+    [
+     "Let teams pick Scrum, Kanban or a mix",
+     "Squads at Spotify decide their own way of working."
+    ],
+    [
+     "Adopt a framework fully before tailoring it",
+     "The Spotify Scrum case followed this advice."
+    ],
+    [
+     "Make the recommended path the easy one",
+     "Golden paths cut tooling fragmentation while allowing opt-out."
+    ],
+    [
+     "Gate releases on explicit criteria",
+     "Sign-off criteria and a staged rollout keep weekly releases safe."
+    ]
+   ],
+   "donts": [
+    [
+     "Do not copy the squad model as a framework",
+     "Its own authors called it a snapshot, and a former employee says it was partly aspirational."
+    ],
+    [
+     "Do not assume the 2012 description is current",
+     "The company has changed since, and the description was never an official method."
+    ],
+    [
+     "Do not mandate one method",
+     "The model relied on teams choosing."
+    ],
+    [
+     "Do not generalize one squad’s results",
+     "The published Scrum case is a single squad."
+    ]
+   ]
+  },
+  {
+   "t": "steps",
+   "h": "What a project manager can copy",
+   "i": [
+    [
+     "Agree goals, let teams choose the method",
+     "Agree outcomes and constraints, not process."
+    ],
+    [
+     "Show bets as Now, Next, Later",
+     "Link each team’s board to the higher-level bets it serves."
+    ],
+    [
+     "Offer a supported default path",
+     "Document it, and let teams opt out knowingly."
+    ]
+   ]
+  },
+  {
+   "t": "note",
+   "h": "Source quality",
+   "x": "Primary sources are Spotify Engineering posts on Scrum, golden paths and releases, and the 2012 whitepaper (read as a SlideShare copy, not hosted by Spotify). Henrik Kniberg’s posts come from a whitepaper co-author, not an official Spotify channel, and the critique is one former employee’s view. Details of Spotify Rhythm and DIBB rest mainly on a short 2016 talk summary and on third-party blogs seen only in search results. The OKR claim is one informal comment. Spotify publishes no single official description of its current method, so treat this page as indicative."
+  },
+  {
+   "t": "links",
+   "h": "Sources",
+   "i": [
+    [
+     "Scaling Agile @ Spotify (2012 whitepaper, SlideShare copy)",
+     "The squad, tribe, chapter and guild description; squads choose Scrum or Kanban; the authors call it a snapshot.",
+     "https://www.slideshare.net/slideshow/scalingagilespotify/15236965"
+    ],
+    [
+     "Failed #SquadGoals (Jeremiah Lee)",
+     "A former employee argues the model was aspirational and not widely followed.",
+     "https://www.jeremiahlee.com/posts/failed-squad-goals/"
+    ],
+    [
+     "Achieving Team Purpose and Pride with Scrum (Spotify Engineering, 2021)",
+     "One squad adopts Scrum by the book with an agile coach.",
+     "https://engineering.atspotify.com/2021/05/achieving-team-purpose-and-pride-with-scrum"
+    ],
+    [
+     "Spotify Rhythm (Henrik Kniberg, 2016)",
+     "Summary of a talk: bets, DIBB and the Now, Next, Later board; comments mention OKRs.",
+     "https://blog.crisp.se/2016/06/08/henrikkniberg/spotify-rhythm"
+    ],
+    [
+     "Spotify Engineering Culture, part 1 (Henrik Kniberg)",
+     "Introduction to the culture videos; describes the culture as a journey in progress.",
+     "https://blog.crisp.se/2014/03/27/henrikkniberg/spotify-engineering-culture-part-1"
+    ],
+    [
+     "How We Use Golden Paths to Solve Fragmentation (Spotify Engineering, 2020)",
+     "Golden paths and Backstage, and why teams may step off the path.",
+     "https://engineering.atspotify.com/2020/8/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem"
+    ],
+    [
+     "How we release the Spotify app, part 1 (Spotify Engineering, 2025)",
+     "The weekly release process.",
+     "https://engineering.atspotify.com/2025/4/how-we-release-the-spotify-app-part-1"
+    ],
+    [
+     "Phase Gates for High Alignment and High Autonomy (Leonardo De La Rocha, 2022)",
+     "A personal post by a Spotify Ads design lead on gated reviews for large bets; one team, not company-wide.",
+     "https://delarocha.substack.com/p/phase-gates-for-high-alignment-and"
+    ]
+   ]
+  }
+ ],
+ "related": [
+  "scrum",
+  "kanban",
+  "agile",
+  "okr"
+ ]
+}
 });
 /* Scholarly references for the earlier organizations: only items whose title, authors and venue were seen in a source. */
 const BP_REFS = {
@@ -1592,6 +1818,9 @@ const BP_REFS = {
    "Liker, J. K., & Morgan, J. M. (2006). Academy of Management Perspectives. Argues that Toyota's product development system offers lessons for lean in services and knowledge work.",
    "https://conformabledecoders.media.mit.edu/courses/2023/decoders2.0/Papers/David%20Sadat/The%20Toyota%20Way%20in%20Services_The%20Case%20of%20Lean%20Product%20Development.pdf"
   ]
+ ],
+ "bp-spotify": [
+  ["Spotify Guilds: How to Succeed With Knowledge Sharing in Large-Scale Agile Organizations", "Smite, D., Moe, N. B., Levinta, G., & Floryan, M. (2019). IEEE Software 36(2). Case study of Spotify’s guilds and other knowledge-sharing communities in a large-scale agile organization.", "https://doi.org/10.1109/ms.2018.2886178"]
  ]
 };
 Object.entries(BP_REFS).forEach(([id, i]) => TOPICS[id].sections.push({t: "links", h: "Scholarly references", i}));

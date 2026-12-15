@@ -8,7 +8,7 @@ const GL_NOTE=tr("Definitions are short paraphrases written for this toolbox, no
 let glQ="", glF="all";
 function renderGlossary(){
   main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${tr("Reference")}</span><h1>${tr("Glossary")}</h1><p class="tagline">${tr("Key terms of each framework, with the publication that defines them.")}</p></header>
-  <aside class="note" style="--gc:var(--c-frameworks)"><h3>${tr("About these definitions")}</h3><p>${esc(GL_NOTE)}</p></aside>
+  <aside class="note" style="--gc:var(--c-frameworks)"><h2>${tr("About these definitions")}</h2><p>${esc(GL_NOTE)}</p></aside>
   <div class="gl-tools"><label class="sr" for="glq">${tr("Filter terms")}</label><input id="glq" class="f" type="search" placeholder="${tr("Filter terms, e.g. backlog, tolerance")}" value="${esc(glQ)}">
   <div class="seg" role="group" aria-label="${tr("Framework")}"><button data-glf="all" aria-pressed="${glF==="all"}">${tr("All")}</button>${GL_ORDER.map(fw=>`<button data-glf="${fw}" aria-pressed="${glF===fw}">${esc(TOPICS[fw].title.replace(/®/g,""))}</button>`).join("")}</div></div>
   <div id="glOut"></div></div>`;

@@ -9,6 +9,7 @@ const ORIGIN = {
   agile: { y: 2001, c: ["(Beck et al., 2001)", "（Beck 等，2001）"], why: ["The Manifesto for Agile Software Development is written", "《敏捷软件开发宣言》发表"] },
   "modern-agile": { y: 2016, c: ["(Kerievsky, 2016)", "（Kerievsky，2016）"], why: ["Joshua Kerievsky presents Modern Agile at the Agile 2016 conference (he dates its beginnings to about 2015)", "Joshua Kerievsky 在 Agile 2016 大会上介绍现代敏捷（他称其起源约在 2015 年）"] },
   kanban: { y: 1950, c: ["(Toyota, 1940s–50s)", "（丰田，20 世纪 40–50 年代）"], lab: ["1940s–50s", "20 世纪 40–50 年代"], why: ["Kanban cards are developed in Toyota’s production system (the Kanban Method for knowledge work came much later)", "看板卡片在丰田生产方式中发展出来（用于知识工作的看板方法则晚得多）"] },
+  "stage-gate": { y: 1990, c: ["(Cooper, 1990)", "（Cooper，1990）"], why: ["Robert Cooper’s article “Stage-gate systems: a new tool for managing new products” (Cooper says the term first appeared in print in 1988; his book Winning at New Products dates from 1986)", "Robert Cooper 发表《Stage-gate systems: a new tool for managing new products》（Cooper 称该术语 1988 年首次见诸印刷品；其著作《Winning at New Products》出版于 1986 年）"] },
   "v-model": { y: 1991, c: ["(Forsberg & Mooz, 1991)", "（Forsberg 和 Mooz，1991）"], why: ["Forsberg and Mooz publish the “Vee” model of the system development cycle (earlier V-shaped diagrams exist)", "Forsberg 与 Mooz 发表系统开发周期的“V 形”模型（更早已有 V 形图）"] },
   scrum: { y: 1995, c: ["(Sutherland & Schwaber, 1995)", "（Sutherland 和 Schwaber，1995）"], why: ["Scrum is presented publicly, at the OOPSLA ’95 conference", "Scrum 在 OOPSLA ’95 大会上公开发表"] },
   pmbok: { y: 1996, c: ["(PMI, 1996)", "（PMI，1996）"], why: ["First edition of the PMBOK Guide (PMI’s earlier body-of-knowledge report dates from 1987)", "《PMBOK 指南》第一版（PMI 更早的知识体系报告发表于 1987 年）"] },
@@ -23,6 +24,7 @@ const ORIGIN = {
   rapid: { y: 2006, c: ["(Rogers & Blenko, 2006)", "（Rogers 和 Blenko，2006）"], why: ["Published in Harvard Business Review (“Who has the D?”); Bain & Company developed the method earlier", "发表于《哈佛商业评论》（“Who has the D?”）；贝恩公司更早就已开发该方法"] }
 };
 const ORIGIN_NONE = {
+  "ai-native": ["No agreed origin: the term has no standard definition, and the sources read for this page (2024–2026) use it in different senses", "没有公认的起源：该术语没有统一定义，本页所读来源（2024–2026 年）对它的用法各不相同"]
 };
 const NO_DATE = ["(n.d.)", "（无年份）"];
 const ORIGIN_GROUPS = ["philosophy", "frameworks", "tools"];

@@ -51,7 +51,7 @@ terms:[
 ["Business case","The justification for the project, covering costs, benefits, risks and timescales.","M","The mobile app business case shows 6 million cost and 30-month payback."],
 ["Output","A specialist product handed over to users.","M","The published mobile app."],
 ["Capability","The completed set of outputs needed to deliver an outcome, as used in programme management.","S","The app plus trained support staff and updated branch procedures."],
-["Outcome","The result of change, usually a change in behaviour or circumstances.","M","Customers pay bills on their phones instead of at the branch."],
+["Outcome","The result of change, usually a change in behavior or circumstances.","M","Customers pay bills on their phones instead of at the branch."],
 ["Benefit","A measurable improvement from an outcome, seen as an advantage by stakeholders.","M","20% fewer counter transactions within a year."],
 ["Dis-benefit","A measurable result seen as negative by one or more stakeholders.","M","Lower overtime income for branch staff."],
 ["Strategic objective","An organizational goal that benefits contribute to.","S","Reduce cost-to-serve per customer by 15% by 2028."],

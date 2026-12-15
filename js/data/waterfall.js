@@ -17,7 +17,7 @@ const WF_CMP = {
     ["Project office and configuration manager", "项目办公室和配置管理员"],
     ["Change control board", "变更控制委员会"],
     ["Chief architect or design review board", "首席架构师或设计评审委员会"]],
-  raci: [ "Waterfall model", "Roles are fixed per phase in the project plan and contract: sponsor, project manager, analysts, designers, developers, testers and a change control board. Named approvers sign off to close each phase.", "Natural fit: a RACI matrix per phase or deliverable is a standard waterfall artefact.",
+  raci: [ "Waterfall model", "Roles are fixed per phase in the project plan and contract: sponsor, project manager, analysts, designers, developers, testers and a change control board. Named approvers sign off to close each phase.", "Natural fit: a RACI matrix per phase or deliverable is a standard waterfall artifact.",
           "瀑布模型", "角色按阶段固定在项目计划和合同中：发起人、项目经理、分析师、设计师、开发人员、测试人员和变更控制委员会。由指定的批准人签字后，该阶段才算结束。", "天然契合：按阶段或可交付成果制定 RACI 矩阵，是瀑布式项目的标准工件。"],
   rapid: [ "Waterfall model", "Decisions are made at phase gates and by the change control board; the sponsor or steering committee approves baselines and each phase sign-off.", "Sponsor or steering committee = D; change control board = A (agrees changes); project manager = R; phase teams = P; subject experts = I.",
            "瀑布模型", "决策在阶段关口和变更控制委员会做出；发起人或指导委员会批准基线和每个阶段的签字。", "发起人或指导委员会 = D；变更控制委员会 = A（同意变更）；项目经理 = R；各阶段团队 = P；领域专家 = I。"],
@@ -175,7 +175,7 @@ const WF_TOPIC = {
   },
   {
    "t": "list",
-   "h": "Key artefacts",
+   "h": "Key artifacts",
    "i": [
     [
      "Requirements specification",
@@ -302,8 +302,8 @@ const WF_TOPIC = {
      "Boehm’s risk-driven model (1988) that cycles through objectives, risk analysis, development and review, and treats waterfall as one possible outcome."
     ],
     [
-     "Stage-gate",
-     "Gated, decision-driven process, common in product development, with go or kill reviews between stages."
+     "Stage-Gate",
+     "Gated, decision-driven process created by Robert Cooper for product development, with go, kill, hold or recycle decisions between stages; its later versions add agile sprints inside the stages. See the Stage-Gate page."
     ],
     [
      "Water-scrum-fall",
@@ -1132,6 +1132,39 @@ const WF_ORG = {
    ],
    "note": "SAP 博客页面无法获取（HTTP 403）；其内容仅见于搜索结果摘要。"
   }
+ },
+ "bp-spotify": {
+  "fw": 0,
+  "en": {
+   "row": [
+     "Waterfall model",
+     "No documented use. Spotify describes squads choosing Scrum, Kanban or a mix, and a weekly release train. Gated reviews appear only in a 2022 personal account by a Spotify Ads design lead (scope review, concept check-in, build review, pre-launch review) for large bets, which is not company-wide.",
+     "Evidence: no primary source for waterfall; one personal blog post (Ads); Spotify Engineering release blog"
+   ],
+   "sources": [
+     [
+       "Phase Gates for High Alignment and High Autonomy",
+       "Personal 2022 post by a Spotify Ads design lead describing gated reviews for large bets.",
+       "https://delarocha.substack.com/p/phase-gates-for-high-alignment-and"
+     ]
+   ],
+   "note": "Searches for Spotify with waterfall or stage-gate found only commentary on its agile approach. The Ads phase-gate post is one team’s gating of large bets, not a company-wide waterfall."
+ },
+  "zh": {
+   "row": [
+     "瀑布模型",
+     "没有文档记录的使用。Spotify 描述的是小队自选 Scrum、看板或混合，以及每周发布列车。分关口评审只出现在 Spotify 广告业务一位设计负责人 2022 年的个人叙述中（范围评审、概念确认、构建评审、上线前评审），用于大型赌注，并非全公司做法。",
+     "证据：没有瀑布方面的一手来源；一篇个人博客（广告业务）；Spotify Engineering 发布博客"
+   ],
+   "sources": [
+     [
+       "Phase Gates for High Alignment and High Autonomy",
+       "Spotify 广告业务设计负责人 2022 年的个人文章，描述针对大型赌注的分关口评审。",
+       "https://delarocha.substack.com/p/phase-gates-for-high-alignment-and"
+     ]
+   ],
+   "note": "搜索 Spotify 与瀑布或阶段关口时，只找到关于其敏捷方式的评论。广告业务的分关口文章只是一个团队对大型赌注的把关，并非全公司的瀑布做法。"
+ }
  },
  "bp-tencent": {
   "fw": 0,

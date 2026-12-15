@@ -79,6 +79,8 @@ const GL_EXTRA = {
     ["ROAM", "A way to classify risks as Resolved, Owned, Accepted or Mitigated.", "T", "A risk is tagged Mitigated once the backup supplier is signed."]
   ]
 };
+GL_EXTRA["stage-gate"] = PSG_GLOSS;
+GL_EXTRA["ai-native"] = PAI_GLOSS;
 const GL_EXTRA_SRC = { T: { s: "Toolbox note", t: "Plain-language explanation written for this toolbox, not taken from a standard", p: "PM Toolbox", u: "" } };
 /* Phrases that get a hover explanation although their glossary term has no abbreviation (matched exactly, in the sentence case shown). */
 const GL_PHRASES = ["Cost of Delay", "Planning Interval", "PI Planning", "Inspect and Adapt", "Architectural runway", "Lean budgets", "Portfolio Kanban", "Solution Train", "Definition of Done", "Class of service", "Pull system", "Commitment point", "Progressive elaboration", "Rolling wave planning", "Management by exception", "Product Backlog", "Sprint Backlog", "ART backlog", "Team backlog", "Solution backlog"];

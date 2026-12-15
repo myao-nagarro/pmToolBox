@@ -33,7 +33,7 @@ Object.assign(ZH_UI, {
   "Compare frameworks":"框架对比", "Side by side":"并排比较", "Best practices overview":"最佳实践总览", "How leading organizations run projects":"领先组织如何管理项目",
   "Navigate every concept and its links":"浏览每个概念及其关联", "Key terms per framework, with sources":"各框架关键术语及出处",
   /* home */
-  "Principles, roles and artefacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定",
+  "Principles, roles and artifacts":"原则、角色与工件", "Who does what and who decides":"谁做什么、谁来决定",
   "Logs, registers and matrices for running a project":"用于管理项目的日志、登记册和矩阵", "Logs, registers and matrices that help run a project.":"帮助管理项目的日志、登记册和矩阵。", "Strategy, value and architecture":"战略、价值与架构", "How leading organizations work":"领先组织的做法",
   "PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.":"PMBOK、PRINCE2、SAFe、ITIL 和 TOGAF 均为其各自所有者的商标。内容为意译摘要，完整细节请查阅官方出版物。",
   /* compare */

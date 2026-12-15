@@ -1,6 +1,6 @@
 "use strict";
 /* ---------- Router ---------- */
-const VIEW_TITLES={home:tr("Library"),map:tr("Mindmap"),timeline:tr("Timeline"),glossary:tr("Glossary"),practices:tr("Best practices"),compare:tr("Compare frameworks"),paths:tr("Learning paths"),about:tr("About")};
+const VIEW_TITLES={home:tr("Library"),map:tr("Mindmap"),timeline:tr("Timeline"),glossary:tr("Glossary"),practices:tr("Best practices"),compare:tr("Compare frameworks"),about:tr("About")};
 let firstRoute=true;
 function route(){
   const raw=(location.hash||"").slice(1)||"home",h=raw.split(":")[0],arg=raw.split(":")[1];
@@ -12,7 +12,6 @@ function route(){
   else if(h==="practices")renderPractices();
   else if(h==="compare")renderCompare();
   else if(h==="about")renderAbout();
-  else if(h==="paths")renderPaths(arg);
   else if(TOPICS[h])renderTopic(h);
   else renderHome();
   const key=TOPICS[h]||VIEW_TITLES[h]?h:"home";

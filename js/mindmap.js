@@ -226,6 +226,7 @@ function drawMap(o={}){
 function renderMap(){
   main.innerHTML=`<div class="mm-wrap">
     <div class="mm-main">
+      <h1 class="sr">${tr("Mindmap")}</h1>
       <nav class="mm-crumbs" aria-label="${tr("Mind map path")}" id="mmCrumbs"></nav>
       <div class="mm-stage" id="mmStage" aria-label="${tr("Mind map. Hover over a node to expand it; select it for details.")}">
         <div class="mm-world" id="mmWorld"><svg class="mm-svg" id="mmSvg" width="1" height="1" aria-hidden="true"></svg></div>

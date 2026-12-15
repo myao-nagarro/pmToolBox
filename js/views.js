@@ -2,7 +2,7 @@
 /* ---------- Views ---------- */
 const nTopics=()=>Object.keys(TOPICS).length;
 const nTerms=()=>Object.values(GLOSSARY).reduce((n,g)=>n+g.terms.length,0);
-const GTAG={frameworks:tr("Principles, roles and artefacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
+const GTAG={frameworks:tr("Principles, roles and artifacts"),people:tr("Who does what and who decides"),tools:tr("Logs, registers and matrices for running a project"),concepts:tr("Strategy, value and architecture"),bestpractices:tr("How leading organizations work")};
 const topicIds=gid=>topicKeys().filter(k=>TOPICS[k].group===gid);
 const homeTiles=ids=>`<div class="tiles">${ids.map(id=>`<a href="#${id}">${esc(TOPICS[id].title)}</a>`).join("")}</div>`;
 function homeCard(g){
@@ -14,8 +14,7 @@ function homeCard(g){
 }
 function renderHome(){
   main.innerHTML = `<div class="wrap home">
-  <section class="intro"><p>${tr("A research-backed reference to project management frameworks, tools and practice.")} <a href="#about">${tr("How it is built")}</a></p>
-  <div class="roles" role="group" aria-label="${tr("Start here by role")}"><span>${tr("Start here")}</span>${PATHS.map(p=>`<a href="#paths:${p.id}">${esc(pick(p.name))}</a>`).join("")}</div></section>
+  <section class="intro"><p>${tr("A research-backed reference to project management frameworks, tools and practice.")} <a href="#about">${tr("How it is built")}</a></p></section>
   <div class="index">${topGroups().map(homeCard).join("")}</div>
   <p class="foot">${tr("PMBOK, PRINCE2, SAFe, ITIL and TOGAF are trademarks of their respective owners. Summaries are paraphrased; check the official publications for full detail.")}</p>
   </div>`;
@@ -67,7 +66,7 @@ function collapsify(){
   blocks.forEach((sec,i)=>{
     const h=sec.querySelector(":scope > h2");if(!h)return;
     const d=document.createElement("details");d.className="block fold";d.id="sec-"+i;if(i<2)d.open=true;
-    const sm=document.createElement("summary");sm.innerHTML=h.innerHTML;h.remove();
+    const sm=document.createElement("summary"),sh=document.createElement("h2");sh.innerHTML=h.innerHTML;sm.append(sh);h.remove();
     d.append(sm,...sec.childNodes);sec.replaceWith(d);
   });
 }
@@ -144,7 +143,10 @@ function orgMark(t,cls=""){
   const label=`role="img" aria-label="${esc(tr("{t} logo",{t:t.title}))}"`;
   if(!wm)return `<span class="org-mark ${cls}" ${label}>${esc(t.bp.mark)}</span>`;
   const w=Math.min(96,26*wm.a),h=w/wm.a;
-  return `<span class="org-mark wide ${cls}" ${label}><span class="wm" style="width:calc(var(--k,1)*${w.toFixed(1)}px);height:calc(var(--k,1)*${h.toFixed(1)}px)">${wm.s}</span></span>`;
+  /* The same logo can appear twice on a page (card and matrix): give its internal ids a unique suffix so ids stay unique. */
+  const sfx="-"+(orgMark.n=(orgMark.n||0)+1), ids=[...wm.s.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  let svg=wm.s; ids.forEach(i=>{svg=svg.split(`id="${i}"`).join(`id="${i}${sfx}"`).split(`url(#${i})`).join(`url(#${i}${sfx})`).split(`href="#${i}"`).join(`href="#${i}${sfx}"`);});
+  return `<span class="org-mark wide ${cls}" ${label}><span class="wm" style="width:calc(var(--k,1)*${w.toFixed(1)}px);height:calc(var(--k,1)*${h.toFixed(1)}px)">${svg}</span></span>`;
 }
 /* Best practices overview: who adopts which PM framework, with a filterable card list */
 let bpTheme="all";
@@ -181,22 +183,11 @@ function renderAbout(){
   main.innerHTML=`<div class="wrap about"><header class="topic-head" style="--gc:var(--c-frameworks)"><span class="tab">${tr("About")}</span><h1>${esc(pick(ABOUT.title))}</h1><p class="tagline">${esc(pick(ABOUT.lead))}</p></header>
   ${ABOUT.sections.map(s=>`<section class="block"><h2>${esc(pick(s.h))}</h2>${s.p.map(p=>`<p class="prose">${esc(pick(p))}</p>`).join("")}${pick(s.h)===pick(ABOUT.sections[2].h)?evidenceLegend():""}</section>`).join("")}
   <section class="block"><h2>${tr("Contact")}</h2><div class="contact"><p class="contact-name">${esc(CONTACT.name)}</p><ul><li><span>LinkedIn</span><a href="${CONTACT.linkedin}" target="_blank" rel="noopener">linkedin.com/in/monanyao${NEWTAB}</a></li><li><span>${tr("Email")}</span><a href="mailto:${CONTACT.email}">${esc(CONTACT.email)}</a></li></ul></div></section>
-  <p class="topic-actions"><a class="btn small tonal" href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a class="btn small outlined" href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a><a class="btn small outlined" href="#paths">${tr("Learning paths")}</a></p></div>`;
+  <p class="topic-actions"><a class="btn small tonal" href="${ISSUES_URL}" target="_blank" rel="noopener">${tr("Report an issue")}${NEWTAB}</a><a class="btn small outlined" href="${REPO_URL}" target="_blank" rel="noopener">${tr("Source on GitHub")}${NEWTAB}</a></p></div>`;
 }
 function evidenceLegend(){
   const rows=[["research","Peer-reviewed papers, journals, case studies and academic repositories"],["gov","Government and public-body guidance and audits"],["standard","Standards, professional bodies and framework owners"],["company","The organization’s own pages, documentation and engineering blogs"],["press","News, blogs, community posts and wikis (secondary)"],["web","Anything else"]];
   return `<div class="tbl-wrap"><table><thead><tr><th scope="col">${tr("Label")}</th><th scope="col">${tr("Typically")}</th></tr></thead><tbody>${rows.map(([k,d])=>`<tr><th scope="row">${evBadge(k)}</th><td data-label="${tr("Typically")}">${esc(tr(d))}</td></tr>`).join("")}</tbody></table></div>`;
-}
-/* Learning paths */
-function stepInfo(id){
-  if(TOPICS[id])return {title:TOPICS[id].title,href:"#"+id,tag:groupPath(TOPICS[id].group)};
-  return {title:tr(id==="compare"?"Compare frameworks":"Best practices"),href:"#"+id,tag:tr("Overview")};
-}
-function renderPaths(sel){
-  const known=sel&&PATHS.some(p=>p.id===sel)&&typeof SKILL_TREES!=="undefined";
-  main.innerHTML=`<div class="wrap"><header class="topic-head" style="--gc:var(--c-people)"><span class="tab">${tr("Learn")}</span><h1>${tr("Learning paths")}</h1><p class="tagline">${tr("Choose a class (your project role), then follow its build tree of topics from the first to the last.")}</p></header>
-  <div class="st-host">${known?skillTreeHTML(sel):skillClassesHTML()}</div></div>`;
-  if(known)skillPanel(main.querySelector(".st"),"");
 }
 
 /* Search */

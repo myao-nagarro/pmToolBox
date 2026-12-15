@@ -38,7 +38,7 @@ sections:[
 ["Executing","Do the work, manage the team, engage stakeholders, manage suppliers."],
 ["Monitoring and controlling","Track against baselines, manage change, report status."],
 ["Closing","Accept deliverables, hand over, capture lessons, release resources."]]},
-{t:"list",h:"Key artefacts",i:[
+{t:"list",h:"Key artifacts",i:[
 ["Project charter","Formally authorizes the project and the project manager’s authority."],
 ["Project management plan","Scope, schedule and cost baselines plus subsidiary plans."],
 ["WBS and WBS dictionary","Hierarchical breakdown of all deliverables and work."],
@@ -96,7 +96,7 @@ sections:[
 
 scrum:{group:"frameworks",title:"Scrum",tagline:"A lightweight framework for delivering value in short, inspected iterations.",
 sections:[
-{t:"p",x:"Agile is a mindset set out in the Agile Manifesto; Scrum is the most widely used framework for applying it. The Scrum Guide (2020) defines three accountabilities, five events and three artefacts, each artefact with a commitment that keeps the team focused."},
+{t:"p",x:"Agile is a mindset set out in the Agile Manifesto; Scrum is the most widely used framework for applying it. The Scrum Guide (2020) defines three accountabilities, five events and three artifacts, each artifact with a commitment that keeps the team focused."},
 {t:"list",h:"Agile Manifesto values",i:[
 ["Individuals and interactions","over processes and tools."],
 ["Working software","over comprehensive documentation."],
@@ -112,7 +112,7 @@ sections:[
 ["Daily Scrum","Inspect progress toward the Sprint Goal and adapt","15 minutes"],
 ["Sprint Review","Inspect the outcome with stakeholders and adapt the backlog","Up to 4 hours"],
 ["Sprint Retrospective","Improve quality and effectiveness","Up to 3 hours"]]},
-{t:"list",h:"Artefacts and commitments",i:[
+{t:"list",h:"Artifacts and commitments",i:[
 ["Product Backlog","Ordered list of what is needed. Commitment: Product Goal."],
 ["Sprint Backlog","Sprint Goal plus selected items and a plan. Commitment: Sprint Goal."],
 ["Increment","A usable step toward the Product Goal. Commitment: Definition of Done."]]},
@@ -271,7 +271,7 @@ sections:[
 ["PMI / PMBOK","Responsibility assignment matrices are a named tool in resource planning. RACI is the best-known format, alongside hierarchical and text-based charts.","Direct: RACI is the standard example of a responsibility assignment matrix."],
 ["PRINCE2","Roles and responsibilities are written as role descriptions in the project management team structure. The Executive is the single point of accountability.","Compatible: PRINCE2 does not prescribe a matrix, but teams often add a RACI for stage-level work."],
 ["Scrum","Three accountabilities: Product Owner, Scrum Master and Developers. The Developers plan and decide how the work is done, so no matrix is needed.","Weak: the accountabilities replace RACI. One accountable owner per area, such as the Product Owner for the Product Backlog."],
-["SAFe","Roles are defined per level: team, ART, solution and portfolio. One of its principles is to decentralize decision-making.","Partial: useful for cross-ART work and governance, not a SAFe artefact."],
+["SAFe","Roles are defined per level: team, ART, solution and portfolio. One of its principles is to decentralize decision-making.","Partial: useful for cross-ART work and governance, not a SAFe artifact."],
 ["Kanban","Roles are optional. Explicit policies on the board say who may do what at each stage.","Weak: policies play the part of a matrix; a RACI can document handoffs between teams."],
 ["ITIL","Practices describe the roles involved, and organizations commonly add RACI matrices for process roles such as change and incident management.","Common: a typical way to assign process roles, not mandated by ITIL."]]},
 {t:"note",h:"Hybrid tip",x:"On a hybrid project, keep a light RACI for governance and handoffs between teams, and let agile teams use their own accountabilities inside. State where the two meet, for example that the Product Owner is the A for backlog content."}
@@ -408,7 +408,7 @@ sections:[
 {t:"steps",h:"Typical stage-gate sequence",i:[
 ["Idea / demand","Is it worth exploring?"],["Business case approval","Fund initiation?"],["Plan approval","Baseline agreed; fund delivery?"],["Go-live readiness","Safe to release?"],["Closure and benefits review","Were the benefits realized?"]]},
 {t:"note",h:"Make RAG mean something",x:"Define red, amber and green against tolerances (e.g. amber = forecast within 10% of tolerance). Otherwise everything is green until it is red."}
-],related:["prince2","rapid","strategic-cascade","business-justification"]},
+],related:["prince2","rapid","strategic-cascade","business-justification","stage-gate"]},
 
 "strategic-cascade":{group:"concepts",title:"Strategic alignment cascade",tagline:"A clear line of sight from purpose down to every project and team.",
 sections:[

@@ -176,9 +176,8 @@ function scHTML(s) {
     </g>
   </svg>`;
   const tab = (k, lbl, cls) => `<button type="button" class="sc-tab ${cls || ""}" data-scf="${k}" aria-pressed="${k === "all"}">${esc(lbl)}</button>`;
-  const html = `<div class="sc-tools"><div class="sc-tabs" role="group" aria-label="${esc(SCS("f_event"))}">${tab("all", SCS("all"))}${tab("role", SCS("f_role"), "sc-role")}${tab("event", SCS("f_event"), "sc-event")}${tab("art", SCS("f_art"), "sc-artifact")}</div>
-      <button type="button" class="btn primary small sc-go" data-sc-go>&#9654; ${esc(SCS("start"))}</button></div>
-    <p class="sc-legend"><span class="lg sc-role"></span>${esc(SCS("kind_role"))}<span class="lg sc-event"></span>${esc(SCS("kind_event"))}<span class="lg sc-artifact"></span>${esc(SCS("f_art"))}<span class="sc-tip">${esc(SCS("tipRole"))}</span></p>
+  const html = `<div class="sc-tools"><div class="sc-tabs" role="group" aria-label="${esc(SCS("f_event"))}">${tab("all", SCS("all"))}${tab("role", SCS("f_role"), "sc-role")}${tab("event", SCS("f_event"), "sc-event")}${tab("art", SCS("f_art"), "sc-artifact")}</div></div>
+    <p class="sc-legend"><span class="lg sc-role"></span>${esc(SCS("kind_role"))}<span class="lg sc-event"></span>${esc(SCS("kind_event"))}<span class="lg sc-artifact"></span>${esc(SCS("f_art"))}</p>
     <div class="sc-wrap">${svg}</div>
     <div class="sc-panel" aria-live="polite"></div>
     ${scMindmap()}`;
